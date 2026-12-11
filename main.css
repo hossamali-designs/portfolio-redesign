@@ -1167,3 +1167,83 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
       calc(26px / var(--pfz)) 0 calc(40px / var(--pfz)) calc(-8px / var(--pfz)) rgba(0,0,0,.9),
       calc(-26px / var(--pfz)) 0 calc(40px / var(--pfz)) calc(-8px / var(--pfz)) rgba(0,0,0,.9)}
 }
+
+/* ===== v89 phone hero: avatar pager removed, picker heading given its own clearance ===== */
+@media (max-width:899px){
+  .pf-hero-dots,.pf-pager{display:none!important}
+  .pf-hero .pf-avatar-stage{margin-bottom:calc(26px / var(--pfz))!important}
+  .pf-hero-picker{margin-top:calc(6px / var(--pfz))!important;padding-top:0!important}
+  .pf-hero .pf-picker-label{margin-top:0!important;position:relative;z-index:2}
+}
+
+/* ===== v90 Cavilo: rigid track slide on transform so two panels never share the centre box,
+   and a longer reflection fade ===== */
+.pf-cav-panel{transition:transform .42s cubic-bezier(.22,.61,.36,1)!important;will-change:transform}
+@media (max-width:899px){
+  .pf-cav-refl{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0) 78%)!important;
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0) 78%)!important}
+}
+@media (min-width:900px){
+  .pf-cav-refl{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0) 80%)!important;
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0) 80%)!important}
+}
+
+/* ===== v91 phone hero: dots back (one per pose, active red), arrows stay removed,
+   block spaced clear of the picker heading ===== */
+@media (max-width:899px){
+  .pf-pager{display:none!important}
+  .pf-hero-dots{display:flex!important;align-items:center;justify-content:center;gap:calc(9px / var(--pfz))!important;
+    margin:calc(18px / var(--pfz)) 0 calc(26px / var(--pfz))!important;padding:0!important;position:static!important}
+  .pf-hero-dots span{width:calc(7px / var(--pfz))!important;height:calc(7px / var(--pfz))!important;border-radius:50%!important;
+    background:rgba(255,255,255,.28)!important;display:block!important}
+  .pf-hero-dots span.on{background:#e8352f!important;width:calc(18px / var(--pfz))!important;border-radius:calc(4px / var(--pfz))!important}
+  .pf-hero-picker{margin-top:0!important;padding-top:0!important}
+  .pf-hero .pf-picker-label{margin-top:0!important;position:relative;z-index:2}
+}
+
+/* ===== v92 Cavilo rebuilt: three panels in the DOM, one image each, no overlap possible ===== */
+.pf-cav{position:relative}
+.pf-cav-vp{position:relative;width:100%;overflow:hidden}
+.pf-cav-main{position:absolute;top:0;border-radius:20px;overflow:hidden;background:#0b0a0b;z-index:3;
+  box-shadow:0 0 0 1px rgba(255,150,138,.8),0 0 16px 1px rgba(255,74,62,.75),0 0 44px 6px rgba(232,53,47,.45),
+    52px 0 74px -16px rgba(0,0,0,.9),-52px 0 74px -16px rgba(0,0,0,.9)}
+.pf-cav-main img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-cav-side{position:absolute;top:0;overflow:hidden;z-index:1}
+.pf-cav-side-l{left:0}
+.pf-cav-side-r{right:0}
+.pf-cav-side img{position:absolute;top:0;display:block;object-fit:cover;border-radius:20px}
+.pf-cav-side-l img{right:0;transform:rotateY(24deg);transform-origin:100% 50%}
+.pf-cav-side-r img{left:0;transform:rotateY(-24deg);transform-origin:0 50%}
+.pf-cav-refl2{position:absolute;overflow:hidden;pointer-events:none;z-index:2;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 85%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 85%)}
+.pf-cav-refl2 img{position:absolute;left:0;top:0;display:block;transform:scaleY(-1);filter:blur(.6px)}
+.pf-cav-dots{display:none}
+@media (max-width:899px){
+  .pf-cav-main{border-radius:14px;box-shadow:0 0 0 2px rgba(255,150,138,.9),0 0 18px 2px rgba(255,74,62,.9),
+    0 0 52px 10px rgba(232,53,47,.55),26px 0 40px -8px rgba(0,0,0,.9),-26px 0 40px -8px rgba(0,0,0,.9)}
+  .pf-cav-side img{border-radius:14px}
+  .pf-cav-side-l img{transform:rotateY(26deg)}
+  .pf-cav-side-r img{transform:rotateY(-26deg)}
+  .pf-cav-dots{display:flex;align-items:center;justify-content:center;gap:calc(11px / var(--pfz));margin:calc(16px / var(--pfz)) 0 0}
+  .pf-cav-dot{width:calc(7px / var(--pfz));height:calc(7px / var(--pfz));padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.34)}
+  .pf-cav-dot.on{background:#e8352f}
+}
+@media (max-width:899px){
+  .pf-cav-meta .pf-cav-name{font-family:Georgia,'Times New Roman',serif!important;font-size:calc(40px / var(--pfz))!important;line-height:1!important;color:#fff!important;font-weight:400!important;letter-spacing:.01em!important}
+  .pf-cav-foot{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;margin-top:calc(26px / var(--pfz))!important}
+  .pf-cav-meta{display:flex!important;flex-direction:column!important;align-items:center!important;gap:calc(10px / var(--pfz))!important}
+  .pf-cav-cat{font-size:calc(11px / var(--pfz))!important;letter-spacing:.18em!important;color:rgba(255,255,255,.72)!important;text-transform:uppercase}
+  .pf-cav-tag{font-size:calc(14px / var(--pfz))!important;color:rgba(255,255,255,.88)!important}
+  .pf-cav-view{font-size:calc(11px / var(--pfz))!important;letter-spacing:.16em!important;color:#e8352f!important;text-decoration:none!important;margin-top:calc(4px / var(--pfz))!important}
+  .pf-cav-bar{order:2!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:calc(30px / var(--pfz))!important;margin-top:calc(30px / var(--pfz))!important}
+  .pf-cav-btn{width:calc(34px / var(--pfz))!important;height:calc(34px / var(--pfz))!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.4)!important;background:transparent!important;color:#fff!important;display:grid;place-items:center;padding:0}
+  .pf-cav-btn svg{width:calc(14px / var(--pfz))!important;height:calc(14px / var(--pfz))!important}
+  .pf-cav-count{font-size:calc(15px / var(--pfz))!important;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+  .pf-cav-count b{color:#e8352f;font-weight:600}
+}
+@media (max-width:899px){
+  .pf-hero-dots,.pf-pager{display:none!important}
+  .pf-hero .pf-avatar-stage{margin-bottom:calc(26px / var(--pfz))!important}
+  .pf-hero-picker{margin-top:0!important;padding-top:0!important}
+}

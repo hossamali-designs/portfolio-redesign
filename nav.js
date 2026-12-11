@@ -44,12 +44,7 @@
       var b=acts.querySelector('.pf-btn-primary:not([href])'); if(b&&b.textContent.trim()!=='Explore My Work') b.textContent='Explore My Work';
       var a=acts.querySelector('a.pf-btn-primary'); if(a&&a.textContent.trim()!=="Let's Talk") a.textContent="Let's Talk";
     }
-    var stage=hero.querySelector('.pf-avatar-stage');
-    if(stage&&!hero.querySelector('.pf-hero-dots')&&window.innerWidth<900){
-      var d=document.createElement('div'); d.className='pf-hero-dots';
-      d.innerHTML='<span class="on"></span><span></span><span></span>';
-      stage.parentNode.insertBefore(d,stage.nextSibling);
-    }
+    // phone hero: no avatar pager at all (no arrows, no dots); the avatar is a single static image
     var chips=[].slice.call(hero.querySelectorAll('.pf-picker-chip'));
     chips.forEach(function(ch,i){
       var m=CHIP[i]; if(!m) return;
@@ -197,6 +192,7 @@
     st.parentNode.insertBefore(d, st.nextSibling);
   }
   function heroPager(){
+    return; // phone avatar pager removed on request
     if(window.innerWidth>=900) return;
     var d=document.querySelector('.pf-hero .pf-dots-new');
     if(!d||!d.parentNode||d.parentNode.classList.contains('pf-pager')) return;
@@ -257,83 +253,75 @@
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
 })();
 
-/* ===== desktop Cavilo carousel: six panels, three up, centre straight, flankers tilted ===== */
+/* ===== Cavilo featured block: three panels in the DOM (left, centre, right), one image each ===== */
 (function(){
   var IMGS=['./cavilo-care-cover.jpg','./assets/7J43T2OG.webp','./assets/T4V3IM5T.webp','./assets/ZXOGWZ7B.webp','./assets/FI26RT3M.webp','./assets/CARE11XX.webp'];
-  var idx=0, timer=null, built=null;
+  var idx=0, timer=null, built=null, els=null;
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function build(){
-    var st=document.querySelector('.pf-work-stage');
-    if(!st||st.querySelector('.pf-cav')) return;
-    var vp=document.createElement('div'); vp.className='pf-cav-vp';
-    var track=document.createElement('div'); track.className='pf-cav-track';
-    IMGS.forEach(function(src,i){
-      var p=document.createElement('div'); p.className='pf-cav-panel'; p.dataset.i=i;
-      var face=document.createElement('div'); face.className='pf-cav-face';
-      var im=document.createElement('img'); im.src=src; im.alt='Cavilo campaign panel '+(i+1);
-      im.addEventListener('load',function(){ if(built) layout(); });
-      face.appendChild(im); p.appendChild(face);
-      var rf=document.createElement('div'); rf.className='pf-cav-refl';
-      var rim=document.createElement('img'); rim.src=src; rim.alt=''; rim.setAttribute('aria-hidden','true');
-      rf.appendChild(rim); p.appendChild(rf);
-      track.appendChild(p);
-    });
-    vp.appendChild(track);
-    var bar=document.createElement('div'); bar.className='pf-cav-bar';
-    var prev=document.createElement('button'); prev.type='button'; prev.className='pf-cav-btn'; prev.setAttribute('aria-label','Previous panel');
+    var st=document.querySelector('.pf-work-stage'); if(!st||st.querySelector('.pf-cav')) return;
+    var wrap=el('div','pf-cav');
+    var vp=el('div','pf-cav-vp');
+    var L=el('div','pf-cav-side pf-cav-side-l'), M=el('div','pf-cav-main'), R=el('div','pf-cav-side pf-cav-side-r');
+    var li=el('img'), mi=el('img'), ri=el('img'), refl=el('div','pf-cav-refl2'), rf=el('img');
+    li.alt=''; li.setAttribute('aria-hidden','true'); ri.alt=''; ri.setAttribute('aria-hidden','true');
+    mi.alt='Cavilo campaign visual'; rf.alt=''; rf.setAttribute('aria-hidden','true');
+    L.appendChild(li); M.appendChild(mi); R.appendChild(ri);
+    refl.appendChild(rf);
+    vp.appendChild(L); vp.appendChild(M); vp.appendChild(R); vp.appendChild(refl);
+    var dots=el('div','pf-cav-dots');
+    IMGS.forEach(function(_,i){ var d=el('button','pf-cav-dot'); d.type='button'; d.setAttribute('aria-label','Panel '+(i+1));
+      d.addEventListener('click',function(){ go(i); restart(); }); dots.appendChild(d); });
+    var foot=el('div','pf-cav-foot');
+    var meta=el('div','pf-cav-meta');
+    var nm=el('span','pf-cav-name','Cavilo');
+    var cat=el('span','pf-cav-cat','ADVERTISING CAMPAIGNS \u00b7 3D & CGI');
+    var tag=el('span','pf-cav-tag','Skincare & body care campaign');
+    var view=el('a','pf-cav-view','VIEW CASE STUDY \u2197'); view.href='https://www.behance.net/gallery/255011037/Hossam_Ali_Portfolio_2026'; view.target='_blank'; view.rel='noopener noreferrer';
+    meta.appendChild(nm); meta.appendChild(cat); meta.appendChild(tag); meta.appendChild(view);
+    var bar=el('div','pf-cav-bar');
+    var prev=el('button','pf-cav-btn'), cnt=el('span','pf-cav-count'), next=el('button','pf-cav-btn');
+    prev.type='button'; next.type='button'; prev.setAttribute('aria-label','Previous panel'); next.setAttribute('aria-label','Next panel');
     prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-    var cnt=document.createElement('span'); cnt.className='pf-cav-count';
-    var next=document.createElement('button'); next.type='button'; next.className='pf-cav-btn'; next.setAttribute('aria-label','Next panel');
     next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
     bar.appendChild(prev); bar.appendChild(cnt); bar.appendChild(next);
-    var foot=document.createElement('div'); foot.className='pf-cav-foot';
-    var metaSrc=st.querySelector('.pf-work-featured .pf-work-meta');
-    var meta=document.createElement('div'); meta.className='pf-cav-meta';
-    if(metaSrc) meta.innerHTML=metaSrc.innerHTML;
-    var nm=meta.querySelector('.pf-work-name');
-    if(nm){ var wd=nm.textContent.trim(); nm.innerHTML='<img class="pf-cav-logo" src="./assets/QL32NQH3.png" alt="Cavilo"><span class="pf-cav-word">'+(wd||'Cavilo')+'</span>'; }
     foot.appendChild(meta); foot.appendChild(bar);
-    var dots=document.createElement('div'); dots.className='pf-cav-dots';
-    IMGS.forEach(function(_,i){ var d=document.createElement('button'); d.type='button'; d.className='pf-cav-dot';
-      d.setAttribute('aria-label','Panel '+(i+1));
-      d.addEventListener('click',function(){ go(i); restart(); }); dots.appendChild(d); });
-    var wrap=document.createElement('div'); wrap.className='pf-cav';
     wrap.appendChild(vp); wrap.appendChild(dots); wrap.appendChild(foot);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
-    built=wrap;
-    function layout(){
+    built=wrap; els={vp:vp,L:L,M:M,R:R,li:li,mi:mi,ri:ri,refl:refl,rf:rf,dots:dots,cnt:cnt};
+    function size(){
       var phone=window.matchMedia('(max-width:899px)').matches;
       var W=vp.clientWidth, P, H, VIS;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); VIS=Math.round(P*0.31); }
       else { P=Math.round(W*0.513); H=Math.round(P/2.1); VIS=290; }
-      var G=-(P-VIS);
-      var panels=[].slice.call(track.children), n=panels.length;
-      track.style.position='relative'; track.style.height=H+'px'; track.style.transform='none';
-      for(var i=0;i<n;i++){
-        var el=panels[i], o=i-idx;
-        if(o>n/2) o-=n; if(o<-n/2) o+=n;
-        el.style.position='absolute'; el.style.top='0'; el.style.marginRight='0';
-        el.style.left=Math.round((W-P)/2+o*(P+G))+'px';
-        el.style.width=P+'px'; el.style.height=H+'px';
-        var f=el.querySelector('.pf-cav-face'); if(f){ f.style.width=P+'px'; f.style.height=H+'px'; }
-        var r=el.querySelector('.pf-cav-refl'); if(r) r.style.height=Math.round(H*0.19)+'px';
-        el.classList.remove('left'); el.classList.remove('right');
-        el.classList.toggle('on',i===idx);
-        if(o<0) el.classList.add('left'); else if(o>0) el.classList.add('right');
-      }
-      var ds=wrap.querySelectorAll('.pf-cav-dot');
-      for(var d=0;d<ds.length;d++) ds[d].classList.toggle('on',d===idx);
-      cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+n;
+      wrap.classList.toggle('pf-cav-phone',phone);
+      vp.style.height=(H+Math.round(H*0.22)+10)+'px';
+      M.style.width=P+'px'; M.style.height=H+'px'; M.style.left=Math.round((W-P)/2)+'px';
+      L.style.width=VIS+'px'; L.style.height=H+'px';
+      R.style.width=VIS+'px'; R.style.height=H+'px';
+      [li,mi,ri].forEach(function(im){ im.style.width=P+'px'; im.style.height=H+'px'; });
+      refl.style.left=Math.round((W-P)/2)+'px'; refl.style.top=H+'px'; refl.style.width=P+'px'; refl.style.height=Math.round(H*0.22)+'px';
+      rf.style.width=P+'px'; rf.style.height=H+'px';
     }
-    function go(n){ idx=(n+IMGS.length)%IMGS.length; layout(); }
+    function render(){
+      var n=IMGS.length;
+      els.li.src=IMGS[(idx-1+n)%n]; els.mi.src=IMGS[idx]; els.ri.src=IMGS[(idx+1)%n];
+      els.rf.src=IMGS[idx];
+      els.cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+n;
+      var ds=els.dots.querySelectorAll('.pf-cav-dot');
+      for(var d=0;d<ds.length;d++) ds[d].classList.toggle('on',d===idx);
+      size();
+    }
+    function go(n){ idx=(n+IMGS.length)%IMGS.length; render(); }
     prev.addEventListener('click',function(){ go(idx-1); restart(); });
     next.addEventListener('click',function(){ go(idx+1); restart(); });
     function restart(){ if(timer) clearInterval(timer); timer=setInterval(function(){ go(idx+1); },4500); }
     wrap.addEventListener('mouseenter',function(){ if(timer) clearInterval(timer); });
     wrap.addEventListener('mouseleave',restart);
-    window.addEventListener('resize',layout);
-    layout(); restart();
+    window.addEventListener('resize',size);
+    render(); restart();
   }
-  function tick(){ if(built&&!built.isConnected) built=null; build(); }
+  function tick(){ if(built&&!built.isConnected){ built=null; els=null; } build(); }
   var n=0; var iv=setInterval(function(){ tick(); if(++n>40) clearInterval(iv); },350);
   if(document.readyState!=='loading') tick(); else document.addEventListener('DOMContentLoaded',tick);
 })();
