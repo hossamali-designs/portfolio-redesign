@@ -290,6 +290,8 @@
     var metaSrc=st.querySelector('.pf-work-featured .pf-work-meta');
     var meta=document.createElement('div'); meta.className='pf-cav-meta';
     if(metaSrc) meta.innerHTML=metaSrc.innerHTML;
+    var nm=meta.querySelector('.pf-work-name');
+    if(nm){ nm.innerHTML='<img class="pf-cav-logo" src="./assets/QL32NQH3.png" alt="Cavilo">'; }
     foot.appendChild(meta); foot.appendChild(bar);
     var wrap=document.createElement('div'); wrap.className='pf-cav';
     wrap.appendChild(vp); wrap.appendChild(foot);
