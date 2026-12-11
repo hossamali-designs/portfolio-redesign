@@ -184,13 +184,6 @@
     sec.dataset.pfTop='1';
   }
 
-  function dots(){
-    var st=document.querySelector('.pf-hero .pf-avatar-stage');
-    if(!st||document.querySelector('.pf-dots-new')) return;
-    var d=document.createElement('div'); d.className='pf-dots-new';
-    d.innerHTML='<i></i><i></i><i></i>';
-    st.parentNode.insertBefore(d, st.nextSibling);
-  }
   function heroPager(){
     return; // phone avatar pager removed on request
     if(window.innerWidth>=900) return;
@@ -246,7 +239,7 @@
     prev.addEventListener('click',function(){ if(!track) return; track.style.animationPlayState='paused'; nudge-=STEP; track.style.marginLeft=nudge+'px'; last=0; setCount(read()); });
     next.addEventListener('click',function(){ if(!track) return; track.style.animationPlayState='paused'; nudge+=STEP; track.style.marginLeft=(-nudge)+'px'; last=0; setCount(read()); });
   }
-  function apply(){ bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); dots(); heroPager(); brandsPager(); }
+  function apply(){ bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); heroPager(); brandsPager(); }
   var tries=0;
   var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });
