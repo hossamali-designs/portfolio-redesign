@@ -1,0 +1,197 @@
+/* Portfolio nav + hero wiring (preview build) */
+(function(){
+  var ICON={
+    layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="M3 12.2 12 16.7l9-4.5"/><path d="M3 16.7 12 21.2l9-4.5"/></svg>',
+    mega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg>',
+    cube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7L12 2.8Z"/><path d="M3.5 7 12 11.4 20.5 7M12 11.4v9.8"/></svg>',
+    image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.7" cy="9.7" r="1.4"/><path d="m4.5 17 4.8-4.4 3.3 2.9 3-2.6 4 3.7"/></svg>',
+    tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.2 12.6 12.7 20a1.8 1.8 0 0 1-2.5 0L3.8 13.6a1.8 1.8 0 0 1-.5-1.3l.2-6.1a1.8 1.8 0 0 1 1.7-1.7l6.1-.2a1.8 1.8 0 0 1 1.3.5l6.4 6.4a1.8 1.8 0 0 1 0 2.5Z"/><circle cx="8.4" cy="8.4" r="1.3"/></svg>'
+  };
+  var CHIP=[['All','layers','All'],['Advertising','mega','Advertising Campaigns'],['3D & CGI','cube','3D & CGI'],['Photo Manipulation','image','Photo Manipulation'],['Branding','tag','Branding']];
+
+  function buildNav(top){
+    if(top.querySelector('.pf-nav')) return;
+    var nav=document.createElement('nav');
+    nav.className='pf-nav'; nav.setAttribute('aria-label','Sections');
+    [['Home','#top'],['Work','#work'],['About','#about'],['Services','#services'],['Process','#process'],['Contact','#contact']].forEach(function(it){
+      var a=document.createElement('a'); a.className='pf-nav-link'; a.href=it[1]; a.textContent=it[0]; nav.appendChild(a);
+    });
+    var cv=document.createElement('a'); cv.className='pf-nav-cv'; cv.href='./Hossam_Ali_CV.pdf'; cv.setAttribute('download','Hossam_Ali_CV.pdf');
+    cv.className='pf-nav-cv pf-nav-talk'; cv.href='#contact'; cv.removeAttribute('download');
+    cv.innerHTML='<span>Let\'s Talk</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>';
+    nav.appendChild(cv); top.appendChild(nav);
+    var t=document.createElement('button'); t.className='pf-nav-toggle'; t.type='button'; t.setAttribute('aria-label','Menu'); t.setAttribute('aria-expanded','false');
+    t.innerHTML='<span></span><span></span>';
+    t.addEventListener('click',function(){ var o=top.classList.toggle('pf-nav-open'); t.setAttribute('aria-expanded',o?'true':'false'); });
+    top.appendChild(t);
+    nav.addEventListener('click',function(e){ if(e.target.closest('a')){ top.classList.remove('pf-nav-open'); t.setAttribute('aria-expanded','false'); } });
+  }
+  function tagTop(){
+    var bar=document.querySelector('.pf-topbar');
+    if(bar&&!document.getElementById('top')){bar.id='top';}
+  }
+  function tagIds(){
+    var secs=[].slice.call(document.querySelectorAll('.pf > *'));
+    [['services','Skills & Tools'],['process','Creative process'],['about','The person behind the pixels']].forEach(function(p){
+      if(document.getElementById(p[0])) return;
+      for(var i=0;i<secs.length;i++){ if((secs[i].textContent||'').slice(0,400).indexOf(p[1])>-1){ secs[i].id=p[0]; return; } }
+    });
+  }
+  function heroBits(){
+    var hero=document.querySelector('.pf-hero'); if(!hero) return;
+    var acts=hero.querySelector('.pf-hero-actions');
+    if(acts){
+      var b=acts.querySelector('.pf-btn-primary:not([href])'); if(b&&b.textContent.trim()!=='Explore My Work') b.textContent='Explore My Work';
+      var a=acts.querySelector('a.pf-btn-primary'); if(a&&a.textContent.trim()!=="Let's Talk") a.textContent="Let's Talk";
+    }
+    var stage=hero.querySelector('.pf-avatar-stage');
+    if(stage&&!hero.querySelector('.pf-hero-dots')&&window.innerWidth<900){
+      var d=document.createElement('div'); d.className='pf-hero-dots';
+      d.innerHTML='<span class="on"></span><span></span><span></span>';
+      stage.parentNode.insertBefore(d,stage.nextSibling);
+    }
+    var chips=[].slice.call(hero.querySelectorAll('.pf-picker-chip'));
+    chips.forEach(function(ch,i){
+      var m=CHIP[i]; if(!m) return;
+      if(ch.getAttribute('data-herochip')!==m[0]){
+        ch.setAttribute('data-herochip',m[0]);
+        ch.setAttribute('data-filter-key',m[2]);
+        ch.innerHTML=ICON[m[1]]+'<span>'+m[0]+'</span>';
+        if(m[2]!==m[0] && m[2]!=='All'){
+          ch.addEventListener('click',function(e){
+            e.stopPropagation(); e.preventDefault();
+            var wf=[].slice.call(document.querySelectorAll('#work .pf-filter-chip')).filter(function(x){return x.textContent.trim()===m[2];})[0];
+            if(wf) wf.click();
+            var w=document.getElementById('work'); if(w) w.scrollIntoView({block:'start'});
+          },true);
+        }
+      }
+      if(ch.classList.contains('pf-chip-on')||ch.getAttribute('aria-pressed')==='true') ch.classList.add('pf-hero-chip-on');
+    });
+    var first=chips[0]; if(first) first.classList.add('pf-hero-chip-on');
+  }
+
+  function splitEm(){
+    var em=document.querySelector('.pf-hero .pf-display em');
+    if(!em||em.getAttribute('data-split')==='1') return;
+    var t=em.textContent.replace(/\s+/g,' ').trim();
+    var i=t.indexOf('impossible');
+    if(i<0) return;
+    em.innerHTML='<span>'+t.slice(0,i).trim()+'</span><span>'+t.slice(i)+'</span>';
+    em.setAttribute('data-split','1');
+  }
+
+  function swash(){
+    var qa=document.querySelector('.pf-hero .pf-qa');
+    if(!qa||qa.querySelector('.pf-swash-box')) return;
+    var box=document.createElement('div'); box.className='pf-swash-box';
+    var img=document.createElement('img');
+    img.className='pf-swash'; img.src='./assets/swash.webp'; img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
+    box.appendChild(img); qa.appendChild(box);
+  }
+
+  function placeSwash(){
+    /* the swash box sits in flow right under the headline, so it can never strike through
+       the glyphs. Size and right-align it to the last line, not to the whole block. */
+    var qa=document.querySelector('.pf-hero .pf-qa');
+    var box=qa&&qa.querySelector('.pf-swash-box'), em=qa&&qa.querySelector('.pf-display em');
+    if(!box||!em) return;
+    var qaR=qa.getBoundingClientRect(), emR=em.getBoundingClientRect();
+    if(!qaR.width||!emR.width) return;
+    var mob=window.innerWidth<900;
+    box.style.setProperty('width',((emR.width/qaR.width)*100*(mob?0.74:0.56))+'%','important');
+    box.style.setProperty('margin-right',Math.max(0,((qaR.right-emR.right)/qaR.width)*100)+'%','important');
+  }
+
+  /* the page is rendered inside a zoomed wrapper, so 100vw is not the viewport.
+     measure the zoom and size the hero in its own units, then correct the left edge. */
+  function bleed(){
+    var hero=document.querySelector('.pf-hero'), pf=document.querySelector('.pf');
+    if(!hero||!pf) return;
+    if(window.innerWidth<900){
+      hero.style.width='';hero.style.marginLeft='';hero.style.marginRight='';
+      var zm=parseFloat(getComputedStyle(pf).zoom)||1;
+      if(Math.abs(zm-1)>0.001) document.documentElement.style.setProperty('--pfz',zm); else document.documentElement.style.removeProperty('--pfz');
+      return;
+    }
+    var z=parseFloat(getComputedStyle(pf).zoom)||1;
+    if(Math.abs(z-1)>0.001) document.documentElement.style.setProperty('--pfz',z); else document.documentElement.style.removeProperty('--pfz');
+    if(!hero.dataset.bl){hero.dataset.bl='1';hero.style.marginLeft='0px';hero.style.marginRight='0px';}
+    hero.style.width=(window.innerWidth/z)+'px';
+    var r=hero.getBoundingClientRect();
+    if(Math.abs(r.left)>0.5){hero.style.marginLeft=((parseFloat(hero.style.marginLeft)||0)-r.left/z)+'px';}
+  }
+  function scroller(){
+    var e=document.querySelector('.pf-hero');
+    while(e&&e!==document.body){var cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+4)return e;e=e.parentElement;}
+    return null;
+  }
+  var ACTIVE=['top','work','about','services','process','contact'];
+  function setActive(id){
+    var links=document.querySelectorAll('.pf-nav-link');
+    for(var i=0;i<links.length;i++){links[i].classList.toggle('is-active',links[i].getAttribute('href')==='#'+id);}
+  }
+  function followScroll(){
+    var sc=scroller(), base=sc?sc.getBoundingClientRect().top:0, h=sc?sc.clientHeight:window.innerHeight;
+    var line=base+h*0.28, cur=ACTIVE[0], best=-1e9;
+    /* the nav order is not the document order, so take the section nearest above the line */
+    for(var i=0;i<ACTIVE.length;i++){
+      var el=document.getElementById(ACTIVE[i]); if(!el) continue;
+      var t=el.getBoundingClientRect().top;
+      if(t<=line && t>best){ best=t; cur=ACTIVE[i]; }
+    }
+    setActive(cur);
+  }
+  var raf=0;
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; followScroll(); }); }
+  if(!window.__pfDotBound){
+    window.__pfDotBound=1;
+    window.addEventListener('scroll',onScroll,true);
+    window.addEventListener('resize',onScroll);
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('.pf-nav-link');
+      if(a&&a.getAttribute('href')&&a.getAttribute('href').charAt(0)==='#'){ setActive(a.getAttribute('href').slice(1)); }
+    },true);
+  }
+
+  /* ---- brands section: his mock's text layout, marquee left alone ---- */
+  function brands(){
+    var sec=document.getElementById('brands');
+    if(!sec||sec.dataset.pfTop) return;
+    var head=sec.querySelector('.file-group-head');
+    var statWrap=sec.querySelector('.pf-reveal');
+    var marquee=sec.querySelector('.pf-brandmarquee');
+    if(!head||!statWrap||!marquee||!marquee.parentNode) return;
+    var label=head.querySelector('.file-group-label');
+    var h2=head.querySelector('.file-group-heading');
+    if(!label||!h2) return;
+    var top=document.createElement('div'); top.className='pf-brands-top';
+    var lock=document.createElement('div'); lock.className='pf-brands-lockup';
+    var stat=document.createElement('div'); stat.className='pf-brands-statcell';
+    var para=document.createElement('p'); para.className='pf-brands-para';
+    para.textContent="I've had the opportunity to collaborate with global and regional brands across different industries.";
+    stat.appendChild(statWrap);
+    top.appendChild(lock); top.appendChild(stat); top.appendChild(para);
+    marquee.parentNode.insertBefore(top, marquee);
+    h2.innerHTML='Trusted by<br>Leading <em class="pf-brands-accent">Brands.</em>';
+    lock.appendChild(label); lock.appendChild(h2);
+    if(head.parentNode) head.parentNode.removeChild(head);
+    statWrap.className='pf-brands-statcell-inner';
+    var statnum=statWrap.querySelector('.pf-statnum');
+    if(statnum){
+      for(var n=statnum.nextSibling;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ n.textContent=' brands & counting.'; break; } }
+    }
+    if(!sec.querySelector('.pf-brands-note')){
+      var note=document.createElement('p'); note.className='pf-brands-note';
+      note.innerHTML='<span>A SELECTION OF BRANDS I\'VE WORKED WITH.</span>';
+      if(marquee.parentNode) marquee.parentNode.insertBefore(note, marquee.nextSibling);
+    }
+    sec.dataset.pfTop='1';
+  }
+
+  function apply(){ bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); }
+  var tries=0;
+  var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
+  window.addEventListener('resize',function(){ bleed(); placeSwash(); });
+  if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
+})();
