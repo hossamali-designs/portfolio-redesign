@@ -705,8 +705,6 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
     border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;
     box-shadow:none!important;justify-content:center!important;
   }
-  body .pf .pf-hero .pf-hero-actions a.pf-btn.pf-btn-primary::after{display:none!important;content:none!important}
-  body .pf .pf-hero .pf-hero-actions a.pf-btn.pf-btn-primary::before{display:none!important;content:none!important}
   body .pf .pf-hero .pf-hero-picker .pf-chips{
     display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;
     gap:calc(6px / var(--pfz))!important;
@@ -745,7 +743,11 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 @media (max-width:899px){
   body .pf .pf-hero .pf-qa{padding-bottom:calc(22px / var(--pfz))!important}
   body .pf .pf-hero .pf-swash-box{bottom:calc(3px / var(--pfz))!important;height:calc(13px / var(--pfz))!important;width:calc(112px / var(--pfz))!important}
-  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost::before{
-    content:none!important;display:none!important;background:none!important;border:0!important;width:0!important;height:0!important;
-  }
+}
+
+/* ===== v62 phone hero: let the original icon artwork through ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-hero-actions a.pf-btn.pf-btn-primary::before{display:block!important;flex:0 0 auto!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost::before{display:block!important;border:0!important;border-radius:0!important;flex:0 0 auto!important}
+  body .pf .pf-hero .pf-kicker::before{flex:0 0 auto!important;display:inline-block!important}
 }
