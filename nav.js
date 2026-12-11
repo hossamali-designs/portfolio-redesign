@@ -259,10 +259,9 @@
 
 /* ===== desktop Cavilo carousel: six panels, three up, centre straight, flankers tilted ===== */
 (function(){
-  var IMGS=['./cavilo-care-cover.jpg','./assets/T4V3IM5T.webp','./assets/G35ICT2T.webp','./assets/ZXOGWZ7B.webp','./assets/7J43T2OG.webp','./assets/FI26RT3M.webp'];
+  var IMGS=['./cavilo-care-cover.jpg','./assets/7J43T2OG.webp','./assets/T4V3IM5T.webp','./assets/ZXOGWZ7B.webp','./assets/FI26RT3M.webp','./assets/CARE11XX.webp'];
   var idx=0, timer=null, built=null;
   function build(){
-    if(window.innerWidth<900) return;
     var st=document.querySelector('.pf-work-stage');
     if(!st||st.querySelector('.pf-cav')) return;
     var vp=document.createElement('div'); vp.className='pf-cav-vp';
@@ -291,29 +290,39 @@
     var meta=document.createElement('div'); meta.className='pf-cav-meta';
     if(metaSrc) meta.innerHTML=metaSrc.innerHTML;
     var nm=meta.querySelector('.pf-work-name');
-    if(nm){ nm.innerHTML='<img class="pf-cav-logo" src="./assets/QL32NQH3.png" alt="Cavilo">'; }
+    if(nm){ var wd=nm.textContent.trim(); nm.innerHTML='<img class="pf-cav-logo" src="./assets/QL32NQH3.png" alt="Cavilo"><span class="pf-cav-word">'+(wd||'Cavilo')+'</span>'; }
     foot.appendChild(meta); foot.appendChild(bar);
+    var dots=document.createElement('div'); dots.className='pf-cav-dots';
+    IMGS.forEach(function(_,i){ var d=document.createElement('button'); d.type='button'; d.className='pf-cav-dot';
+      d.setAttribute('aria-label','Panel '+(i+1));
+      d.addEventListener('click',function(){ go(i); restart(); }); dots.appendChild(d); });
     var wrap=document.createElement('div'); wrap.className='pf-cav';
-    wrap.appendChild(vp); wrap.appendChild(foot);
+    wrap.appendChild(vp); wrap.appendChild(dots); wrap.appendChild(foot);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
     built=wrap;
     function layout(){
-      var W=vp.clientWidth, P=Math.round(W*0.513), G=-Math.round(W*0.258), H=Math.round(P/2);
-      var panels=track.children;
-      for(var i=0;i<panels.length;i++){
-        var im=panels[i].querySelector('.pf-cav-face img');
-        var ar=(im&&im.naturalWidth)?im.naturalHeight/im.naturalWidth:0.5;
-        var hi=Math.round(P*ar);
-        panels[i].style.width=P+'px'; panels[i].style.height=hi+'px';
-        panels[i].style.marginRight=(i<panels.length-1?G:0)+'px';
-        var f=panels[i].querySelector('.pf-cav-face'); if(f){ f.style.width=P+'px'; f.style.height=hi+'px'; }
-        var r=panels[i].querySelector('.pf-cav-refl'); if(r) r.style.height=Math.round(hi*0.19)+'px';
-        panels[i].classList.toggle('left',i<idx);
-        panels[i].classList.toggle('right',i>idx);
+      var phone=window.matchMedia('(max-width:899px)').matches;
+      var W=vp.clientWidth, P, H, VIS;
+      if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); VIS=Math.round(P*0.31); }
+      else { P=Math.round(W*0.513); H=Math.round(P/2.1); VIS=290; }
+      var G=-(P-VIS);
+      var panels=[].slice.call(track.children), n=panels.length;
+      track.style.position='relative'; track.style.height=H+'px'; track.style.transform='none';
+      for(var i=0;i<n;i++){
+        var el=panels[i], o=i-idx;
+        if(o>n/2) o-=n; if(o<-n/2) o+=n;
+        el.style.position='absolute'; el.style.top='0'; el.style.marginRight='0';
+        el.style.left=Math.round((W-P)/2+o*(P+G))+'px';
+        el.style.width=P+'px'; el.style.height=H+'px';
+        var f=el.querySelector('.pf-cav-face'); if(f){ f.style.width=P+'px'; f.style.height=H+'px'; }
+        var r=el.querySelector('.pf-cav-refl'); if(r) r.style.height=Math.round(H*0.19)+'px';
+        el.classList.remove('left'); el.classList.remove('right');
+        el.classList.toggle('on',i===idx);
+        if(o<0) el.classList.add('left'); else if(o>0) el.classList.add('right');
       }
-      track.style.transform='translateX('+(-(idx*(P+G))+(W-P)/2)+'px)';
-      for(var j=0;j<panels.length;j++) panels[j].classList.toggle('on',j===idx);
-      cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+panels.length;
+      var ds=wrap.querySelectorAll('.pf-cav-dot');
+      for(var d=0;d<ds.length;d++) ds[d].classList.toggle('on',d===idx);
+      cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+n;
     }
     function go(n){ idx=(n+IMGS.length)%IMGS.length; layout(); }
     prev.addEventListener('click',function(){ go(idx-1); restart(); });
