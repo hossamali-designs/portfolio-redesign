@@ -104,7 +104,15 @@
     var mob=window.innerWidth<900;
     var all=document.querySelectorAll('.pf-hero .pf-swash');
     for(var q=0;q<all.length;q++){ if(!all[q].closest('.pf-swash-box')) all[q].style.setProperty('display',mob?'none':'block','important'); }
-    box.style.setProperty('width',((emR.width/qaR.width)*100*(mob?0.62:0.56))+'%','important');
+    if(mob){
+      box.style.setProperty('width',Math.round(emR.width*0.30)+'px','important');
+      box.style.setProperty('right','0','important');
+      box.style.setProperty('left','auto','important');
+      box.style.setProperty('bottom',Math.round(-qaR.height*0.055)+'px','important');
+      box.style.setProperty('top','auto','important');
+    } else {
+      box.style.setProperty('width',((emR.width/qaR.width)*100*0.56)+'%','important');
+    }
     var bi=box.querySelector('img');
     if(bi&&mob){
       ['top','left','transform','margin-top','margin-left'].forEach(function(k){ bi.style.setProperty(k,'auto','important'); });
