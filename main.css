@@ -114,7 +114,7 @@
 #root{scroll-snap-type:y mandatory}
 .pf>.pf-work-anchor:nth-of-type(2){scroll-snap-align:start}
 .pf>section.file-group,.pf>.pf-work-anchor:first-of-type,.pf>.pf-reveal:has(>.pf-cta){box-sizing:border-box;min-height:var(--pg,var(--app-height,100vh));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;margin-top:0!important}
-.pf>.pf-hero{box-sizing:border-box;min-height:calc(var(--pg,var(--app-height,100vh)) - 75px);align-content:center;margin-top:0!important}
+.pf>.pf-hero{box-sizing:border-box;min-height:calc(var(--pg,var(--app-height,100vh)) - 75px);align-content:center;margin-top:0!important;scroll-snap-align:start;scroll-snap-stop:always}
 .file-card{padding-top:0!important}
 .pf>.pf-topbar{scroll-snap-align:start;padding-top:24px}
 .pf>.pf-footer-logo{scroll-snap-align:end}
