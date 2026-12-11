@@ -77,7 +77,7 @@
     var t=em.textContent.replace(/\s+/g,' ').trim();
     var i=t.indexOf('impossible');
     if(i<0) return;
-    em.innerHTML='<span>'+t.slice(0,i).trim()+'</span><span>'+t.slice(i)+'</span>';
+    em.innerHTML='<span>'+t.slice(0,i).trim()+'</span> <span>'+t.slice(i)+'</span>';
     em.setAttribute('data-split','1');
   }
 
