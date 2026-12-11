@@ -970,3 +970,17 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 @media (max-width:899px){
   #brands .pf-brands-para{font-size:calc(12px / var(--pfz))!important;line-height:calc(16px / var(--pfz))!important}
 }
+
+/* ===== v79 phone brands: paragraph widened to his reference's measure so it breaks on his four lines,
+   divider shortened and re-seated to run the height of the paragraph text ===== */
+@media (max-width:899px){
+  #brands .pf-brands-para{padding-left:calc(43px / var(--pfz))!important}
+  #brands .pf-brands-para::before{
+    top:calc(-2px / var(--pfz))!important;bottom:calc(-2px / var(--pfz))!important;height:auto!important;
+  }
+}
+
+/* ===== v80 phone brands: paragraph measure set inside his break window (144..166) at 150, text left 216 ===== */
+@media (max-width:899px){
+  #brands .pf-brands-para{padding-left:calc(33px / var(--pfz))!important}
+}
