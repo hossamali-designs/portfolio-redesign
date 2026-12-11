@@ -1014,3 +1014,8 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   .pf-cav-btn:hover{border-color:rgba(255,255,255,.45);color:#fff}
   .pf-cav-btn svg{width:15px;height:15px}
 }
+
+/* ===== v83 phone hero: swash dropped clear of the descenders and the full stop ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-swash-box{transform:translateY(calc(5px / var(--pfz)))!important;height:calc(5px / var(--pfz))!important}
+}
