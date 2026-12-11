@@ -298,7 +298,7 @@
     st.appendChild(wrap); st.classList.add('pf-cav-on');
     built=wrap;
     function layout(){
-      var W=vp.clientWidth, P=Math.round(W*0.56), G=-Math.round(W*0.055), H=Math.round(P/2);
+      var W=vp.clientWidth, P=Math.round(W*0.513), G=-Math.round(W*0.055), H=Math.round(P/2);
       var panels=track.children;
       for(var i=0;i<panels.length;i++){
         var im=panels[i].querySelector('.pf-cav-face img');
