@@ -771,3 +771,32 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-hero .pf-avatar-dots > *:first-child,body .pf .pf-hero .pf-dots > *:first-child{width:calc(22px / var(--pfz))!important;border-radius:999px!important;background:var(--pf-accent,#ff2d3f)!important}
   body .pf .pf-hero .pf-avatar-stage::before{-webkit-mask-image:radial-gradient(ellipse 92% 82% at 50% 48%,#000 18%,rgba(0,0,0,.55) 58%,rgba(0,0,0,0) 100%)!important;mask-image:radial-gradient(ellipse 92% 82% at 50% 48%,#000 18%,rgba(0,0,0,.55) 58%,rgba(0,0,0,0) 100%)!important}
 }
+
+/* ===== v65 phone hero: row icons drawn, empty disc gone, three dots built fresh ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost::before{
+    content:""!important;display:block!important;flex:0 0 auto!important;
+    width:calc(16px / var(--pfz))!important;height:calc(16px / var(--pfz))!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    background-color:currentColor!important;background-image:none!important;
+    -webkit-mask:none!important;mask:none!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost[data-goatcounter-click="click-start-project"]::before{
+    -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='7' width='18' height='13' rx='2' fill='none' stroke='black' stroke-width='1.8'/><path d='M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7' fill='none' stroke='black' stroke-width='1.8'/></svg>") center/contain no-repeat!important;
+    mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='7' width='18' height='13' rx='2' fill='none' stroke='black' stroke-width='1.8'/><path d='M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7' fill='none' stroke='black' stroke-width='1.8'/></svg>") center/contain no-repeat!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost[data-goatcounter-click="click-download-cv-hero"]::before{
+    -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3v12M7 11l5 5 5-5M4 21h16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat!important;
+    mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3v12M7 11l5 5 5-5M4 21h16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost{gap:calc(7px / var(--pfz))!important}
+  body .pf .pf-hero .pf-dots-new{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:calc(7px / var(--pfz))!important;margin:calc(9px / var(--pfz)) 0 0!important;height:calc(9px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-dots-new i{
+    display:block!important;width:calc(9px / var(--pfz))!important;height:calc(9px / var(--pfz))!important;
+    border-radius:50%!important;background:rgba(255,255,255,.28)!important;
+  }
+  body .pf .pf-hero .pf-dots-new i:first-child{width:calc(22px / var(--pfz))!important;border-radius:999px!important;background:var(--pf-accent,#ff2d3f)!important}
+}
