@@ -826,10 +826,10 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
     width:calc(100vw / var(--pfz))!important;transform:translateX(-50%)!important;
     background-color:#000!important;
     background-image:
-      linear-gradient(to bottom,rgba(0,0,0,.72) 0%,rgba(0,0,0,.5) 34%,rgba(0,0,0,.25) 62%,rgba(0,0,0,.55) 100%),
+      linear-gradient(to bottom,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 34%,rgba(0,0,0,.2) 62%,rgba(0,0,0,.5) 100%),
       url(./assets/brands-bg-phone.webp)!important;
     background-position:center top,center top!important;
-    background-size:100% 100%,100% 100%!important;
+    background-size:100% 100%,cover!important;
     background-repeat:no-repeat,no-repeat!important;
     z-index:0!important;pointer-events:none!important;
   }
