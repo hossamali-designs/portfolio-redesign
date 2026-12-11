@@ -861,7 +861,7 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 
 /* ===== v70 phone hero: drift closed to the mock, quiet pager arrows round the dots ===== */
 @media (max-width:899px){
-  body .pf .pf-hero .pf-intro{margin-top:calc(-15px / var(--pfz))!important}
+  body .pf .pf-hero .pf-intro{margin-top:calc(-5px / var(--pfz))!important}
   body .pf .pf-hero .pf-swash-box{bottom:calc(18px / var(--pfz))!important}
   body .pf .pf-hero .pf-avatar-stage{margin-top:calc(0px / var(--pfz))!important}
   body .pf .pf-hero .pf-pager{
@@ -885,7 +885,7 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-hero .pf-swash-box{
     bottom:calc(20px / var(--pfz))!important;height:calc(8px / var(--pfz))!important;width:calc(112px / var(--pfz))!important;
   }
-  body .pf .pf-hero .pf-intro{margin-top:calc(-15px / var(--pfz))!important}
+  body .pf .pf-hero .pf-intro{margin-top:calc(-5px / var(--pfz))!important}
 }
 
 /* ===== v72 phone brands: numbers and text measured off his clean reference (1024 wide -> 390) ===== */
@@ -1017,7 +1017,7 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 
 /* ===== v83 phone hero: swash dropped clear of the descenders and the full stop ===== */
 @media (max-width:899px){
-  body .pf .pf-hero .pf-swash-box{transform:translateY(calc(5px / var(--pfz)))!important;height:calc(5px / var(--pfz))!important}
+  body .pf .pf-hero .pf-swash-box{transform:translateY(calc(13px / var(--pfz)))!important}
 }
 
 /* ===== v84 desktop header: fixed and fully transparent, content passes underneath ===== */
