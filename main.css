@@ -984,3 +984,32 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 @media (max-width:899px){
   #brands .pf-brands-para{padding-left:calc(33px / var(--pfz))!important}
 }
+/* ===== v82 desktop: Cavilo carousel, three up, flankers tilted on Y, square corners, reflections ===== */
+@media (min-width:900px){
+  .pf-work-stage.pf-cav-on{display:block!important;position:relative!important;overflow:visible!important}
+  .pf-work-stage.pf-cav-on>.pf-work-side,.pf-work-stage.pf-cav-on>.pf-work-featured{display:none!important}
+  .pf-cav{position:relative}
+  .pf-cav-vp{position:relative;overflow:hidden;padding:0 0 90px;perspective:1600px;perspective-origin:50% 45%}
+  .pf-cav-track{display:flex;align-items:center;transform-style:preserve-3d;will-change:transform;
+    transition:transform .72s cubic-bezier(.22,.61,.36,1)}
+  .pf-cav-panel{position:relative;flex:0 0 auto;transform-style:preserve-3d;
+    transform:rotateY(24deg) scale(.84);opacity:.5;filter:brightness(.55) saturate(.9);
+    transition:transform .72s cubic-bezier(.22,.61,.36,1),opacity .72s,filter .72s;z-index:1}
+  .pf-cav-panel.right{transform:rotateY(-24deg) scale(.84)}
+  .pf-cav-panel.on{transform:rotateY(0deg) scale(1);opacity:1;filter:none;z-index:3}
+  .pf-cav-face{position:relative;overflow:hidden;border-radius:0;background:#0b0a0b;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .pf-cav-face img{display:block;width:100%;height:100%;object-fit:cover}
+  .pf-cav-refl{position:absolute;left:0;right:0;top:100%;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,0));mask-image:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,0))}
+  .pf-cav-refl img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;transform:scaleY(-1);filter:blur(.6px)}
+  .pf-cav-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:34px}
+  .pf-cav-meta{display:flex;flex-direction:column;gap:6px;max-width:560px}
+  .pf-cav-meta .pf-work-name{font-size:34px;line-height:1.1}
+  .pf-cav-bar{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex:0 0 auto}
+  .pf-cav-count{font-size:13px;letter-spacing:.12em;color:#8b8b90;font-variant-numeric:tabular-nums}
+  .pf-cav-count b{color:#e8352f;font-weight:600}
+  .pf-cav-btn{width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03);
+    color:#cfcfd3;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,color .2s}
+  .pf-cav-btn:hover{border-color:rgba(255,255,255,.45);color:#fff}
+  .pf-cav-btn svg{width:15px;height:15px}
+}

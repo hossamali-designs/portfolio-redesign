@@ -229,3 +229,73 @@
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
 })();
+
+/* ===== desktop Cavilo carousel: six panels, three up, centre straight, flankers tilted ===== */
+(function(){
+  var IMGS=['./cavilo-care-cover.jpg','./assets/T4V3IM5T.webp','./assets/G35ICT2T.webp','./assets/ZXOGWZ7B.webp','./assets/7J43T2OG.webp','./assets/FI26RT3M.webp'];
+  var idx=0, timer=null, built=null;
+  function build(){
+    if(window.innerWidth<900) return;
+    var st=document.querySelector('.pf-work-stage');
+    if(!st||st.querySelector('.pf-cav')) return;
+    var vp=document.createElement('div'); vp.className='pf-cav-vp';
+    var track=document.createElement('div'); track.className='pf-cav-track';
+    IMGS.forEach(function(src,i){
+      var p=document.createElement('div'); p.className='pf-cav-panel'; p.dataset.i=i;
+      var face=document.createElement('div'); face.className='pf-cav-face';
+      var im=document.createElement('img'); im.src=src; im.alt='Cavilo campaign panel '+(i+1);
+      im.addEventListener('load',function(){ if(built) layout(); });
+      face.appendChild(im); p.appendChild(face);
+      var rf=document.createElement('div'); rf.className='pf-cav-refl';
+      var rim=document.createElement('img'); rim.src=src; rim.alt=''; rim.setAttribute('aria-hidden','true');
+      rf.appendChild(rim); p.appendChild(rf);
+      track.appendChild(p);
+    });
+    vp.appendChild(track);
+    var bar=document.createElement('div'); bar.className='pf-cav-bar';
+    var prev=document.createElement('button'); prev.type='button'; prev.className='pf-cav-btn'; prev.setAttribute('aria-label','Previous panel');
+    prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+    var cnt=document.createElement('span'); cnt.className='pf-cav-count';
+    var next=document.createElement('button'); next.type='button'; next.className='pf-cav-btn'; next.setAttribute('aria-label','Next panel');
+    next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+    bar.appendChild(prev); bar.appendChild(cnt); bar.appendChild(next);
+    var foot=document.createElement('div'); foot.className='pf-cav-foot';
+    var metaSrc=st.querySelector('.pf-work-featured .pf-work-meta');
+    var meta=document.createElement('div'); meta.className='pf-cav-meta';
+    if(metaSrc) meta.innerHTML=metaSrc.innerHTML;
+    foot.appendChild(meta); foot.appendChild(bar);
+    var wrap=document.createElement('div'); wrap.className='pf-cav';
+    wrap.appendChild(vp); wrap.appendChild(foot);
+    st.appendChild(wrap); st.classList.add('pf-cav-on');
+    built=wrap;
+    function layout(){
+      var W=vp.clientWidth, P=Math.round(W*0.56), G=-Math.round(W*0.055), H=Math.round(P/2);
+      var panels=track.children;
+      for(var i=0;i<panels.length;i++){
+        var im=panels[i].querySelector('.pf-cav-face img');
+        var ar=(im&&im.naturalWidth)?im.naturalHeight/im.naturalWidth:0.5;
+        var hi=Math.round(P*ar);
+        panels[i].style.width=P+'px'; panels[i].style.height=hi+'px';
+        panels[i].style.marginRight=(i<panels.length-1?G:0)+'px';
+        var f=panels[i].querySelector('.pf-cav-face'); if(f){ f.style.width=P+'px'; f.style.height=hi+'px'; }
+        var r=panels[i].querySelector('.pf-cav-refl'); if(r) r.style.height=Math.round(hi*0.42)+'px';
+        panels[i].classList.toggle('left',i<idx);
+        panels[i].classList.toggle('right',i>idx);
+      }
+      track.style.transform='translateX('+(-(idx*(P+G))+(W-P)/2)+'px)';
+      for(var j=0;j<panels.length;j++) panels[j].classList.toggle('on',j===idx);
+      cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+panels.length;
+    }
+    function go(n){ idx=(n+IMGS.length)%IMGS.length; layout(); }
+    prev.addEventListener('click',function(){ go(idx-1); restart(); });
+    next.addEventListener('click',function(){ go(idx+1); restart(); });
+    function restart(){ if(timer) clearInterval(timer); timer=setInterval(function(){ go(idx+1); },4500); }
+    wrap.addEventListener('mouseenter',function(){ if(timer) clearInterval(timer); });
+    wrap.addEventListener('mouseleave',restart);
+    window.addEventListener('resize',layout);
+    layout(); restart();
+  }
+  function tick(){ if(built&&!built.isConnected) built=null; build(); }
+  var n=0; var iv=setInterval(function(){ tick(); if(++n>40) clearInterval(iv); },350);
+  if(document.readyState!=='loading') tick(); else document.addEventListener('DOMContentLoaded',tick);
+})();
