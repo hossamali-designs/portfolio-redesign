@@ -1276,3 +1276,11 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-hero .pf-swash-box{display:block!important;position:static!important;height:auto!important;max-height:none!important;margin:calc(8px / var(--pfz)) 0 0 auto!important}
   body .pf .pf-hero .pf-swash-box img{display:block!important;position:static!important;inset:auto!important;top:auto!important;left:auto!important;transform:none!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
 }
+
+@media (max-width:899px){
+  body .pf .pf-hero .pf-avatar-fx{display:none!important}
+  body .pf .pf-hero .pf-swash-box{position:absolute!important;right:0!important;bottom:calc(-16px / var(--pfz))!important;left:auto!important;margin:0!important;z-index:3!important}
+  body .pf .pf-hero .pf-intro{margin-top:calc(6px / var(--pfz))!important}
+  body .pf .pf-hero .pf-hero-actions{margin-top:calc(14px / var(--pfz))!important}
+  body .pf .pf-hero .pf-avatar-stage{margin-top:calc(6px / var(--pfz))!important}
+}
