@@ -800,3 +800,19 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   }
   body .pf .pf-hero .pf-dots-new i:first-child{width:calc(22px / var(--pfz))!important;border-radius:999px!important;background:var(--pf-accent,#ff2d3f)!important}
 }
+
+/* ===== v66 phone hero: disc gone, eyebrow breaks after the ampersand, three chips a row ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost::after{
+    content:none!important;display:none!important;width:0!important;height:0!important;
+    background:none!important;border:0!important;border-radius:0!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost{background-image:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost[data-goatcounter-click="click-download-cv-hero"]{border-left:1px solid rgba(255,255,255,.16)!important}
+  body .pf .pf-hero .pf-kicker{max-width:calc(206px / var(--pfz))!important}
+  body .pf .pf-hero .pf-hero-picker .pf-picker-options{gap:calc(6px / var(--pfz))!important}
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip{
+    padding:0 calc(11px / var(--pfz))!important;font-size:calc(13px / var(--pfz))!important;gap:calc(6px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip svg{width:calc(15px / var(--pfz))!important;height:calc(15px / var(--pfz))!important}
+}
