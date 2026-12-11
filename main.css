@@ -683,3 +683,69 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-topbar .pf-nav .pf-nav-cv.pf-nav-talk{right:66px!important}
   body .pf .pf-topbar .pf-logo,body .pf .pf-topbar .pf-brand{padding-left:0!important}
 }
+
+/* ===== v58 phone bar to the mock's height, eyebrow on two lines ===== */
+@media (max-width:899px){
+  body .pf .pf-topbar{
+    height:calc(40px / var(--pfz))!important;min-height:calc(40px / var(--pfz))!important;max-height:calc(40px / var(--pfz))!important;
+    padding-top:0!important;padding-bottom:0!important;display:flex!important;align-items:center!important;
+  }
+  body .pf .pf-topbar img,body .pf .pf-topbar .pf-logo img{height:calc(22px / var(--pfz))!important;width:auto!important;max-height:calc(22px / var(--pfz))!important}
+  body .pf .pf-topbar .pf-nav .pf-nav-cv.pf-nav-talk{height:calc(28px / var(--pfz))!important;min-height:calc(28px / var(--pfz))!important;max-height:calc(28px / var(--pfz))!important;font-size:calc(11.5px / var(--pfz))!important;padding:0 calc(12px / var(--pfz))!important}
+  body .pf .pf-topbar .pf-nav-toggle{width:calc(30px / var(--pfz))!important;height:calc(30px / var(--pfz))!important;min-width:calc(30px / var(--pfz))!important;right:calc(16px / var(--pfz))!important;gap:calc(5px / var(--pfz))!important}
+  body .pf .pf-topbar .pf-nav-toggle span,body .pf .pf-topbar .pf-nav-toggle::after{width:calc(18px / var(--pfz))!important;height:calc(1.4px / var(--pfz))!important}
+  body .pf .pf-hero .pf-kicker{margin-top:calc(10px / var(--pfz))!important;max-width:calc(158px / var(--pfz))!important}
+  body .pf .pf-hero .pf-display.pf-question{margin-top:calc(19px / var(--pfz))!important}
+}
+
+/* ===== v59 phone hero: second button is the outline one, chips stay pills ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-hero-actions a.pf-btn.pf-btn-primary{
+    background:transparent!important;background-color:transparent!important;
+    border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;
+    box-shadow:none!important;justify-content:center!important;
+  }
+  body .pf .pf-hero .pf-hero-actions a.pf-btn.pf-btn-primary::after{display:none!important;content:none!important}
+  body .pf .pf-hero .pf-hero-actions a.pf-btn.pf-btn-primary::before{display:none!important;content:none!important}
+  body .pf .pf-hero .pf-hero-picker .pf-chips{
+    display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;
+    gap:calc(6px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-chips > *{
+    flex:0 0 auto!important;width:auto!important;min-width:0!important;
+    height:calc(30px / var(--pfz))!important;min-height:calc(30px / var(--pfz))!important;max-height:calc(30px / var(--pfz))!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    white-space:nowrap!important;border-radius:999px!important;
+    padding:0 calc(12px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-chips > * svg{width:calc(14px / var(--pfz))!important;height:calc(14px / var(--pfz))!important;flex:0 0 auto!important}
+}
+
+/* ===== v60 phone chips: inline pills, 48 tall, label beside the icon ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-hero-picker .pf-picker-options{
+    display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;
+    gap:calc(8px / var(--pfz))!important;height:auto!important;max-height:none!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip{
+    flex:0 0 auto!important;width:auto!important;min-width:0!important;
+    height:calc(48px / var(--pfz))!important;min-height:calc(48px / var(--pfz))!important;max-height:calc(48px / var(--pfz))!important;
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    gap:calc(7px / var(--pfz))!important;white-space:nowrap!important;
+    border-radius:999px!important;padding:0 calc(15px / var(--pfz))!important;
+    font-size:calc(14px / var(--pfz))!important;line-height:1!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip svg{width:calc(16px / var(--pfz))!important;height:calc(16px / var(--pfz))!important;flex:0 0 auto!important}
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip span{white-space:nowrap!important;display:inline-block!important}
+  body .pf .pf-hero .pf-hero-picker{margin-top:calc(24px / var(--pfz))!important}
+  body .pf .pf-hero .pf-hero-picker .pf-picker-label{font-size:calc(17px / var(--pfz))!important;line-height:calc(20px / var(--pfz))!important;margin:0 0 calc(18px / var(--pfz))!important}
+}
+
+/* ===== v61 phone hero: swash clear of the descenders, no stray icon disc ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-qa{padding-bottom:calc(22px / var(--pfz))!important}
+  body .pf .pf-hero .pf-swash-box{bottom:calc(3px / var(--pfz))!important;height:calc(13px / var(--pfz))!important;width:calc(112px / var(--pfz))!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost::before{
+    content:none!important;display:none!important;background:none!important;border:0!important;width:0!important;height:0!important;
+  }
+}
