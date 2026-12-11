@@ -835,3 +835,13 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   }
   #brands > *{position:relative!important;z-index:1!important}
 }
+
+/* ===== v68 phone hero: close the drift, melt the glow into the black ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-intro{margin-top:calc(0px / var(--pfz))!important}
+  body .pf .pf-hero .pf-avatar-stage{margin-top:calc(12px / var(--pfz))!important}
+  body .pf .pf-hero .pf-avatar-stage::before{
+    -webkit-mask-image:radial-gradient(ellipse 108% 96% at 50% 50%,#000 8%,rgba(0,0,0,.72) 40%,rgba(0,0,0,.3) 72%,rgba(0,0,0,0) 100%)!important;
+    mask-image:radial-gradient(ellipse 108% 96% at 50% 50%,#000 8%,rgba(0,0,0,.72) 40%,rgba(0,0,0,.3) 72%,rgba(0,0,0,0) 100%)!important;
+  }
+}
