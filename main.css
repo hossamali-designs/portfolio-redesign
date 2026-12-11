@@ -1284,3 +1284,11 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-hero .pf-hero-actions{margin-top:calc(14px / var(--pfz))!important}
   body .pf .pf-hero .pf-avatar-stage{margin-top:calc(6px / var(--pfz))!important}
 }
+
+@media (max-width:899px){
+  body .pf .pf-hero .pf-kicker{font-size:calc(12.5px / var(--pfz))!important;letter-spacing:.12em!important}
+  body .pf .pf-hero .pf-display.pf-question{font-size:calc(39px / var(--pfz))!important;line-height:calc(36px / var(--pfz))!important;letter-spacing:-.03em!important;max-width:none!important;width:100%!important}
+  body .pf .pf-hero .pf-display em{font-size:calc(39px / var(--pfz))!important;line-height:calc(36px / var(--pfz))!important;letter-spacing:-.03em!important}
+  body .pf .pf-hero .pf-intro{font-size:calc(14px / var(--pfz))!important;line-height:calc(18px / var(--pfz))!important;max-width:calc(320px / var(--pfz))!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn{font-size:calc(15px / var(--pfz))!important}
+}
