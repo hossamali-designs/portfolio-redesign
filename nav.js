@@ -196,7 +196,34 @@
     d.innerHTML='<i></i><i></i><i></i>';
     st.parentNode.insertBefore(d, st.nextSibling);
   }
-  function apply(){ bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); dots(); }
+  function brandsPager(){
+    var mq=document.querySelector('.pf-brandmarquee');
+    if(!mq||!mq.parentNode||document.querySelector('.pf-brandspager')) return;
+    var wrap=document.createElement('div'); wrap.className='pf-brandspager';
+    var prev=document.createElement('button'); prev.type='button'; prev.className='pf-bpager-btn'; prev.setAttribute('aria-label','Previous brands');
+    prev.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var next=document.createElement('button'); next.type='button'; next.className='pf-bpager-btn'; next.setAttribute('aria-label','Next brands');
+    next.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cnt=document.createElement('span'); cnt.className='pf-bpager-count'; cnt.innerHTML='<b>01</b> / 50+';
+    wrap.appendChild(prev); wrap.appendChild(cnt); wrap.appendChild(next);
+    var note=mq.parentNode.querySelector('.pf-brands-note');
+    if(note&&note.parentNode) note.parentNode.insertBefore(wrap, note); else mq.parentNode.insertBefore(wrap, mq.nextSibling);
+    var track=document.querySelector('.pf-brandtrack');
+    var STEP=128, TOTAL=50, nudge=0, last=1;
+    function setCount(n){ if(n===last) return; last=n; cnt.innerHTML='<b>'+('0'+n).slice(-2)+'</b> / 50+'; }
+    function read(){
+      if(!track) return last;
+      var m=new WebKitCSSMatrix(getComputedStyle(track).transform);
+      var x=(-m.m41)+nudge;
+      var i=Math.floor(x/STEP)+1;
+      return Math.min(TOTAL,Math.max(1,i));
+    }
+    function loop(){ setCount(read()); requestAnimationFrame(loop); }
+    requestAnimationFrame(loop);
+    prev.addEventListener('click',function(){ if(!track) return; track.style.animationPlayState='paused'; nudge-=STEP; track.style.marginLeft=nudge+'px'; last=0; setCount(read()); });
+    next.addEventListener('click',function(){ if(!track) return; track.style.animationPlayState='paused'; nudge+=STEP; track.style.marginLeft=(-nudge)+'px'; last=0; setCount(read()); });
+  }
+  function apply(){ bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); dots(); brandsPager(); }
   var tries=0;
   var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });

@@ -858,3 +858,115 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
     mask-image:radial-gradient(ellipse 150% 132% at 50% 50%,#000 0%,rgba(0,0,0,.82) 26%,rgba(0,0,0,.5) 52%,rgba(0,0,0,.22) 76%,rgba(0,0,0,0) 100%)!important;
   }
 }
+
+/* ===== v70 phone hero: drift closed to the mock, quiet pager arrows round the dots ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-intro{margin-top:calc(-15px / var(--pfz))!important}
+  body .pf .pf-hero .pf-swash-box{bottom:calc(18px / var(--pfz))!important}
+  body .pf .pf-hero .pf-avatar-stage{margin-top:calc(0px / var(--pfz))!important}
+  body .pf .pf-hero .pf-pager{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:calc(16px / var(--pfz))!important;margin:calc(9px / var(--pfz)) 0 0!important;
+  }
+  body .pf .pf-hero .pf-pager .pf-dots-new{margin:0!important}
+  body .pf .pf-hero .pf-pager-arrow{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:calc(22px / var(--pfz))!important;height:calc(22px / var(--pfz))!important;
+    padding:0!important;margin:0!important;background:none!important;border:0!important;
+    color:rgba(255,255,255,.5)!important;font-size:calc(17px / var(--pfz))!important;line-height:1!important;
+    cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;
+  }
+  body .pf .pf-hero .pf-pager-arrow:active{color:#fff!important}
+}
+
+/* ===== v71 phone hero: swash as a thin underline hugging the last line, paragraph on the mock's 236 ===== */
+@media (max-width:899px){
+  body .pf .pf-hero .pf-qa{padding-bottom:calc(22px / var(--pfz))!important}
+  body .pf .pf-hero .pf-swash-box{
+    bottom:calc(20px / var(--pfz))!important;height:calc(8px / var(--pfz))!important;width:calc(112px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-intro{margin-top:calc(-15px / var(--pfz))!important}
+}
+
+/* ===== v72 phone brands: numbers and text measured off his clean reference (1024 wide -> 390) ===== */
+@media (max-width:899px){
+  #brands .pf-brands-top{display:grid!important;grid-template-columns:calc(138px / var(--pfz)) 1fr!important;column-gap:0!important;row-gap:0!important;align-items:start!important}
+  #brands .pf-brands-lockup{grid-column:1/-1!important;margin:0 0 calc(28px / var(--pfz))!important}
+  #brands .pf-brands-statcell{grid-column:1!important;width:calc(138px / var(--pfz))!important;margin:0!important}
+  #brands .pf-brands-statcell-inner{font-size:calc(23px / var(--pfz))!important;line-height:calc(25px / var(--pfz))!important;letter-spacing:-.01em!important}
+  #brands .pf-brands-statcell-inner .pf-statnum{font-size:calc(70px / var(--pfz))!important;line-height:calc(56px / var(--pfz))!important;letter-spacing:-.03em!important;display:inline-block!important}
+  #brands .pf-brands-para{
+    grid-column:2!important;position:relative!important;
+    margin:calc(38px / var(--pfz)) 0 0!important;padding:0 0 0 calc(55px / var(--pfz))!important;
+    border-left:0!important;width:calc(163px / var(--pfz))!important;
+    font-size:calc(13px / var(--pfz))!important;line-height:calc(14.1px / var(--pfz))!important;
+    color:rgba(255,255,255,.62)!important;
+  }
+  #brands .pf-brands-para::before{
+    content:""!important;position:absolute!important;left:0!important;top:calc(-6px / var(--pfz))!important;
+    width:1px!important;height:calc(91px / var(--pfz))!important;background:rgba(255,255,255,.16)!important;
+  }
+  /* pager: two quiet circles with a live counter between them */
+  #brands .pf-brandspager{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:calc(26px / var(--pfz))!important;margin:calc(26px / var(--pfz)) 0 calc(24px / var(--pfz))!important;
+  }
+  #brands .pf-bpager-btn{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:calc(28px / var(--pfz))!important;height:calc(28px / var(--pfz))!important;padding:0!important;
+    background:none!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:50%!important;
+    color:rgba(255,255,255,.85)!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;
+  }
+  #brands .pf-bpager-btn svg{width:calc(14px / var(--pfz))!important;height:calc(14px / var(--pfz))!important}
+  #brands .pf-bpager-count{font-size:calc(15px / var(--pfz))!important;letter-spacing:.02em!important;color:rgba(255,255,255,.55)!important}
+  #brands .pf-bpager-count b{color:var(--pf-accent,#ff2d3f)!important;font-weight:700!important}
+}
+
+/* ===== v73 phone brands: the label lives in .pf-brands-intro, the number in .pf-statnum ===== */
+@media (max-width:899px){
+  #brands .pf-brands-intro{font-size:calc(23px / var(--pfz))!important;line-height:calc(25px / var(--pfz))!important;letter-spacing:-.01em!important;margin:0!important}
+  #brands .pf-brands-intro .pf-statnum{font-size:calc(70px / var(--pfz))!important;line-height:calc(56px / var(--pfz))!important;letter-spacing:-.03em!important;display:inline-block!important;vertical-align:baseline!important}
+}
+
+/* ===== v74 phone brands: proportions taken from his reference, number scaled up, label on one line ===== */
+@media (max-width:899px){
+  #brands .pf-brands-top{grid-template-columns:calc(130px / var(--pfz)) 1fr!important}
+  #brands .pf-brands-statcell{width:calc(130px / var(--pfz))!important}
+  #brands .pf-brands-intro{font-size:calc(15px / var(--pfz))!important;line-height:calc(19px / var(--pfz))!important;white-space:nowrap!important;margin:calc(6px / var(--pfz)) 0 0!important}
+  #brands .pf-brands-intro .pf-statnum{font-size:calc(54px / var(--pfz))!important;line-height:calc(46px / var(--pfz))!important;letter-spacing:-.03em!important}
+  #brands .pf-brands-para{
+    margin:calc(26px / var(--pfz)) 0 0!important;padding-left:calc(44px / var(--pfz))!important;
+    width:calc(189px / var(--pfz))!important;font-size:calc(13px / var(--pfz))!important;line-height:calc(17px / var(--pfz))!important;
+  }
+  #brands .pf-brands-para::before{height:calc(82px / var(--pfz))!important;top:calc(-4px / var(--pfz))!important}
+}
+
+/* ===== v75 phone brands: paragraph drops to its reference line, label stays on one line ===== */
+@media (max-width:899px){
+  #brands .pf-brands-para{margin:calc(48px / var(--pfz)) 0 0!important}
+  #brands .pf-brands-top{align-items:start!important}
+}
+
+/* ===== v76 phone brands: number on its own line with the label beneath it, sizes to the reference ===== */
+@media (max-width:899px){
+  #brands .pf-brands-intro .pf-statnum{display:block!important;font-size:calc(64px / var(--pfz))!important;line-height:calc(54px / var(--pfz))!important}
+  #brands .pf-brands-intro{font-size:calc(17px / var(--pfz))!important;line-height:calc(21px / var(--pfz))!important;margin:calc(4px / var(--pfz)) 0 0!important}
+  #brands .pf-brands-para{margin:calc(44px / var(--pfz)) 0 0!important}
+}
+
+/* ===== v77 phone brands: final numbers off the clean reference (1024px wide, content 103..794) ===== */
+@media (max-width:899px){
+  #brands .pf-brands-top{grid-template-columns:calc(159px / var(--pfz)) 1fr!important}
+  #brands .pf-brands-statcell{width:calc(159px / var(--pfz))!important}
+  #brands .pf-brands-intro .pf-statnum{font-size:calc(76px / var(--pfz))!important;line-height:calc(64px / var(--pfz))!important}
+  #brands .pf-brands-para{
+    padding-left:calc(57px / var(--pfz))!important;width:calc(183px / var(--pfz))!important;
+    margin-top:calc(52px / var(--pfz))!important;
+  }
+  #brands .pf-brands-para::before{height:calc(96px / var(--pfz))!important;top:calc(-10px / var(--pfz))!important}
+}
+
+/* ===== v78 phone brands: paragraph set to the reference's smaller measure ===== */
+@media (max-width:899px){
+  #brands .pf-brands-para{font-size:calc(12px / var(--pfz))!important;line-height:calc(16px / var(--pfz))!important}
+}
