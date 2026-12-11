@@ -86,7 +86,7 @@
     if(!qa||qa.querySelector('.pf-swash-box')) return;
     var box=document.createElement('div'); box.className='pf-swash-box';
     var img=document.createElement('img');
-    img.className='pf-swash'; img.src='./assets/swash.webp'; img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
+    img.className='pf-swash'; img.src='./assets/swash-stroke.webp'; img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
     box.appendChild(img); qa.appendChild(box);
   }
 
