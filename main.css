@@ -647,15 +647,19 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 
 /* ===== v56 desktop brands background: his art, compressed to 19.7KB ===== */
 @media (min-width:900px){
-  #brands{
-    position:relative!important;
+  #brands{position:relative!important;background:none!important;overflow:visible!important}
+  #brands::before{
+    content:""!important;display:block!important;position:absolute!important;
+    top:0!important;bottom:0!important;left:50%!important;
+    width:calc(100vw / var(--pfz))!important;transform:translateX(-50%)!important;
     background-color:#000!important;
     background-image:
-      linear-gradient(to right,rgba(0,0,0,.55) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,0) 62%),
+      linear-gradient(to right,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 34%,rgba(0,0,0,0) 58%),
       url(./assets/brands-bg.webp)!important;
-    background-position:center top,center top!important;
+    background-position:center center,center center!important;
     background-size:100% 100%,100% 100%!important;
     background-repeat:no-repeat,no-repeat!important;
+    z-index:0!important;pointer-events:none!important;
   }
   #brands > *{position:relative!important;z-index:1!important}
 }
