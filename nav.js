@@ -307,7 +307,7 @@
         panels[i].style.width=P+'px'; panels[i].style.height=hi+'px';
         panels[i].style.marginRight=(i<panels.length-1?G:0)+'px';
         var f=panels[i].querySelector('.pf-cav-face'); if(f){ f.style.width=P+'px'; f.style.height=hi+'px'; }
-        var r=panels[i].querySelector('.pf-cav-refl'); if(r) r.style.height=Math.round(hi*0.42)+'px';
+        var r=panels[i].querySelector('.pf-cav-refl'); if(r) r.style.height=Math.round(hi*0.19)+'px';
         panels[i].classList.toggle('left',i<idx);
         panels[i].classList.toggle('right',i>idx);
       }
