@@ -3413,3 +3413,6 @@ body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--
 /* Selected work: two equal rows fill the grid box, so the cards take the row height exactly */
 body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{grid-template-rows:1fr 1fr!important;align-content:stretch!important}
 body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:100%!important;align-self:stretch!important}
+
+/* Selected work: stop the card's own content from setting the row height */
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{min-height:0!important;overflow:hidden!important}
