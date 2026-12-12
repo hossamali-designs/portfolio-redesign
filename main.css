@@ -3191,3 +3191,17 @@ body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{padding-left:
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{height:34px!important;padding:0 14px!important;font-size:15px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav{margin-left:56px!important;width:1185px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-clip{height:338px!important;overflow:hidden!important}
+
+/* latest projects: vertical corrections from the live measurement */
+body .pf section.file-group:has(.pf-work-filters) .file-group-head .file-group-heading{margin-top:-14px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{margin-top:-38px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav{margin-top:-63px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-foot{margin-left:34px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{justify-content:center!important;text-align:center!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(1){width:95px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(2){width:161px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(3){width:101px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(4){width:106px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(5){width:84px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(6){width:83px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(7){width:82px!important}
