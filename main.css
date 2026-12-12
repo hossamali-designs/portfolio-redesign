@@ -2762,3 +2762,9 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 @media (min-width:900px){
   body .pf>section:has(.pf-about-grid) .file-rows{margin-top:calc(-14px / var(--pfz))!important}
 }
+
+/* ===== About: label to 441, rows to 476 ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .file-rows{margin-top:calc(-26px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-rows::before{margin-bottom:calc(30px / var(--pfz))!important}
+}
