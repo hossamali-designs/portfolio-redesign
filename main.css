@@ -3371,3 +3371,8 @@ body .pf>.pf-work-anchor:first-of-type{padding-top:0!important;padding-bottom:0!
 body .pf>.pf-work-anchor:first-of-type .pf-brands-top{top:28px!important}
 body .pf>.pf-work-anchor:first-of-type .pf-brandmarquee{top:234px!important}
 body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:592px!important}
+
+/* hero: the headline to his cap height (his G is 57, ours was 42 at 60px), block held to his 212
+   by the leading, and the measure widened so it keeps his three lines */
+body .pf .pf-hero .pf-qa{width:720px!important}
+body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1{font-size:81px!important;line-height:.873!important}
