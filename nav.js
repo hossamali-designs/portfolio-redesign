@@ -199,6 +199,20 @@
     },true);
   }
 
+  /* hash jumps land before the app has settled, so re-apply the position once it has */
+  function snapToHash(){
+    var h=(location.hash||'').slice(1); if(!h) return;
+    var el=document.getElementById(h); if(!el) return;
+    var sc=scroller(); if(!sc) return;
+    var rootEl=document.getElementById('root');
+    var pad=parseFloat(getComputedStyle(rootEl).scrollPaddingTop)||0;
+    var d=el.getBoundingClientRect().top-pad;
+    if(Math.abs(d)>1) sc.scrollTop+=d;
+  }
+  window.addEventListener('load',function(){ setTimeout(snapToHash,250); });
+  setTimeout(snapToHash,1500);
+  setTimeout(snapToHash,3000);
+
   /* ---- brands section: his mock's text layout, marquee left alone ---- */
   function brands(){
     var sec=document.getElementById('brands');
