@@ -1416,8 +1416,8 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
     width:100%!important;height:100%!important;object-fit:cover!important;
     border-radius:18px!important;transform:none!important;
   }
-  body .pf .pf-cav-side-l{transform-origin:100% 50%!important;transform:rotateY(34deg)!important}
-  body .pf .pf-cav-side-r{transform-origin:0% 50%!important;transform:rotateY(-34deg)!important}
+  body .pf .pf-cav-side-l{transform-origin:100% 50%!important;transform:perspective(1100px) rotateY(34deg)!important}
+  body .pf .pf-cav-side-r{transform-origin:0% 50%!important;transform:perspective(1100px) rotateY(-34deg)!important}
   /* the centre panel's lateral shadow falling onto the flankers */
   body .pf .pf-cav-side-l::after,
   body .pf .pf-cav-side-r::after{
