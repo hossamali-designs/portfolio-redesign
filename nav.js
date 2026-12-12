@@ -381,6 +381,7 @@
   function build(){
     var st=document.querySelector('.pf-work-stage'); if(!st||st.querySelector('.pf-cav')) return;
     var wrap=el('div','pf-cav pf-cav-noanim');
+    var clip=el('div','pf-cav-clip');
     var vp=el('div','pf-cav-vp');
     var slots=[];
     for(var i=0;i<IMGS.length;i++){
@@ -413,9 +414,9 @@
     prev.type='button'; next.type='button'; prev.setAttribute('aria-label','Previous panel'); next.setAttribute('aria-label','Next panel');
     prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
     next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
-    vp.appendChild(prev); vp.appendChild(next);
+    clip.appendChild(vp); clip.appendChild(prev); clip.appendChild(next);
     foot.appendChild(meta);
-    wrap.appendChild(vp); wrap.appendChild(dots); wrap.appendChild(foot);
+    wrap.appendChild(clip); wrap.appendChild(dots); wrap.appendChild(foot);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
     built=wrap; els={vp:vp,slots:slots,dots:dots,prev:prev,next:next};
     var geo={off:0,off2:0}, lastW=0;
@@ -424,14 +425,16 @@
       var n=slots.length;
       for(var i=0;i<n;i++){
         var d=i-idx; if(d>n/2) d-=n; if(d<-n/2) d+=n;
-        var s=slots[i], X, A, S, O, Z;
-        if(d===0){ X=0; A=0; S=1; O=1; Z=30; }
-        else if(d===-1){ X=-geo.off; A=34; S=0.6; O=1; Z=10; }
-        else if(d===1){ X=geo.off; A=-34; S=0.6; O=1; Z=10; }
-        else if(d<0){ X=-geo.off2; A=42; S=0.46; O=0; Z=1; }
-        else { X=geo.off2; A=-42; S=0.46; O=0; Z=1; }
-        s.style.transform='perspective(700px) translate3d('+X+'px,0,0) rotateY('+A+'deg) scale('+S+')';
-        s.style.opacity=O; s.style.zIndex=Z;
+        var s=slots[i], X, A, S, O, D;
+        /* depth carries the stacking order: the centre sits nearest, so the browser
+           always draws it in front of both flankers and nothing can pop over it */
+        if(d===0){ X=0; A=0; S=1; O=1; D=0; }
+        else if(d===-1){ X=-geo.off; A=34; S=0.72; O=1; D=-260; }
+        else if(d===1){ X=geo.off; A=-34; S=0.72; O=1; D=-260; }
+        else if(d<0){ X=-geo.off2; A=42; S=0.66; O=0; D=-420; }
+        else { X=geo.off2; A=-42; S=0.66; O=0; D=-420; }
+        s.style.transform='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
+        s.style.opacity=O;
       }
     }
     function size(){
@@ -451,7 +454,7 @@
       for(var i=0;i<slots.length;i++){
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
-      geo.off=Math.round(P*(phone?0.62:1.00)); geo.off2=Math.round(P*1.80);
+      geo.off=Math.round(P*(phone?0.62:0.70)); geo.off2=Math.round(P*1.45);
       var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';

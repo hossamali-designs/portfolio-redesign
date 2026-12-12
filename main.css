@@ -1646,3 +1646,15 @@ body .pf .pf-cav-count,body .pf .pf-cav-bar{display:none!important}
     color:rgba(255,255,255,.66)!important;
   }
 }
+
+/* ===== Cavilo: a real 3D context. The clipping shell keeps overflow:hidden off the
+   perspective element, so the track can keep preserve-3d and the browser sorts the
+   panels by depth: the centre is always in front, the flankers tuck behind it. ===== */
+body .pf .pf-cav-clip{position:relative!important;width:100%!important;overflow:hidden!important}
+body .pf .pf-cav-vp{
+  perspective:1400px!important;perspective-origin:50% 45%!important;
+  transform-style:preserve-3d!important;overflow:visible!important;
+  position:relative!important;z-index:0!important;
+}
+body .pf .pf-cav-slot{transform-style:preserve-3d!important;z-index:auto!important}
+body .pf .pf-cav-btn{z-index:60!important}
