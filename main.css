@@ -3113,6 +3113,38 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   main.file-card{padding-left:0;padding-right:0;width:1280px;max-width:1280px;margin-left:0;margin-right:0}
   .pf{width:1280px;max-width:1280px;margin:0;padding:0;overflow-x:clip}
   .pf-brandmarquee{overflow:hidden}
+  /* brands: static 6x3 grid inside the mock's margins, intro block and footer row from the mock */
+  body .pf .pf-brands-top{position:absolute!important;left:82px!important;top:90px!important;width:1116px!important;height:196px!important}
+  body .pf .pf-brands-top .file-group-label{position:absolute!important;left:0!important;top:0!important;margin:0!important}
+  body .pf .pf-brands-top .file-group-heading{position:absolute!important;left:0!important;top:21px!important;margin:0!important}
+  body .pf .pf-brands-top .pf-brands-intro{position:absolute!important;left:454px!important;top:25px!important;margin:0!important}
+  body .pf .pf-brands-top .pf-brands-para{position:absolute!important;left:722px!important;top:36px!important;width:394px!important;margin:0!important}
+  body .pf .pf-brandmarquee{position:absolute!important;left:82px!important;top:286px!important;width:1116px!important;overflow:visible!important}
+  body .pf .pf-brandrow{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:12.5px!important;animation:none!important;transform:none!important;width:1116px!important;margin:0 0 12.5px 0!important}
+  body .pf .pf-brandrow .pf-brandcell:nth-child(n+7){display:none!important}
+  body .pf .pf-brandcell{height:107px!important;min-height:107px!important;max-height:107px!important}
+  body .pf .pf-brandrow:nth-child(1) .pf-brandcell:nth-child(1){order:6!important}
+  body .pf .pf-brandrow:nth-child(1) .pf-brandcell:nth-child(2){order:1!important}
+  body .pf .pf-brandrow:nth-child(1) .pf-brandcell:nth-child(3){order:2!important}
+  body .pf .pf-brandrow:nth-child(1) .pf-brandcell:nth-child(4){order:3!important}
+  body .pf .pf-brandrow:nth-child(1) .pf-brandcell:nth-child(5){order:4!important}
+  body .pf .pf-brandrow:nth-child(1) .pf-brandcell:nth-child(6){order:5!important}
+  body .pf .pf-brandrow:nth-child(2) .pf-brandcell:nth-child(1){order:2!important}
+  body .pf .pf-brandrow:nth-child(2) .pf-brandcell:nth-child(2){order:3!important}
+  body .pf .pf-brandrow:nth-child(2) .pf-brandcell:nth-child(3){order:4!important}
+  body .pf .pf-brandrow:nth-child(2) .pf-brandcell:nth-child(4){order:5!important}
+  body .pf .pf-brandrow:nth-child(2) .pf-brandcell:nth-child(5){order:6!important}
+  body .pf .pf-brandrow:nth-child(2) .pf-brandcell:nth-child(6){order:1!important}
+  body .pf .pf-brandrow:nth-child(3) .pf-brandcell:nth-child(1){order:6!important}
+  body .pf .pf-brandrow:nth-child(3) .pf-brandcell:nth-child(2){order:1!important}
+  body .pf .pf-brandrow:nth-child(3) .pf-brandcell:nth-child(3){order:2!important}
+  body .pf .pf-brandrow:nth-child(3) .pf-brandcell:nth-child(4){order:3!important}
+  body .pf .pf-brandrow:nth-child(3) .pf-brandcell:nth-child(5){order:4!important}
+  body .pf .pf-brandrow:nth-child(3) .pf-brandcell:nth-child(6){order:5!important}
+  body .pf .pf-brands-foot{position:absolute!important;left:82px!important;top:644px!important;width:1116px!important;height:40px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important}
+  body .pf .pf-brands-foot .pf-brands-note{position:static!important;margin:0!important}
+  body .pf .pf-brands-foot .pf-bpager-count{position:static!important;margin:0!important}
+
   /* hero: his export as the background at 1280x720, content placed from the mock */
   body .pf .pf-hero{position:relative;direction:ltr!important;padding:0!important;height:815px!important;min-height:815px!important;max-height:none!important;margin:0!important}
   body .pf .pf-hero::before{background-image:url(./assets/hero-bg.png)!important;background-size:1280px 720px!important;background-position:0 0!important;background-repeat:no-repeat!important;width:1280px!important;height:720px!important;top:0!important;left:0!important}
