@@ -3166,3 +3166,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf .pf-hero .pf-fx-mark{opacity:1!important;translate:22px -217.5px!important;scale:.545!important}
   body .pf .pf-hero .pf-hero-picker{position:absolute!important;left:77px!important;top:720px!important;margin:0!important;width:1126px!important}
 }
+
+/* brands: the cells live inside .pf-brandtrack, so the grid goes there */
+body .pf .pf-brandtrack{display:grid!important;grid-template-columns:repeat(6,175.6px)!important;gap:12.5px!important;animation:none!important;transform:none!important;width:1116px!important;padding:0!important;margin:0!important}
+body .pf .pf-brandtrack .pf-brandcell{width:100%!important;max-width:none!important;min-width:0!important;flex:none!important}
