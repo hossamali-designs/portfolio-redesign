@@ -2859,3 +2859,17 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf-reveal:has(.pf-about-grid){overflow:visible!important}
   body .pf>section:has(.pf-about-grid)::before{background-color:#080203!important}
 }
+
+/* ===== About: artwork on the full-width page card so no panel edge can read ===== */
+@media (min-width:900px){
+  body .file-card{background-color:#080203!important;position:relative!important}
+  body .pf>section:has(.pf-about-grid)::before{display:none!important}
+  body .file-card::before{
+    content:""!important;position:absolute!important;z-index:0!important;pointer-events:none!important;
+    left:calc(1px / var(--pfz))!important;top:calc(4349px / var(--pfz))!important;
+    width:calc(1321px / var(--pfz))!important;height:calc(743px / var(--pfz))!important;
+    background:url(./assets/about-bg.png) center/100% 100% no-repeat!important;
+    mix-blend-mode:screen!important;
+  }
+  body .pf{position:relative!important;z-index:1!important;background:transparent!important}
+}
