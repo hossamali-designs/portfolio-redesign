@@ -21,7 +21,8 @@
 
 
 /* === single scale model: 1280 design canvas scaled to viewport width === */
-:root{--pfz:1}
+/* design frame height (1280x1226) - every page is one frame tall */
+:root{--pfz:1;--pg:1226px}
 @media (min-width:900px){
   html{overflow-x:hidden}
   body{margin:0;padding:0}
