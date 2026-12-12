@@ -2139,3 +2139,26 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     margin-top:calc(6px / var(--pfz))!important;
   }
 }
+
+/* ===== Skills & Tools: fit one screen ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-stats) .pf-subhead{
+    margin:calc(10px / var(--pfz)) 0 calc(8px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service{
+    height:calc(58px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services{
+    gap:calc(8px / var(--pfz)) calc(33px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service::before{
+    width:calc(44px / var(--pfz))!important;height:calc(44px / var(--pfz))!important;
+    left:calc(9px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service{
+    padding-left:calc(64px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .file-group-heading{
+    font-size:calc(66px / var(--pfz))!important;
+  }
+}
