@@ -2917,3 +2917,47 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     box-sizing:border-box!important;
   }
 }
+
+/* ===== About: restore the mock's content inset now that the section is flush ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    padding-left:calc(153.6px / var(--pfz))!important;
+    padding-right:calc(153.6px / var(--pfz))!important;
+  }
+}
+
+/* ===== Creative process: the lit state travels 01 -> 02 -> 03 -> 04 on a slow cross-fading loop ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:first-child .pf-step{
+    border-color:rgba(255,255,255,.10)!important;
+    background:linear-gradient(165deg,rgba(255,255,255,.035),rgba(255,255,255,.008))!important;
+    box-shadow:none!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step{position:relative!important}
+  body .pf>section.file-group:has(.pf-process) .pf-step::after{
+    content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+    border:1px solid rgba(242,49,62,.55)!important;
+    border-radius:calc(10px / var(--pfz))!important;
+    background:linear-gradient(165deg,rgba(242,49,62,.17),rgba(242,49,62,.03) 60%,rgba(242,49,62,.05))!important;
+    box-shadow:0 0 calc(34px / var(--pfz)) rgba(242,49,62,.22),inset 0 0 calc(24px / var(--pfz)) rgba(242,49,62,.10)!important;
+    opacity:0!important;
+    animation:pfStepLit 16s linear infinite!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(1) .pf-step::after{animation-delay:0s!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(2) .pf-step::after{animation-delay:4s!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(3) .pf-step::after{animation-delay:8s!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(4) .pf-step::after{animation-delay:12s!important}
+}
+@keyframes pfStepLit{
+  0%{opacity:0}
+  4%{opacity:1}
+  21%{opacity:1}
+  25%{opacity:0}
+  100%{opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  @media (min-width:900px){
+    body .pf>section.file-group:has(.pf-process) .pf-step::after{animation:none!important;opacity:0!important}
+    body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:first-child .pf-step::after{opacity:1!important}
+  }
+}
