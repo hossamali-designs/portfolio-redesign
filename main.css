@@ -1698,3 +1698,13 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>.pf-work-anchor:nth-of-type(2),
   body .pf>section.file-group{padding-top:calc(10px / var(--pfz))!important}
 }
+
+/* ===== hero avatar: 30 percent smaller and centred in the right-hand column ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage{
+    height:calc(220px / var(--pfz))!important;
+    justify-self:center!important;
+    align-self:center!important;
+    margin:0 auto!important;
+  }
+}
