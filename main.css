@@ -3169,7 +3169,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 }
 
 /* brands: the cells live inside .pf-brandtrack, so the grid goes there */
-body .pf .pf-brandtrack{display:grid!important;grid-template-columns:repeat(6,175.6px)!important;gap:12.5px!important;animation:none!important;transform:none!important;width:1116px!important;padding:0!important;margin:0!important}
+body .pf .pf-brandtrack{display:grid!important;grid-template-columns:repeat(6,175.6px)!important;gap:12.5px!important;width:1116px!important;padding:0!important;margin:0!important}
 body .pf .pf-brandtrack .pf-brandcell{width:100%!important;max-width:none!important;min-width:0!important;flex:none!important}
 
 /* brands band: pin the real children (lockup, stat, para) and the mock's divider */
@@ -3432,3 +3432,4 @@ body .pf .pf-brandtrack .pf-brandcell{width:175.6px!important;min-width:175.6px!
 body .pf .pf-brandrow-rev .pf-brandtrack{animation-direction:reverse!important}
 body .pf .pf-brandrow:hover .pf-brandtrack{animation-play-state:paused!important}
 body .pf .pf-brandspager{display:none!important}
+body .pf .pf-brands-foot .pf-brandspager{display:none!important}
