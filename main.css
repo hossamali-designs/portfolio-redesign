@@ -3205,3 +3205,8 @@ body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-ch
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(5){width:84px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(6){width:83px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(7){width:82px!important}
+
+/* latest projects: chips on one line, foot row down to the mock */
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{font-size:13px!important;padding:0!important;white-space:nowrap!important;line-height:1!important;height:34px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{margin-top:-20px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-foot{margin-top:36px!important}
