@@ -1312,7 +1312,7 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   /* ---------- hero: starts below the fixed bar, fills the screen ---------- */
   body .pf{margin-top:0!important}
   body .pf .pf-hero{
-    min-height:942px!important;
+    min-height:calc(100vh / var(--pfz))!important;
     box-sizing:border-box!important;
     padding-top:104px!important;
     padding-bottom:34px!important;
