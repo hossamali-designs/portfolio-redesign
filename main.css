@@ -3198,13 +3198,7 @@ body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{margin-top:-3
 body .pf section.file-group:has(.pf-work-filters) .pf-cav{margin-top:-63px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-foot{margin-left:34px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{justify-content:center!important;text-align:center!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(1){width:95px!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(2){width:161px!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(3){width:101px!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(4){width:106px!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(5){width:84px!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(6){width:83px!important}
-body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip:nth-child(7){width:82px!important}
+
 
 /* latest projects: chips on one line, foot row down to the mock */
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{font-size:13px!important;padding:0!important;white-space:nowrap!important;line-height:1!important;height:34px!important}
@@ -3253,3 +3247,9 @@ body .pf>section:has(.pf-about-grid) .pf-about-motto{left:116px!important;top:57
 /* about: kill the leftover -79 margin on the copy column, motto on the mock's own line */
 body .pf>section:has(.pf-about-grid) .pf-about{margin-left:0!important}
 body .pf>section:has(.pf-about-grid) .pf-about-motto{left:169px!important;top:461px!important}
+
+/* latest projects: chips hug their labels at the page's own type size */
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{width:auto!important;padding:0 16px!important;font-size:14px!important;white-space:nowrap!important}
+/* latest projects: the counter between the arrows */
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{position:absolute!important;left:1082px!important;top:628px!important;width:83px!important;height:30px!important;line-height:30px!important;text-align:center!important;font-size:13px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.62)!important;z-index:7!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-count b{color:#ff2d3f!important;font-weight:700!important}

@@ -411,12 +411,14 @@
     det.appendChild(cat); det.appendChild(tag); det.appendChild(view);
     meta.appendChild(nm); meta.appendChild(lg); meta.appendChild(det);
     var prev=el('button','pf-cav-btn pf-cav-prev'), next=el('button','pf-cav-btn pf-cav-next');
+    var cnt=el('span','pf-cav-count');
     prev.type='button'; next.type='button'; prev.setAttribute('aria-label','Previous panel'); next.setAttribute('aria-label','Next panel');
     prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
     next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
     clip.appendChild(vp); clip.appendChild(prev); clip.appendChild(next);
     foot.appendChild(meta);
     wrap.appendChild(clip); wrap.appendChild(dots); wrap.appendChild(foot);
+    foot.appendChild(cnt);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
     built=wrap; els={vp:vp,slots:slots,dots:dots,prev:prev,next:next};
     var geo={off:0,off2:0}, lastW=0;
@@ -454,7 +456,7 @@
       for(var i=0;i<slots.length;i++){
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
-      geo.off=Math.round(P*(phone?0.58:0.62)); geo.off2=Math.round(P*1.40);
+      geo.off=Math.round(P*(phone?0.58:0.727)); geo.off2=Math.round(P*1.64);
       var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';
@@ -464,6 +466,7 @@
     }
     function render(){
       place();
+      if(cnt) cnt.innerHTML='<b>'+String(idx+1).padStart(2,'0')+'</b> / '+String(slots.length).padStart(2,'0');
       var ds=els.dots.querySelectorAll('.pf-cav-dot');
       for(var d=0;d<ds.length;d++) ds[d].classList.toggle('on',d===idx);
     }
