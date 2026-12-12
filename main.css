@@ -3387,3 +3387,7 @@ body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1,body .pf .pf-hero .p
 /* Latest Projects: his composition, scaled to the window's free height so the section is one screen */
 body .pf>.pf-work-anchor:nth-of-type(2){height:var(--pg,644px)!important;min-height:var(--pg,644px)!important;overflow:hidden!important}
 body .pf>.pf-work-anchor:nth-of-type(2) .file-group{zoom:0.782!important;padding-top:18px!important}
+
+/* Selected work: his composition scaled to the window's free height, six cards a screen and the rest behind Load more */
+body .pf>.pf-work-anchor:nth-of-type(3){height:var(--pg,644px)!important;min-height:var(--pg,644px)!important;overflow:hidden!important;margin-top:0!important}
+body .pf>.pf-work-anchor:nth-of-type(3) .file-group{zoom:0.671!important;padding-top:18px!important}
