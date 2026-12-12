@@ -2984,3 +2984,36 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     width:calc(640px / var(--pfz))!important;
   }
 }
+
+/* ===== Contact: project-type icons on the picker options and brand marks on the contact buttons ===== */
+@media (min-width:900px){
+  body .pf-cta .pf-picker-chip{display:inline-flex!important;align-items:center!important;gap:calc(10px / var(--pfz))!important}
+  body .pf-cta .pf-picker-chip::before{
+    content:""!important;flex:0 0 auto!important;
+    width:calc(20px / var(--pfz))!important;height:calc(20px / var(--pfz))!important;
+    background-color:#f2313e!important;
+    -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+    -webkit-mask-position:center!important;mask-position:center!important;
+    -webkit-mask-size:contain!important;mask-size:contain!important;
+  }
+  body .pf-cta .pf-picker-chip:nth-child(1)::before{-webkit-mask-image:url(./assets/icons/advertising-campaign.svg);mask-image:url(./assets/icons/advertising-campaign.svg)}
+  body .pf-cta .pf-picker-chip:nth-child(2)::before{-webkit-mask-image:url(./assets/icons/product-visuals.svg);mask-image:url(./assets/icons/product-visuals.svg)}
+  body .pf-cta .pf-picker-chip:nth-child(3)::before{-webkit-mask-image:url(./assets/icons/photo-manipulation.svg);mask-image:url(./assets/icons/photo-manipulation.svg)}
+  body .pf-cta .pf-picker-chip:nth-child(4)::before{-webkit-mask-image:url(./assets/icons/3d-cgi.svg);mask-image:url(./assets/icons/3d-cgi.svg)}
+  body .pf-cta .pf-picker-chip:nth-child(5)::before{-webkit-mask-image:url(./assets/icons/branding.svg);mask-image:url(./assets/icons/branding.svg)}
+  body .pf-cta .pf-picker-chip:nth-child(6)::before{-webkit-mask-image:url(./assets/icons/something-else.svg);mask-image:url(./assets/icons/something-else.svg)}
+
+  body .pf-cta .pf-cta-actions a.pf-btn{display:inline-flex!important;align-items:center!important;gap:calc(9px / var(--pfz))!important}
+  body .pf-cta .pf-cta-actions a.pf-btn::before{
+    content:""!important;flex:0 0 auto!important;
+    width:calc(17px / var(--pfz))!important;height:calc(17px / var(--pfz))!important;
+    background-color:currentColor!important;
+    -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+    -webkit-mask-position:center!important;mask-position:center!important;
+    -webkit-mask-size:contain!important;mask-size:contain!important;
+  }
+  body .pf-cta .pf-cta-actions a[href*="wa.me"]::before{-webkit-mask-image:url(./assets/icons/whatsapp.svg);mask-image:url(./assets/icons/whatsapp.svg)}
+  body .pf-cta .pf-cta-actions a[href*="behance"]::before{-webkit-mask-image:url(./assets/icons/behance.svg);mask-image:url(./assets/icons/behance.svg)}
+  body .pf-cta .pf-cta-actions a[href*="linkedin"]::before{-webkit-mask-image:url(./assets/icons/linkedin.svg);mask-image:url(./assets/icons/linkedin.svg)}
+  body .pf-cta .pf-cta-actions a[href^="mailto:"]::before{-webkit-mask-image:url(./assets/icons/email.svg);mask-image:url(./assets/icons/email.svg)}
+}
