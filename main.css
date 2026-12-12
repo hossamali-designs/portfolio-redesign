@@ -3066,3 +3066,17 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     margin-right:calc(-6vw / var(--pfz))!important;
   }
 }
+
+/* ===== About: content never depends on the reveal observer, and the grid fills the section ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-reveal{
+    opacity:1!important;
+    transform:none!important;
+    height:100%!important;
+    visibility:visible!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-grid{
+    height:100%!important;
+    min-height:100%!important;
+  }
+}
