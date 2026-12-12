@@ -2873,3 +2873,17 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   }
   body .pf{position:relative!important;z-index:1!important;background:transparent!important}
 }
+
+/* ===== About: portrait-free glow background, page-wide black, left arc in code ===== */
+@media (min-width:900px){
+  body .file-card::before{background:url(./assets/about-bg2.png) center/100% 100% no-repeat!important}
+  body div:has(> .file-card){background-color:#080203!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-person::after{
+    content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;
+    left:calc(-96px / var(--pfz))!important;top:calc(-70px / var(--pfz))!important;
+    width:calc(520px / var(--pfz))!important;height:calc(620px / var(--pfz))!important;
+    border:calc(1.2px / var(--pfz)) solid rgba(242,49,62,.45)!important;border-radius:50%!important;
+    -webkit-mask-image:linear-gradient(120deg,#000 0%,#000 42%,transparent 78%)!important;
+    mask-image:linear-gradient(120deg,#000 0%,#000 42%,transparent 78%)!important;
+  }
+}
