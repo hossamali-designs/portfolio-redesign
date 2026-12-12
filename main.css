@@ -3409,3 +3409,7 @@ body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{height:24px!import
 /* Selected work: the cards follow the grid rows, and the 3 the head sits lower than the calc assumed */
 body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:auto!important}
 body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--pg,644px) - 204px)!important}
+
+/* Selected work: two equal rows fill the grid box, so the cards take the row height exactly */
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{grid-template-rows:1fr 1fr!important;align-content:stretch!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:100%!important;align-self:stretch!important}
