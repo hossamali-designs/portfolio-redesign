@@ -3317,3 +3317,7 @@ body .pf .pf-cta .pf-cta-left,body .pf .pf-cta .pf-cta-right{display:none!import
 
 /* one frame per screen: a section is the free space under the header, in design px */
 body .pf>.pf-hero,body .pf>.pf-reveal,body .pf>section.file-group{height:var(--pg,644px)!important;min-height:0!important}
+
+/* avatars: cap every one at production's 407 (the smaller of his mock and production) */
+body .pf .pf-avatar-stage{max-height:407px!important;max-width:407px!important;height:407px!important;width:407px!important}
+body .pf .pf-avatar-stage img{max-width:407px!important;max-height:407px!important;height:auto!important;width:auto!important;object-fit:contain!important}
