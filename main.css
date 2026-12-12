@@ -3217,3 +3217,10 @@ body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{position:rela
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-logo{margin-top:-19px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-prev{position:absolute!important;left:992px!important;top:383px!important;width:30px!important;height:30px!important;z-index:7!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-next{position:absolute!important;left:1113px!important;top:383px!important;width:30px!important;height:30px!important;z-index:7!important}
+
+/* latest projects: fan contained in its frame, block 44px down, foot row on the mock */
+body .pf section.file-group:has(.pf-work-filters) .pf-cav{margin-top:-19px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-clip{overflow:hidden!important;contain:paint!important;transform:translateZ(0)!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-vp{transform-style:flat!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-logo{margin-top:-9px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-details{margin-left:26px!important}
