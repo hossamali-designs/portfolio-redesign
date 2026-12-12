@@ -446,20 +446,24 @@
         /* depth carries the stacking order: the centre sits nearest, so the browser
            always draws it in front of both flankers and nothing can pop over it */
         if(d===0){ X=0; A=0; S=1; O=1; D=0; }
-        else if(d===-1){ X=-geo.off; A=55; S=0.85; O=1; D=-260; }
-        else if(d===1){ X=geo.off; A=-55; S=0.85; O=1; D=-260; }
-        else if(d<0){ X=-geo.off2; A=50; S=0.8; O=0; D=-430; }
-        else { X=geo.off2; A=-50; S=0.8; O=0; D=-430; }
+        else if(d===-1){ X=-geo.off; A=55; S=0.85; O=1; D=-geo.z1; }
+        else if(d===1){ X=geo.off; A=-55; S=0.85; O=1; D=-geo.z1; }
+        else if(d<0){ X=-geo.off2; A=50; S=0.8; O=0; D=-geo.z2; }
+        else { X=geo.off2; A=-50; S=0.8; O=0; D=-geo.z2; }
         s.style.transform='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
         s.style.opacity=O;
       }
     }
     function size(){
       var phone=window.matchMedia('(max-width:899px)').matches;
-      var W=vp.clientWidth, P, H;
+      /* card width comes from the frame, not from the bleed: the viewport is widened
+         by its negative margins so the flankers can spill, and sizing off that made
+         the card 13% too wide */
+      var frameEl=vp.parentElement;
+      var W=(frameEl&&frameEl.clientWidth)||vp.clientWidth, P, H;
       lastW=W;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); }
-      else { P=Math.round(W*0.4417); H=Math.round(P/1.77); }
+      else { P=Math.round(W*0.499); H=Math.round(P/1.77); }
       wrap.classList.toggle('pf-cav-phone',phone);
       var gap=Math.round(H*0.016), reflH=Math.round(H*0.20);
       vp.style.height=(H+gap+reflH+10)+'px';
@@ -472,6 +476,9 @@
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
       geo.off=Math.round(P*(phone?0.58:0.784)); geo.off2=Math.round(P*1.64);
+      /* projection as ratios of the card width, so it is identical at every zoom */
+      geo.z1=Math.round(P*0.44); geo.z2=Math.round(P*0.727);
+      vp.style.perspective=Math.round(P*2.707)+'px';
       var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';
