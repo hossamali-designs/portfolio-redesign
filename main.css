@@ -2387,7 +2387,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     object-fit:contain!important;object-position:center bottom!important;
   }
   body .pf>section.file-group:has(.pf-process){justify-content:flex-start!important;padding-top:calc(54px / var(--pfz))!important}
-  body .pf>section.file-group:has(.pf-process) .pf-process{margin-top:calc(194px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process{margin-top:calc(84px / var(--pfz))!important}
   body .pf>section.file-group:has(.pf-process) .pf-process::before{top:calc(-57px / var(--pfz))!important}
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{top:calc(-70px / var(--pfz))!important}
   body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
