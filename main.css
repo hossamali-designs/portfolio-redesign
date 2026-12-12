@@ -3258,3 +3258,21 @@ body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{display:block!im
 body .pf>section:has(.pf-about-grid) .file-rows{margin-top:-7px!important;width:647px!important}
 /* about: the copy measure is his 452, not the page's 511 */
 body .pf>section:has(.pf-about-grid) .file-text .file-p{max-width:452px!important}
+
+/* ===== Contact, slice 1: panel + left column. Hidden until the panel is finished. ===== */
+body .pf .pf-contact2{display:none!important}
+body .pf .pf-contact2{position:absolute!important;left:0!important;top:0!important;width:1280px!important;height:720px!important}
+body .pf .pf-c2-panel{position:absolute!important;left:58px!important;top:51px!important;width:1163px!important;height:576px!important;border-radius:24px!important;border:1px solid rgba(255,45,63,.28)!important;background:#0b0507!important;overflow:hidden!important}
+body .pf .pf-c2-glow{position:absolute!important;inset:0!important;background:radial-gradient(60% 55% at 6% 18%,rgba(255,45,63,.30),rgba(255,45,63,0) 62%),radial-gradient(50% 60% at 96% 96%,rgba(255,45,63,.22),rgba(255,45,63,0) 60%)!important;pointer-events:none!important}
+body .pf .pf-c2-divider{position:absolute!important;left:472px!important;top:0!important;bottom:0!important;width:1px!important;background:rgba(255,255,255,.10)!important}
+body .pf .pf-c2-left{position:absolute!important;left:0!important;top:0!important;width:472px!important;height:576px!important}
+body .pf .pf-c2-head{position:absolute!important;left:28px!important;top:39px!important;width:318px!important;height:auto!important}
+body .pf .pf-c2-bulb{position:absolute!important;left:300px!important;top:22px!important;width:74px!important;height:auto!important}
+body .pf .pf-c2-kicker{position:absolute!important;left:52px!important;top:325px!important;margin:0!important;font-size:13px!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:rgba(255,255,255,.92)!important;font-weight:600!important}
+body .pf .pf-c2-rule{position:absolute!important;left:232px!important;top:333px!important;width:44px!important;height:1.5px!important;background:#ff2d3f!important}
+body .pf .pf-c2-title{position:absolute!important;left:52px!important;top:352px!important;margin:0!important;width:420px!important;font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;font-size:44px!important;line-height:1.06!important;color:#fff!important}
+body .pf .pf-c2-title em{color:#ff2d3f!important;font-style:italic!important}
+body .pf .pf-c2-chips{position:absolute!important;left:66px!important;top:507px!important;display:flex!important;gap:10px!important}
+body .pf .pf-c2-chip{display:flex!important;align-items:center!important;gap:9px!important;height:38px!important;padding:0 12px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(255,255,255,.03)!important}
+body .pf .pf-c2-chip img{width:15px!important;height:15px!important;display:block!important;filter:brightness(0) saturate(100%) invert(38%) sepia(88%) saturate(3200%) hue-rotate(336deg) brightness(105%) contrast(101%)!important}
+body .pf .pf-c2-chip-label{font-size:12px!important;line-height:1.1!important;color:#fff!important;font-weight:600!important;white-space:nowrap!important}

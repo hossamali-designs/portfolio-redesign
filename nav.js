@@ -503,3 +503,30 @@
   window.addEventListener('scroll',brandEager,{passive:true});
   if(document.readyState!=='loading') tick(); else document.addEventListener('DOMContentLoaded',tick);
 })();
+
+/* Contact slice 1: the new panel and its left column, built beside the old section.
+   Hidden until the whole panel is finished and swapped in. */
+(function(){
+  var sec=document.querySelector('.pf-cta'); if(!sec||document.querySelector('.pf-contact2')) return;
+  function el(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; }
+  var root=el('div','pf-contact2');
+  var panel=el('div','pf-c2-panel');
+  panel.appendChild(el('div','pf-c2-glow'));
+  panel.appendChild(el('div','pf-c2-divider'));
+  var left=el('div','pf-c2-left');
+  var head=el('img','pf-c2-head'); head.src='./assets/X2GIRPXV.webp'; head.alt='';
+  var bulb=el('img','pf-c2-bulb'); bulb.src='./assets/idea-lightbulb.png'; bulb.alt='';
+  var kick=el('p','pf-c2-kicker','HAVE A PROJECT IN MIND?');
+  var rule=el('span','pf-c2-rule');
+  var title=el('h2','pf-c2-title'); title.innerHTML='Let\u2019s talk about your <em>next big idea.</em>';
+  var chips=el('div','pf-c2-chips');
+  [['creative-direction','Creative Direction'],['high-quality-visuals','High-Quality Visuals'],['on-time-delivery','On-Time Delivery']].forEach(function(p){
+    var c=el('div','pf-c2-chip'); var i=el('img'); i.src='./assets/icons/'+p[0]+'.svg'; i.alt='';
+    c.appendChild(i); c.appendChild(el('span','pf-c2-chip-label',p[1])); chips.appendChild(c);
+  });
+  left.appendChild(head); left.appendChild(bulb); left.appendChild(kick); left.appendChild(rule);
+  left.appendChild(title); left.appendChild(chips);
+  panel.appendChild(left);
+  root.appendChild(panel);
+  sec.appendChild(root);
+})();
