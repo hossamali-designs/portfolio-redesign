@@ -301,34 +301,61 @@
     var t=(h.textContent||'').replace(/\s+/g,' ').trim();
     if(/^Latest Projects$/i.test(t)){ h.innerHTML='Latest <em>Projects</em>'; h.setAttribute('data-pfwh','1'); }
   }
-  /* Selected Work: editorial cards from his mock */
+  /* Selected Work: its own section, editorial cards from his mock */
   function selectedWork(){
     var grid=document.querySelector('.pf-work-grid');
     if(!grid) return;
+
+    if(!document.querySelector('.pf-selected-work')){
+      var old=grid.closest('section');
+      var wrap=document.createElement('div'); wrap.className='pf-work-anchor';
+      var sel=document.createElement('section'); sel.className='file-group pf-selected-work';
+      var head=document.createElement('hgroup'); head.className='file-group-head';
+      var lab=document.createElement('p'); lab.className='file-group-label'; lab.textContent='Portfolio';
+      var h2=document.createElement('h2'); h2.className='file-group-heading'; h2.innerHTML='Selected <em>Work</em>';
+      var intro=document.createElement('p'); intro.className='pf-work-intro';
+      intro.textContent='A curated selection of standout projects that showcase strategy, design, and visual storytelling.';
+      head.appendChild(lab); head.appendChild(h2); head.appendChild(intro);
+      sel.appendChild(head);
+      grid.parentNode.removeChild(grid);
+      sel.appendChild(grid);
+      wrap.appendChild(sel);
+      if(old&&old.parentNode) old.parentNode.insertBefore(wrap, old.nextSibling);
+      else document.querySelector('.pf').appendChild(wrap);
+    }
+
     var cards=[].slice.call(grid.querySelectorAll('.pf-work-card'));
     for(var i=0;i<cards.length;i++){
       var c=cards[i];
-      var wrap=c.querySelector('.pf-work-imgwrap');
-      var name=c.querySelector('.pf-work-name');
-      if(wrap&&name&&name.parentNode!==wrap){
-        if(!wrap.querySelector('.pf-shade')){
-          var sh=document.createElement('span'); sh.className='pf-shade'; wrap.appendChild(sh);
+      var iw=c.querySelector('.pf-work-imgwrap');
+      var nm=c.querySelector('.pf-work-name');
+      if(iw&&nm&&nm.parentNode!==iw){
+        if(!iw.querySelector('.pf-shade')){
+          var sh=document.createElement('span'); sh.className='pf-shade'; iw.appendChild(sh);
         }
-        wrap.appendChild(name);
+        iw.appendChild(nm);
       }
       c.setAttribute('data-pfcard','1');
     }
-    var head=grid.closest('section').querySelector('.file-group-head');
-    if(head&&head.getAttribute('data-pfsel')!=='1'){
-      head.setAttribute('data-pfsel','1');
-      var lab=head.querySelector('.file-group-label');
-      var h2=head.querySelector('.file-group-heading');
-      if(lab) lab.textContent='Portfolio';
-      if(h2) h2.innerHTML='Selected <em>Work</em>';
-      var p=document.createElement('p'); p.className='pf-work-intro';
-      p.textContent='A curated selection of standout projects that showcase strategy, design, and visual storytelling.';
-      head.appendChild(p);
+
+    /* six at a time, with Load More */
+    var shown=6;
+    var btn=document.querySelector('.pf-load-more');
+    if(!btn){
+      btn=document.createElement('button');
+      btn.type='button'; btn.className='pf-load-more';
+      btn.textContent='Load More Projects';
+      grid.parentNode.insertBefore(btn, grid.nextSibling);
+      btn.addEventListener('click',function(){
+        shown+=6;
+        paint();
+      });
     }
+    function paint(){
+      for(var k=0;k<cards.length;k++){ cards[k].style.display=(k<shown)?'':'none'; }
+      btn.style.display=(shown>=cards.length)?'none':'inline-flex';
+    }
+    paint();
   }
   function apply(){ selectedWork(); workHead(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
   var tries=0;
