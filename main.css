@@ -3359,3 +3359,7 @@ body .pf>.pf-work-anchor>.file-group{padding-top:18px!important}
 body .pf>.pf-work-anchor:first-of-type .pf-brands-top{top:18px!important}
 body .pf>.pf-work-anchor:first-of-type .pf-brandmarquee{top:224px!important}
 body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:582px!important}
+
+/* work: the same two corrections, at the specificity the earlier layers used */
+body .pf section.file-group:has(.pf-work-filters){padding-top:18px!important}
+body .pf .pf-work-anchor .file-group:has(.pf-brandmarquee){height:644px!important}
