@@ -2830,3 +2830,16 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section:has(.pf-about-grid) .file-rows::before{margin-bottom:calc(8px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .pf-about-motto{top:calc(459px / var(--pfz))!important}
 }
+
+/* ===== About: hide the artwork's own portrait behind the card; photo fades only right/bottom ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid)::before{
+    -webkit-mask-image:radial-gradient(ellipse 19% 44% at 24% 47%,transparent 62%,#000 100%)!important;
+    mask-image:radial-gradient(ellipse 19% 44% at 24% 47%,transparent 62%,#000 100%)!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-card img{
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 74%,transparent 100%),linear-gradient(to right,#000 0%,#000 76%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 74%,transparent 100%),linear-gradient(to right,#000 0%,#000 76%,transparent 100%)!important;
+    -webkit-mask-composite:source-in!important;mask-composite:intersect!important;
+  }
+}
