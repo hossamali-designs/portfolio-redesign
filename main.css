@@ -1711,17 +1711,15 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 
 /* ===== hero avatar: the image must follow the stage height ===== */
 @media (min-width:900px){
-  body .pf .pf-hero .pf-avatar-stage>img{height:100%!important;width:auto!important;object-fit:contain!important}
+  body .pf .pf-hero .pf-avatar-stage img{height:100%!important;width:auto!important;object-fit:contain!important;max-width:100%!important}
 }
 
-/* ===== section seams: dissolve each block's top into the one above it so the
-   background and any glow never stop on a hard line ===== */
+/* ===== section seams: each block's own background dissolves into the glow
+   above and below it, so no background or glow ever stops on a hard line ===== */
 @media (min-width:900px){
-  body .pf>.pf-work-anchor,body .pf>section.file-group{position:relative!important}
-  body .pf>.pf-work-anchor::before,body .pf>section.file-group::before{
-    content:"";position:absolute;left:0;right:0;top:0;
-    height:calc(120px / var(--pfz));
-    background:linear-gradient(180deg,#0a0808 0%,rgba(10,8,8,.75) 45%,rgba(10,8,8,0) 100%);
-    pointer-events:none;z-index:2;
+  body .pf>.pf-work-anchor::before,
+  body .pf>section.file-group::before{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 5%,#000 17%,#000 84%,rgba(0,0,0,.45) 95%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 5%,#000 17%,#000 84%,rgba(0,0,0,.45) 95%,transparent 100%);
   }
 }
