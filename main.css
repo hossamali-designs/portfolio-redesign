@@ -2372,3 +2372,25 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     box-shadow:0 0 0 calc(3px / var(--pfz)) rgba(242,49,62,.08),0 0 calc(14px / var(--pfz)) rgba(242,49,62,.35)!important;
   }
 }
+
+/* ===== Avatar scale to the original site (351px at a 1280 frame) and process spacing ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage{
+    width:calc(351px / var(--pfz))!important;
+    height:calc(351px / var(--pfz))!important;
+    top:calc(151px / var(--pfz))!important;
+    right:calc(112px / var(--pfz))!important;
+    position:absolute!important;
+  }
+  body .pf .pf-hero .pf-avatar-stage .pf-avatar-img{
+    width:100%!important;height:100%!important;max-height:100%!important;
+    object-fit:contain!important;object-position:center bottom!important;
+  }
+  body .pf>section.file-group:has(.pf-process){justify-content:flex-start!important;padding-top:calc(54px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process{margin-top:calc(194px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process::before{top:calc(-57px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{top:calc(-70px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
+    width:calc(351px / var(--pfz))!important;height:calc(351px / var(--pfz))!important;
+  }
+}
