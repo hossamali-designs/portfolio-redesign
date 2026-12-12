@@ -2744,3 +2744,16 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     box-shadow:0 0 0 calc(5px / var(--pfz)) rgba(242,49,62,.10),0 0 calc(22px / var(--pfz)) rgba(242,49,62,.45)!important;
   }
 }
+
+/* ===== About: eyebrow air, copy clearance, single quote mark, quote clearance ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about::before{top:calc(-27px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about::after{top:calc(-22px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-group-heading{top:calc(123px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about{padding-top:calc(125px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-rows{margin-top:calc(-4px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-motto{top:calc(469px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-motto::before{
+    content:"\201C"!important;font-size:calc(44px / var(--pfz))!important;top:calc(2px / var(--pfz))!important;text-indent:0!important;
+  }
+}
