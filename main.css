@@ -1368,8 +1368,8 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
 
   /* ---------- brands: 6 equal tiles, one logo weight, no dead band ---------- */
   body .pf .pf-brandmarquee{gap:15px!important;padding-bottom:0!important}
-  body .pf .pf-brandrow{-webkit-mask-image:none!important;mask-image:none!important}
-  body .pf .pf-brandtrack{gap:calc(1.53vw / var(--pfz))!important;animation:none!important}
+  body .pf .pf-brandrow{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)!important}
+  body .pf .pf-brandtrack{gap:calc(1.53vw / var(--pfz))!important}
   body .pf .pf-brandmarquee .pf-brandcell{
     width:calc(13.2vw / var(--pfz))!important;
     height:calc(7.9vw / var(--pfz))!important;
