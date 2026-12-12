@@ -3405,3 +3405,7 @@ body .pf>.pf-work-anchor:has(.pf-selected-work){height:688px!important;min-heigh
 body .pf>.pf-work-anchor:has(.pf-selected-work){height:var(--pg,644px)!important;min-height:var(--pg,644px)!important}
 body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--pg,644px) - 201px)!important;row-gap:15px!important}
 body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{height:24px!important;min-height:24px!important;margin-top:8px!important;padding-top:0!important;padding-bottom:0!important}
+
+/* Selected work: the cards follow the grid rows, and the 3 the head sits lower than the calc assumed */
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:auto!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--pg,644px) - 204px)!important}
