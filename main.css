@@ -3027,3 +3027,18 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     max-width:calc(100% + 153.6px / var(--pfz))!important;
   }
 }
+
+/* ===== Stability: the About section keeps the same fixed design height as every other section, so the page zoom stays uniform ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    height:calc(720px / var(--pfz))!important;
+    min-height:calc(720px / var(--pfz))!important;
+    max-height:calc(720px / var(--pfz))!important;
+  }
+  /* the contact buttons: only the four brand links get an icon, no empty slot on Download CV */
+  body .pf-cta .pf-cta-actions a.pf-btn::before{content:none!important}
+  body .pf-cta .pf-cta-actions a[href*="wa.me"]::before,
+  body .pf-cta .pf-cta-actions a[href*="behance"]::before,
+  body .pf-cta .pf-cta-actions a[href*="linkedin"]::before,
+  body .pf-cta .pf-cta-actions a[href^="mailto:"]::before{content:""!important}
+}
