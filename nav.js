@@ -516,7 +516,7 @@
   var left=el('div','pf-c2-left');
   var head=el('img','pf-c2-head'); head.src='./assets/avatar-idea.png'; head.alt='';
   var bulb=el('img','pf-c2-bulb'); bulb.src='./assets/idea-lightbulb.png'; bulb.alt='';
-  var kick=el('p','pf-c2-kicker','HAVE A PROJECT IN MIND?');
+  var kick=el('p','pf-c2-kicker','HAVE A BRAND TO BUILD?');
   var rule=el('span','pf-c2-rule');
   var title=el('h2','pf-c2-title'); title.innerHTML='Let\u2019s talk about your <em>next big idea.</em>';
   var chips=el('div','pf-c2-chips');
@@ -527,6 +527,73 @@
   left.appendChild(head); left.appendChild(bulb); left.appendChild(kick); left.appendChild(rule);
   left.appendChild(title); left.appendChild(chips);
   panel.appendChild(left);
+
+  /* right column */
+  var right=el('div','pf-c2-right');
+  right.appendChild(el('p','pf-c2-step','STEP 1 OF 4'));
+  var prog=el('div','pf-c2-prog');
+  [['Project Type',1,1],['Details',0,0],['Timeline',0,0],['Contact',0,0]].forEach(function(st){
+    var col=el('div','pf-c2-progcol'+(st[1]?' is-on':'')+(st[2]?' is-done':''));
+    col.appendChild(el('span','pf-c2-node'));
+    col.appendChild(el('span','pf-c2-nodelabel',st[0]));
+    prog.appendChild(col);
+  });
+  right.appendChild(prog);
+  right.appendChild(el('h3','pf-c2-h3','What do you need?'));
+  right.appendChild(el('p','pf-c2-sub','Choose one or more to get started.'));
+  var tiles=el('div','pf-c2-tiles');
+  [['advertising-campaign','Advertising Campaign'],['product-visuals','Product Visuals'],['photo-manipulation','Photo Manipulation'],['3d-cgi','3D & CGI'],['branding','Branding'],['something-else','Something Else']].forEach(function(t){
+    var tile=el('button','pf-c2-tile'); tile.type='button';
+    var i=el('img'); i.src='./assets/icons/'+t[0]+'.svg'; i.alt='';
+    tile.appendChild(i); tile.appendChild(el('span','pf-c2-tile-label',t[1]));
+    tile.appendChild(el('span','pf-c2-tick','\u2713'));
+    tile.addEventListener('click',function(){ tile.classList.toggle('is-on'); });
+    tiles.appendChild(tile);
+  });
+  right.appendChild(tiles);
+  var nextrow=el('div','pf-c2-nextrow');
+  var nextbtn=el('button','pf-c2-next'); nextbtn.type='button';
+  nextbtn.appendChild(el('span',null,'Next'));
+  var arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  arrow.setAttribute('viewBox','0 0 16 16'); arrow.setAttribute('class','pf-c2-arrow');
+  var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d','M2 8h11M9 3.5 13.5 8 9 12.5'); path.setAttribute('fill','none');
+  path.setAttribute('stroke','currentColor'); path.setAttribute('stroke-width','1.7');
+  path.setAttribute('stroke-linecap','round'); path.setAttribute('stroke-linejoin','round');
+  arrow.appendChild(path); nextbtn.appendChild(arrow);
+  nextrow.appendChild(nextbtn);
+  var notsure=el('a','pf-c2-notsure',"Not sure? Let's talk.");
+  notsure.href='https://wa.me/201289656044?text=Hi+Hossam%2C+I+saw+your+portfolio+and+I%27d+love+to+discuss+a+project.';
+  notsure.target='_blank'; notsure.rel='noopener';
+  nextrow.appendChild(notsure);
+  right.appendChild(nextrow);
+  right.appendChild(el('div','pf-c2-divline'));
+  var contacts=el('div','pf-c2-contacts');
+  [['whatsapp','WhatsApp','https://wa.me/201289656044?text=Hi+Hossam%2C+I+saw+your+portfolio+and+I%27d+love+to+discuss+a+project.'],
+   ['behance','Behance','https://www.behance.net/hoossamaly'],
+   ['linkedin','LinkedIn','https://www.linkedin.com/in/hoossam-aly-514844204'],
+   ['email','Email','mailto:hoossamaly44@gmail.com']].forEach(function(c){
+    var a=el('a','pf-c2-pill'); a.href=c[2]; a.target='_blank'; a.rel='noopener';
+    var i=el('img'); i.src='./assets/icons/'+c[0]+'.svg'; i.alt='';
+    a.appendChild(i); a.appendChild(el('span',null,c[1])); contacts.appendChild(a);
+  });
+  var cv=el('a','pf-c2-cv','Download CV'); cv.href='./Hossam_Ali_CV.pdf'; cv.setAttribute('download','Hossam_Ali_CV.pdf');
+  var cvicon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  cvicon.setAttribute('viewBox','0 0 16 16'); cvicon.setAttribute('class','pf-c2-dlicon');
+  var cvp=document.createElementNS('http://www.w3.org/2000/svg','path');
+  cvp.setAttribute('d','M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10'); cvp.setAttribute('fill','none');
+  cvp.setAttribute('stroke','currentColor'); cvp.setAttribute('stroke-width','1.5');
+  cvp.setAttribute('stroke-linecap','round'); cvp.setAttribute('stroke-linejoin','round');
+  cvicon.appendChild(cvp); cv.appendChild(cvicon);
+  contacts.appendChild(cv);
+  right.appendChild(contacts);
+  var email=el('p','pf-c2-email');
+  var ei=el('img'); ei.src='./assets/icons/email.svg'; ei.alt='';
+  email.appendChild(ei); email.appendChild(el('span',null,'Email me at '));
+  var ea=el('a',null,'hoossamaly44@gmail.com'); ea.href='mailto:hoossamaly44@gmail.com';
+  email.appendChild(ea);
+  right.appendChild(email);
+  panel.appendChild(right);
   root.appendChild(panel);
   sec.appendChild(root);
 })();
