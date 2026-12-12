@@ -2178,3 +2178,28 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     background-image:linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a67' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.6 21 7v10l-9 4.4L3 17V7z'/%3E%3Cpath d='M3 7l9 4.4L21 7M12 11.4v10'/%3E%3C/svg%3E")!important;
   }
 }
+
+/* ===== Skills & Tools: clear the nav and still fit one screen ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-stats){
+    padding-top:calc(40px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-stat{
+    height:calc(92px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-capability{
+    margin:calc(6px / var(--pfz)) 0!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-subhead{
+    margin:calc(6px / var(--pfz)) 0 calc(6px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service{
+    height:calc(54px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services{
+    gap:calc(6px / var(--pfz)) calc(33px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-tools{
+    margin-top:calc(2px / var(--pfz))!important;
+  }
+}
