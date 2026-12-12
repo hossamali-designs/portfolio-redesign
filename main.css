@@ -3341,3 +3341,6 @@ body .pf .pf-hero .pf-kicker{top:75px!important}
 body .pf .pf-hero .pf-qa{top:120px!important}
 body .pf .pf-hero .pf-intro{top:362px!important}
 body .pf .pf-hero .pf-hero-actions{top:431px!important}
+
+/* hero: the question mark sits on the hair as in his mock, not floating off the head */
+body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{width:90px!important;height:136px!important;max-height:136px!important;translate:222px -27px!important}
