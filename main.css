@@ -3179,3 +3179,6 @@ body .pf .pf-brands-top .pf-brands-statcell{position:absolute!important;left:544
 body .pf .pf-brands-top .pf-brands-statcell .pf-reveal{position:static!important;display:block!important;width:auto!important;height:auto!important;opacity:1!important;transform:none!important;margin:0!important}
 body .pf .pf-brands-top .pf-brands-para{position:absolute!important;left:857px!important;top:58px!important;width:259px!important;margin:0!important}
 body .pf .pf-brands-top::after{content:""!important;position:absolute!important;left:503px!important;top:40px!important;width:1px!important;height:116px!important;background:rgba(255,255,255,.18)!important}
+
+/* brands stat: the 50+ block belongs at the left edge of its cell, not the right */
+body .pf .pf-brands-top .pf-brands-statcell .pf-brands-intro{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:312px!important;margin:0!important}
