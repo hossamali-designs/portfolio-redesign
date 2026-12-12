@@ -2203,3 +2203,19 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     margin-top:calc(2px / var(--pfz))!important;
   }
 }
+
+/* ===== Skills & Tools: the red italic "Tools" in the heading, as in the mock ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-stats) .file-group-heading{
+    font-size:0!important;line-height:1!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .file-group-heading::before{
+    content:"Skills & ";font-size:calc(66px / var(--pfz));line-height:1;
+    font-family:inherit;font-weight:inherit;color:#fff;letter-spacing:inherit;
+  }
+  body .pf>section.file-group:has(.pf-stats) .file-group-heading::after{
+    content:"Tools";font-size:calc(66px / var(--pfz));line-height:1;
+    font-family:inherit;font-weight:inherit;letter-spacing:inherit;
+    color:var(--pf-accent,#f2313e);font-style:italic;
+  }
+}
