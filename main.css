@@ -3352,3 +3352,10 @@ body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{width:96px!important;height:14
 
 /* hero: the paragraph measure, so it breaks after "and 3D" as his does */
 body .pf .pf-hero .pf-intro{width:505px!important;max-width:505px!important}
+
+/* work sections: his inset, and the same 72px nav-offset correction the hero needed
+   (their content was starting 100 below the section top where his starts 28) */
+body .pf>.pf-work-anchor>.file-group{padding-top:18px!important}
+body .pf>.pf-work-anchor:first-of-type .pf-brands-top{top:18px!important}
+body .pf>.pf-work-anchor:first-of-type .pf-brandmarquee{top:224px!important}
+body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:582px!important}
