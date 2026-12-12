@@ -3113,4 +3113,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   main.file-card{padding-left:0;padding-right:0;width:1280px;max-width:1280px;margin-left:0;margin-right:0}
   .pf{width:1280px;max-width:1280px;margin:0;padding:0;overflow-x:clip}
   .pf-brandmarquee{overflow:hidden}
+  /* hero: sub paragraph width from the mock (492 design px) */
+  .pf-hero .pf-intro.pf-hero-in{width:492px;max-width:492px}
+
 }
