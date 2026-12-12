@@ -429,10 +429,10 @@
         /* depth carries the stacking order: the centre sits nearest, so the browser
            always draws it in front of both flankers and nothing can pop over it */
         if(d===0){ X=0; A=0; S=1; O=1; D=0; }
-        else if(d===-1){ X=-geo.off; A=50; S=1; O=1; D=-260; }
-        else if(d===1){ X=geo.off; A=-50; S=1; O=1; D=-260; }
-        else if(d<0){ X=-geo.off2; A=58; S=0.9; O=0; D=-430; }
-        else { X=geo.off2; A=-58; S=0.9; O=0; D=-430; }
+        else if(d===-1){ X=-geo.off; A=42; S=0.88; O=1; D=-260; }
+        else if(d===1){ X=geo.off; A=-42; S=0.88; O=1; D=-260; }
+        else if(d<0){ X=-geo.off2; A=50; S=0.8; O=0; D=-430; }
+        else { X=geo.off2; A=-50; S=0.8; O=0; D=-430; }
         s.style.transform='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
         s.style.opacity=O;
       }
