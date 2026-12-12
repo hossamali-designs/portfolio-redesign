@@ -1885,3 +1885,24 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     margin:calc(46px / var(--pfz)) 0 0 0!important;
   }
 }
+
+/* ===== Creative process: head to the mock's scale, arc from the headline to the bulb ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
+    left:calc(630px / var(--pfz))!important;
+    top:calc(-91px / var(--pfz))!important;
+    width:calc(380px / var(--pfz))!important;
+    height:calc(380px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-pa-bulb{
+    right:calc(-8px / var(--pfz))!important;
+    top:calc(29px / var(--pfz))!important;
+    width:calc(95px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-heading::before{
+    left:calc(330px / var(--pfz))!important;
+    top:calc(-58px / var(--pfz))!important;
+    width:calc(700px / var(--pfz))!important;
+    height:calc(300px / var(--pfz))!important;
+  }
+}
