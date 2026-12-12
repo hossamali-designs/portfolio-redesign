@@ -1292,3 +1292,175 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-hero .pf-intro{font-size:calc(14px / var(--pfz))!important;line-height:calc(18px / var(--pfz))!important;max-width:calc(320px / var(--pfz))!important}
   body .pf .pf-hero .pf-hero-actions .pf-btn{font-size:calc(15px / var(--pfz))!important}
 }
+
+/* =====================================================================
+   Dec 12 desktop fixes (1440 review): header, hero, brands, Cavilo
+   Everything here is scoped to min-width:900px so the approved phone
+   layout is untouched.
+   ===================================================================== */
+#root{scroll-padding-top:73px}
+
+@media (min-width:900px){
+
+  /* ---------- header: logo off the edge, at its real size ---------- */
+  body .pf .pf-topbar{padding:0 calc(88px / var(--pfz))!important;box-sizing:border-box!important}
+  body .pf .pf-topbar .pf-wordmark-logo{
+    height:calc(33px / var(--pfz))!important;width:auto!important;
+    max-width:none!important;display:block!important;flex:0 0 auto!important;
+  }
+
+  /* ---------- hero: starts below the fixed bar, fills the screen ---------- */
+  body .pf{margin-top:0!important}
+  body .pf .pf-hero{
+    min-height:942px!important;
+    box-sizing:border-box!important;
+    padding-top:calc(104px / var(--pfz))!important;
+    padding-bottom:calc(34px / var(--pfz))!important;
+    align-content:space-between!important;
+    row-gap:0!important;
+  }
+  body .pf .pf-hero .pf-kicker{
+    display:flex!important;margin:0!important;
+    font-size:calc(21px / var(--pfz))!important;line-height:1.2!important;
+    letter-spacing:.07em!important;color:var(--pf-accent)!important;
+  }
+  body .pf .pf-hero .pf-kicker br{display:none!important}
+  body .pf .pf-hero .pf-qa{margin:calc(26px / var(--pfz)) 0 0!important}
+  body .pf .pf-hero .pf-intro{margin-top:calc(26px / var(--pfz))!important}
+
+  /* ---------- hero buttons: one row, production order ---------- */
+  body .pf .pf-hero .pf-hero-actions{
+    display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:calc(14px / var(--pfz))!important;margin-top:calc(30px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn{
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:calc(56px / var(--pfz))!important;min-height:0!important;max-height:none!important;
+    padding:0 calc(26px / var(--pfz))!important;
+    font-size:calc(17px / var(--pfz))!important;
+    border-radius:999px!important;gap:calc(10px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost{display:inline-flex!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn-primary:not([href]){order:1!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost[data-goatcounter-click="click-start-project"]{order:2!important}
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost[download]{order:3!important}
+  body .pf .pf-hero .pf-hero-actions a.pf-btn-primary{order:4!important}
+
+  /* ---------- the picker row returns on desktop, as on the live site ---------- */
+  body .pf .pf-hero .pf-hero-picker{display:block!important;margin:calc(34px / var(--pfz)) 0 0!important}
+  body .pf .pf-hero .pf-hero-picker .pf-picker-label{
+    font-size:calc(26px / var(--pfz))!important;line-height:1.2!important;
+    margin:0 0 calc(16px / var(--pfz))!important;color:#fff!important;
+    text-transform:none!important;letter-spacing:0!important;opacity:1!important;font-weight:500!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-picker-options{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:calc(10px / var(--pfz))!important;max-width:none!important;height:auto!important;max-height:none!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip{
+    width:auto!important;flex:0 0 auto!important;
+    height:calc(48px / var(--pfz))!important;min-height:0!important;max-height:none!important;
+    padding:0 calc(20px / var(--pfz))!important;
+    font-size:calc(15px / var(--pfz))!important;
+    gap:calc(8px / var(--pfz))!important;
+  }
+  body .pf .pf-hero .pf-hero-picker .pf-picker-chip svg{width:calc(16px / var(--pfz))!important;height:calc(16px / var(--pfz))!important}
+
+  /* ---------- brands: 6 equal tiles, one logo weight, no dead band ---------- */
+  body .pf .pf-brandmarquee{gap:calc(15px / var(--pfz))!important;padding-bottom:0!important}
+  body .pf .pf-brandrow{-webkit-mask-image:none!important;mask-image:none!important}
+  body .pf .pf-brandtrack{gap:calc(1.53vw / var(--pfz))!important;animation:none!important}
+  body .pf .pf-brandmarquee .pf-brandcell{
+    width:calc(13.2vw / var(--pfz))!important;
+    height:calc(7.9vw / var(--pfz))!important;
+    padding:0!important;border-radius:calc(14px / var(--pfz))!important;
+  }
+  body .pf .pf-brandmarquee .pf-brandcell img{
+    width:auto!important;height:auto!important;
+    max-width:calc(118px / var(--pfz))!important;
+    max-height:calc(46px / var(--pfz))!important;
+    object-fit:contain!important;opacity:.92;
+  }
+  body .pf .pf-brands-foot{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:calc(24px / var(--pfz))!important;margin-top:calc(30px / var(--pfz))!important;
+  }
+  body .pf .pf-brands-foot .pf-brands-note{margin:0!important}
+  body .pf .pf-brands-foot .pf-brandspager{
+    margin:0!important;justify-content:flex-end!important;
+    display:flex!important;align-items:center!important;gap:calc(26px / var(--pfz))!important;
+  }
+  body .pf .pf-brands-foot .pf-bpager-btn{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:calc(34px / var(--pfz))!important;height:calc(34px / var(--pfz))!important;padding:0!important;
+    border:1px solid rgba(255,255,255,.28)!important;border-radius:50%!important;
+    background:none!important;color:#fff!important;cursor:pointer!important;
+  }
+  body .pf .pf-brands-foot .pf-bpager-btn svg{width:calc(14px / var(--pfz))!important;height:calc(14px / var(--pfz))!important}
+  body .pf .pf-brands-foot .pf-bpager-count{font-size:calc(13px / var(--pfz))!important;letter-spacing:.08em!important;color:rgba(255,255,255,.62)!important}
+  body .pf .pf-brands-foot .pf-bpager-count b{color:var(--pf-accent,#ff2d3f)!important;font-weight:700!important}
+
+  /* ---------- work heading: "Latest Projects" with Projects in red italic ---------- */
+  body .pf .file-group-heading em{font-style:italic!important;color:var(--pf-accent,#ff2d3f)!important}
+
+  /* ---------- Cavilo carousel: real 3D flankers ---------- */
+  body .pf .pf-cav-vp{
+    perspective:calc(1500px / var(--pfz))!important;
+    perspective-origin:50% 42%!important;
+    overflow:hidden!important;
+  }
+  body .pf .pf-cav-main{border-radius:calc(18px / var(--pfz))!important;z-index:3!important}
+  body .pf .pf-cav-side{overflow:visible!important;z-index:1!important;border-radius:calc(18px / var(--pfz))}
+  body .pf .pf-cav-side img{
+    position:absolute!important;top:0!important;left:0!important;
+    width:100%!important;height:100%!important;object-fit:cover!important;
+    border-radius:calc(18px / var(--pfz))!important;transform:none!important;
+  }
+  body .pf .pf-cav-side-l{transform-origin:100% 50%!important;transform:rotateY(34deg)!important}
+  body .pf .pf-cav-side-r{transform-origin:0% 50%!important;transform:rotateY(-34deg)!important}
+  /* the centre panel's lateral shadow falling onto the flankers */
+  body .pf .pf-cav-side-l::after,
+  body .pf .pf-cav-side-r::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    border-radius:calc(18px / var(--pfz));
+  }
+  body .pf .pf-cav-side-l::after{background:linear-gradient(90deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 100%)}
+  body .pf .pf-cav-side-r::after{background:linear-gradient(270deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 100%)}
+
+  /* ---------- Cavilo caption: wordmark, rule, details, counter ---------- */
+  body .pf .pf-cav-foot{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;text-align:left!important;
+    gap:calc(32px / var(--pfz))!important;margin-top:calc(14px / var(--pfz))!important;
+  }
+  body .pf .pf-cav-meta{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    gap:calc(38px / var(--pfz))!important;max-width:none!important;
+  }
+  body .pf .pf-cav-logo{display:block!important;width:calc(160px / var(--pfz))!important;height:auto!important;flex:0 0 auto}
+  body .pf .pf-cav-name{display:none!important}
+  body .pf .pf-cav-details{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:center!important;gap:calc(7px / var(--pfz))!important;
+    border-left:1px solid rgba(255,255,255,.18)!important;
+    padding-left:calc(34px / var(--pfz))!important;
+    min-height:calc(74px / var(--pfz))!important;
+  }
+  body .pf .pf-cav-details .pf-cav-cat{font-size:calc(11px / var(--pfz))!important;letter-spacing:.16em!important;color:rgba(255,255,255,.7)!important;text-transform:uppercase!important}
+  body .pf .pf-cav-details .pf-cav-tag{font-size:calc(15px / var(--pfz))!important;color:rgba(255,255,255,.9)!important;margin:0!important}
+  body .pf .pf-cav-details .pf-cav-view{font-size:calc(11px / var(--pfz))!important;letter-spacing:.16em!important;color:var(--pf-accent,#ff2d3f)!important;text-decoration:none!important;margin:calc(6px / var(--pfz)) 0 0!important}
+  body .pf .pf-cav-bar{order:0!important;margin:0!important;display:flex!important;align-items:center!important;gap:calc(22px / var(--pfz))!important}
+  body .pf .pf-cav-count{font-size:calc(13px / var(--pfz))!important;letter-spacing:.1em!important}
+}
+
+/* phone side of the Dec 12 changes: nothing may move on the approved phone layout */
+@media (max-width:899px){
+  .pf .pf-cav-details{display:contents!important}
+  .pf .pf-cav-logo{display:none!important}
+  .pf .pf-cav-name{display:inline!important}
+  .pf .file-group-heading em{font-style:normal!important;color:inherit!important}
+}
+@media (min-width:900px){
+  body .pf .pf-brands-foot .pf-brands-note{order:1!important}
+  body .pf .pf-brands-foot .pf-brandspager{order:2!important}
+}

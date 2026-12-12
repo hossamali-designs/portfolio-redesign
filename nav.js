@@ -70,7 +70,7 @@
     var k=document.querySelector('.pf-hero .pf-kicker'); if(!k) return;
     var t=(k.textContent||'').replace(/\s+/g,' ').trim();
     if(/^SENIOR GRAPHIC DESIGNER/i.test(t)&&k.getAttribute('data-kb')!=='1'){
-      k.innerHTML='SENIOR GRAPHIC DESIGNER &amp;<br>VISUAL ARTIST';
+      k.innerHTML='SENIOR GRAPHIC DESIGNER &amp; <br>VISUAL ARTIST';
       k.setAttribute('data-kb','1');
     }
   }
@@ -111,7 +111,16 @@
       box.style.setProperty('bottom',Math.round(-qaR.height*0.055)+'px','important');
       box.style.setProperty('top','auto','important');
     } else {
-      box.style.setProperty('width',((emR.width/qaR.width)*100*0.56)+'%','important');
+      /* desktop: sit under the last line, right-aligned to its right end */
+      var rng=document.createRange(); rng.selectNodeContents(em);
+      var rcs=[].slice.call(rng.getClientRects()).filter(function(x){return x.width>2;});
+      var last=rcs.length?rcs[rcs.length-1]:emR;
+      var pfEl=document.querySelector('.pf');
+      var zm=parseFloat(getComputedStyle(pfEl).zoom)||1;
+      var bw=Math.round(last.width*0.94/zm);
+      box.style.setProperty('width',bw+'px','important');
+      box.style.setProperty('margin-left',Math.round((last.right-qaR.left)/zm-bw)+'px','important');
+      box.style.setProperty('margin-right','0','important');
     }
     var bi=box.querySelector('img');
     if(bi&&mob){
@@ -121,7 +130,7 @@
       bi.style.setProperty('width','100%','important');
       bi.style.setProperty('height','auto','important');
     }
-    box.style.setProperty('margin-right',Math.max(0,((qaR.right-emR.right)/qaR.width)*100)+'%','important');
+    if(mob){ box.style.setProperty('margin-right',Math.max(0,((qaR.right-emR.right)/qaR.width)*100)+'%','important'); }
   }
 
   /* the page is rendered inside a zoomed wrapper, so 100vw is not the viewport.
@@ -248,24 +257,36 @@
     next.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var cnt=document.createElement('span'); cnt.className='pf-bpager-count'; cnt.innerHTML='<b>01</b> / 50+';
     wrap.appendChild(prev); wrap.appendChild(cnt); wrap.appendChild(next);
+    var foot=document.createElement('div'); foot.className='pf-brands-foot';
     var note=mq.parentNode.querySelector('.pf-brands-note');
-    if(note&&note.parentNode) note.parentNode.insertBefore(wrap, note); else mq.parentNode.insertBefore(wrap, mq.nextSibling);
-    var track=document.querySelector('.pf-brandtrack');
-    var STEP=128, TOTAL=50, nudge=0, last=1;
-    function setCount(n){ if(n===last) return; last=n; cnt.innerHTML='<b>'+('0'+n).slice(-2)+'</b> / 50+'; }
-    function read(){
-      if(!track) return last;
-      var m=new WebKitCSSMatrix(getComputedStyle(track).transform);
-      var x=(-m.m41)+nudge;
-      var i=Math.floor(x/STEP)+1;
-      return Math.min(TOTAL,Math.max(1,i));
+    if(note&&note.parentNode){ note.parentNode.insertBefore(foot, note); foot.appendChild(wrap); foot.appendChild(note); }
+    else { mq.parentNode.insertBefore(wrap, mq.nextSibling); }
+    var tracks=[].slice.call(document.querySelectorAll('.pf-brandtrack'));
+    var TOTAL=50, idx=1, last=1;
+    function step(){
+      var c=document.querySelector('.pf-brandmarquee .pf-brandcell');
+      if(!c) return 128;
+      var tr=tracks[0];
+      var g=tr?(parseFloat(getComputedStyle(tr).columnGap)||parseFloat(getComputedStyle(tr).gap)||0):0;
+      return Math.round(c.getBoundingClientRect().width+g)||128;
     }
-    function loop(){ setCount(read()); requestAnimationFrame(loop); }
-    requestAnimationFrame(loop);
-    prev.addEventListener('click',function(){ if(!track) return; track.style.animationPlayState='paused'; nudge-=STEP; track.style.marginLeft=nudge+'px'; last=0; setCount(read()); });
-    next.addEventListener('click',function(){ if(!track) return; track.style.animationPlayState='paused'; nudge+=STEP; track.style.marginLeft=(-nudge)+'px'; last=0; setCount(read()); });
+    function setCount(n){ if(n===last) return; last=n; cnt.innerHTML='<b>'+('0'+n).slice(-2)+'</b> / 50+'; }
+    function shift(d){
+      idx=Math.min(TOTAL,Math.max(1,idx+d));
+      var x=-(idx-1)*step();
+      for(var i=0;i<tracks.length;i++){ tracks[i].style.animation='none'; tracks[i].style.marginLeft=x+'px'; }
+      last=0; setCount(idx);
+    }
+    prev.addEventListener('click',function(){ shift(-1); });
+    next.addEventListener('click',function(){ shift(1); });
   }
-  function apply(){ bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
+  function workHead(){
+    var h=document.querySelector('#work .file-group-heading');
+    if(!h||h.getAttribute('data-pfwh')==='1') return;
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    if(/^Latest Projects$/i.test(t)){ h.innerHTML='Latest <em>Projects</em>'; h.setAttribute('data-pfwh','1'); }
+  }
+  function apply(){ workHead(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
   var tries=0;
   var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });
@@ -294,10 +315,13 @@
     var foot=el('div','pf-cav-foot');
     var meta=el('div','pf-cav-meta');
     var nm=el('span','pf-cav-name','Cavilo');
+    var lg=el('img','pf-cav-logo'); lg.src='./assets/cavilo-wordmark.png'; lg.alt='Cavilo'; lg.decoding='async';
+    var det=el('div','pf-cav-details');
     var cat=el('span','pf-cav-cat','ADVERTISING CAMPAIGNS \u00b7 3D & CGI');
     var tag=el('span','pf-cav-tag','Skincare & body care campaign');
     var view=el('a','pf-cav-view','VIEW CASE STUDY \u2197'); view.href='https://www.behance.net/gallery/255011037/Hossam_Ali_Portfolio_2026'; view.target='_blank'; view.rel='noopener noreferrer';
-    meta.appendChild(nm); meta.appendChild(cat); meta.appendChild(tag); meta.appendChild(view);
+    det.appendChild(cat); det.appendChild(tag); det.appendChild(view);
+    meta.appendChild(nm); meta.appendChild(lg); meta.appendChild(det);
     var bar=el('div','pf-cav-bar');
     var prev=el('button','pf-cav-btn'), cnt=el('span','pf-cav-count'), next=el('button','pf-cav-btn');
     prev.type='button'; next.type='button'; prev.setAttribute('aria-label','Previous panel'); next.setAttribute('aria-label','Next panel');
@@ -312,12 +336,15 @@
       var phone=window.matchMedia('(max-width:899px)').matches;
       var W=vp.clientWidth, P, H, VIS;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); VIS=Math.round(P*0.31); }
-      else { P=Math.round(W*0.513); H=Math.round(P/2.1); VIS=290; }
+      else { P=Math.round(W*0.44); H=Math.round(P/1.76); VIS=Math.round(W*0.25); }
       wrap.classList.toggle('pf-cav-phone',phone);
       vp.style.height=(H+Math.round(H*0.22)+10)+'px';
-      M.style.width=P+'px'; M.style.height=H+'px'; M.style.left=Math.round((W-P)/2)+'px';
+      var mid=Math.round((W-P)/2), ov=Math.round(W*0.016);
+      M.style.width=P+'px'; M.style.height=H+'px'; M.style.left=mid+'px';
       L.style.width=VIS+'px'; L.style.height=H+'px';
       R.style.width=VIS+'px'; R.style.height=H+'px';
+      if(phone){ L.style.left='0px'; R.style.left='auto'; }
+      else { L.style.left=(mid-VIS+ov)+'px'; R.style.left=(mid+P-ov)+'px'; R.style.right='auto'; }
       [li,mi,ri].forEach(function(im){ im.style.width=P+'px'; im.style.height=H+'px'; });
       refl.style.left=Math.round((W-P)/2)+'px'; refl.style.top=H+'px'; refl.style.width=P+'px'; refl.style.height=Math.round(H*0.22)+'px';
       rf.style.width=P+'px'; rf.style.height=H+'px';
