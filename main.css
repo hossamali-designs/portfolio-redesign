@@ -2539,3 +2539,33 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     white-space:nowrap!important;
   }
 }
+
+/* ===== About: deterministic placement (override the grid attempt) ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    padding:0!important;height:calc(720px / var(--pfz))!important;min-height:0!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-grid{
+    position:absolute!important;inset:0!important;display:block!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-person{
+    position:absolute!important;
+    left:calc(93px / var(--pfz))!important;top:calc(116px / var(--pfz))!important;
+    width:calc(321px / var(--pfz))!important;height:calc(534px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about{
+    position:absolute!important;
+    left:calc(459px / var(--pfz))!important;top:calc(116px / var(--pfz))!important;
+    width:calc(642px / var(--pfz))!important;
+    padding-top:calc(107px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-row-main{display:block!important}
+  body .pf>section:has(.pf-about-grid) .file-text{display:block!important}
+  body .pf>section:has(.pf-about-grid) .file-rows{display:block!important}
+  body .pf>section:has(.pf-about-grid) .file-group-heading::before{
+    font-size:calc(40px / var(--pfz))!important;color:#fff!important;letter-spacing:-.01em!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-group-heading::after{
+    font-size:calc(40px / var(--pfz))!important;color:#f2313e!important;font-style:italic!important;
+  }
+}
