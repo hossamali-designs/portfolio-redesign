@@ -1693,3 +1693,8 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 @media (min-width:900px){
   body .pf>.pf-work-anchor,body .pf>section.file-group{padding-top:calc(10px / var(--pfz))!important}
 }
+@media (min-width:900px){
+  body .pf>.pf-work-anchor:first-of-type,
+  body .pf>.pf-work-anchor:nth-of-type(2),
+  body .pf>section.file-group{padding-top:calc(10px / var(--pfz))!important}
+}
