@@ -3344,3 +3344,8 @@ body .pf .pf-hero .pf-hero-actions{top:431px!important}
 
 /* hero: the question mark sits on the hair as in his mock, not floating off the head */
 body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{width:90px!important;height:136px!important;max-height:136px!important;translate:222px -27px!important}
+
+/* hero: the head inside the frame with his 125px of air under the beard, anchored to the frame bottom so a
+   shorter window cannot clip it, and the mark riding on the hair (positioned off the head, not the frame) */
+body .pf .pf-hero .pf-avatar-stage{top:auto!important;bottom:177px!important}
+body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{width:96px!important;height:145px!important;max-height:145px!important;translate:227px -51px!important}
