@@ -3224,3 +3224,5 @@ body .pf section.file-group:has(.pf-work-filters) .pf-cav-clip{overflow:hidden!i
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-vp{transform-style:flat!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-logo{margin-top:-9px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-details{margin-left:26px!important}
+
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-logo{margin-top:-24px!important}
