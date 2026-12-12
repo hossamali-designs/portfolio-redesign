@@ -156,11 +156,11 @@
     if(window.innerWidth<900){
       hero.style.width='';hero.style.marginLeft='';hero.style.marginRight='';
       var zm=parseFloat(getComputedStyle(pf).zoom)||1;
-      if(Math.abs(zm-1)>0.001) document.documentElement.style.setProperty('--pfz',zm); else document.documentElement.style.removeProperty('--pfz');
+      if(Math.abs(zm-1)>0.001) document.documentElement.style.setProperty('--pfz','1'); else document.documentElement.style.removeProperty('--pfz');
       return;
     }
     var z=parseFloat(getComputedStyle(pf).zoom)||1;
-    if(Math.abs(z-1)>0.001) document.documentElement.style.setProperty('--pfz',z); else document.documentElement.style.removeProperty('--pfz');
+    if(Math.abs(z-1)>0.001) document.documentElement.style.setProperty('--pfz','1'); else document.documentElement.style.removeProperty('--pfz');
     if(!hero.dataset.bl){hero.dataset.bl='1';hero.style.marginLeft='0px';hero.style.marginRight='0px';}
     hero.style.width=(window.innerWidth/z)+'px';
     var r=hero.getBoundingClientRect();
