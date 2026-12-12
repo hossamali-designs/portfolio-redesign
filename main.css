@@ -2967,3 +2967,12 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section:has(.pf-about-grid) .pf-about-person{left:calc(-53px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .pf-about-copy{margin-left:calc(17px / var(--pfz))!important}
 }
+
+/* ===== About: copy column back to the mock's x and width inside the flush section ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about-copy{
+    margin-left:0!important;
+    left:calc(-60px / var(--pfz))!important;
+    width:calc(665px / var(--pfz))!important;
+  }
+}
