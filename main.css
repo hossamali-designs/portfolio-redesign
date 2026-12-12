@@ -3163,7 +3163,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf .pf-hero .pf-avatar-stage img.pf-avatar-img{scale:1.23!important;translate:0 50px!important}
   body .pf .pf-hero .pf-display{font-size:70px!important}
   body .pf .pf-hero img.pf-swash{position:relative!important;translate:55px -18px!important}
-  body .pf .pf-hero .pf-fx-mark{opacity:1!important;translate:3px 1px!important;scale:none!important;transform:none!important;width:62px!important;height:94px!important;object-fit:contain!important;object-position:left top!important}
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{opacity:1!important;translate:3px 1px!important;scale:none!important;transform:none!important;width:62px!important;height:94px!important;max-height:94px!important;max-width:none!important;object-fit:contain!important;object-position:left top!important}
   body .pf .pf-hero .pf-hero-picker{position:absolute!important;left:77px!important;top:720px!important;margin:0!important;width:1126px!important}
 }
 
