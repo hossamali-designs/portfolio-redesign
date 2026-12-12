@@ -3366,3 +3366,8 @@ body .pf .pf-work-anchor .file-group:has(.pf-brandmarquee){height:644px!importan
 
 /* work: the brands anchor's leftover 54 of padding, so it lands on the 644 frame like the rest */
 body .pf>.pf-work-anchor:first-of-type{padding-top:0!important;padding-bottom:0!important}
+
+/* work: brands content back on his 28 inset inside the 644 frame */
+body .pf>.pf-work-anchor:first-of-type .pf-brands-top{top:28px!important}
+body .pf>.pf-work-anchor:first-of-type .pf-brandmarquee{top:234px!important}
+body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:592px!important}
