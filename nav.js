@@ -395,7 +395,7 @@
     vp.appendChild(rl); vp.appendChild(rc); vp.appendChild(rr);
     var dots=el('div','pf-cav-dots');
     IMGS.forEach(function(_,i){ var d=el('button','pf-cav-dot'); d.type='button'; d.setAttribute('aria-label','Panel '+(i+1));
-      d.addEventListener('click',function(){ go(i); restart(); }); dots.appendChild(d); });
+      d.addEventListener('click',function(){ go(i); stopAuto(); }); dots.appendChild(d); });
     var foot=el('div','pf-cav-foot');
     var meta=el('div','pf-cav-meta');
     var nm=el('span','pf-cav-name','Cavilo');
@@ -467,11 +467,13 @@
       size();
     }
     function go(n){ idx=(n+IMGS.length)%IMGS.length; render(); }
-    prev.addEventListener('click',function(){ go(idx-1); restart(); });
-    next.addEventListener('click',function(){ go(idx+1); restart(); });
-    function restart(){ if(timer) clearInterval(timer); timer=setInterval(function(){ go(idx+1); },4500); }
-    wrap.addEventListener('mouseenter',function(){ if(timer) clearInterval(timer); });
-    wrap.addEventListener('mouseleave',restart);
+    /* autoplay runs until the person takes over: any click inside the carousel stops it for good */
+    function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
+    prev.addEventListener('click',function(){ go(idx-1); stopAuto(); });
+    next.addEventListener('click',function(){ go(idx+1); stopAuto(); });
+    wrap.addEventListener('pointerdown',stopAuto);
+    wrap.addEventListener('touchstart',stopAuto,{passive:true});
+    function restart(){ stopAuto(); timer=setInterval(function(){ go(idx+1); },4500); }
     window.addEventListener('resize',size);
     render(); restart();
   }
