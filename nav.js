@@ -415,9 +415,9 @@
     prev.type='button'; next.type='button'; prev.setAttribute('aria-label','Previous panel'); next.setAttribute('aria-label','Next panel');
     prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
     next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
-    clip.appendChild(vp); clip.appendChild(prev); clip.appendChild(next);
+    clip.appendChild(vp);
     foot.appendChild(meta);
-    wrap.appendChild(clip); wrap.appendChild(dots); wrap.appendChild(foot);
+    wrap.appendChild(clip); wrap.appendChild(dots); wrap.appendChild(foot); wrap.appendChild(prev); wrap.appendChild(next);
     foot.appendChild(cnt);
     cnt.innerHTML='<b>01</b> / '+String(slots.length).padStart(2,'0');
     st.appendChild(wrap); st.classList.add('pf-cav-on');
