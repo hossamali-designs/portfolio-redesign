@@ -3387,3 +3387,11 @@ body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1,body .pf .pf-hero .p
 /* Latest Projects: his composition, scaled to the window's free height so the section is one screen */
 body .pf>.pf-work-anchor:nth-of-type(2){height:var(--pg,644px)!important;min-height:var(--pg,644px)!important;overflow:hidden!important}
 body .pf>.pf-work-anchor:nth-of-type(2) .file-group{zoom:0.782!important;padding-top:18px!important}
+
+/* Selected work: his proportions, not a scale of our composition. Head and gaps as his, six cards
+   three across and two down, and a slim load-more row inside the frame. */
+body .pf>.pf-work-anchor:has(.pf-selected-work){height:var(--pg,644px)!important;min-height:var(--pg,644px)!important;overflow:hidden!important;margin-top:0!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .file-group{padding-top:18px!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:465px!important;row-gap:15px!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:225px!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{height:32px!important;min-height:32px!important;margin-top:12px!important;padding-top:0!important;padding-bottom:0!important}
