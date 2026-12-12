@@ -3399,3 +3399,16 @@ body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{height:32px!import
 /* Selected work: interim height that keeps the load-more row visible while the card size is decided.
    Fitting the 644 frame needs the cards at 208, which is under his 210 floor. */
 body .pf>.pf-work-anchor:has(.pf-selected-work){height:688px!important;min-height:688px!important}
+
+/* Selected work, final: his card anatomy (title on the image, footer is only the category and the
+   caption), two rows sized by the 644 frame, slim load-more row inside it. Overrides the interim block above. */
+body .pf>.pf-work-anchor:has(.pf-selected-work){height:var(--pg)!important;min-height:var(--pg)!important;overflow:hidden!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-selected-work{gap:22px!important;padding-top:18px!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--pg) - 192px)!important;row-gap:14px!important;column-gap:1.56%!important;margin:0!important;grid-template-rows:1fr 1fr!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{height:100%!important;min-height:0!important;overflow:hidden!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>.pf-reveal:has(.pf-card-hidden){display:none!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:100%!important;min-height:0!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-imgwrap{flex:1 1 auto!important;min-height:0!important;aspect-ratio:auto!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-meta{padding:9px 18px 11px!important;gap:2px 14px!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-view{width:28px!important;height:28px!important}
+body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{display:flex!important;height:24px!important;min-height:24px!important;margin:0 auto!important;padding:0 24px!important;align-items:center!important;justify-content:center!important;line-height:1!important}
