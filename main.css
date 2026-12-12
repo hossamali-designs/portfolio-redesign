@@ -3251,6 +3251,6 @@ body .pf>section:has(.pf-about-grid) .pf-about-motto{left:169px!important;top:46
 /* latest projects: chips hug their labels at the page's own type size */
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{width:auto!important;padding:0 16px!important;font-size:14px!important;white-space:nowrap!important}
 /* latest projects: the counter between the arrows */
-body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{position:absolute!important;left:1078px!important;top:384px!important;width:87px!important;height:30px!important;line-height:30px!important;text-align:center!important;font-size:13px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.62)!important;z-index:7!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{position:absolute!important;left:1024px!important;top:384px!important;width:87px!important;height:30px!important;line-height:30px!important;text-align:center!important;font-size:13px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.62)!important;z-index:7!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count b{color:#ff2d3f!important;font-weight:700!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{display:block!important}
