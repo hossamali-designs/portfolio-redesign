@@ -3080,3 +3080,26 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     min-height:100%!important;
   }
 }
+
+/* ===== About: his export is the section background, untouched. No drawn frame, circle, panel or gradient. Text only on top. ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    background-image:url(./assets/about-full.png)!important;
+    background-repeat:no-repeat!important;
+    background-position:center center!important;
+    background-size:100% 100%!important;
+    background-color:#000!important;
+    aspect-ratio:16 / 9!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-card,
+  body .pf>section:has(.pf-about-grid) .pf-about-card img{display:none!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-card::before,
+  body .pf>section:has(.pf-about-grid) .pf-about-person::after,
+  body .pf>section:has(.pf-about-grid) .pf-about-person::before{display:none!important}
+  body .file-card::before{display:none!important}
+  body .pf>section:has(.pf-about-grid)::before,
+  body .pf>section:has(.pf-about-grid)::after{display:none!important}
+}
