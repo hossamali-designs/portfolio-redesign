@@ -380,19 +380,22 @@
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function build(){
     var st=document.querySelector('.pf-work-stage'); if(!st||st.querySelector('.pf-cav')) return;
-    var wrap=el('div','pf-cav');
+    var wrap=el('div','pf-cav pf-cav-noanim');
     var vp=el('div','pf-cav-vp');
-    var L=el('div','pf-cav-side pf-cav-side-l'), M=el('div','pf-cav-main'), R=el('div','pf-cav-side pf-cav-side-r');
-    var li=el('img'), mi=el('img'), ri=el('img');
-    var rl=el('div','pf-cav-refl pf-cav-refl-l'), rc=el('div','pf-cav-refl pf-cav-refl-c'), rr=el('div','pf-cav-refl pf-cav-refl-r');
-    var rli=el('img'), rci=el('img'), rri=el('img');
-    li.alt=''; li.setAttribute('aria-hidden','true'); ri.alt=''; ri.setAttribute('aria-hidden','true');
-    mi.alt='Cavilo campaign visual';
-    [rli,rci,rri].forEach(function(r){ r.alt=''; r.setAttribute('aria-hidden','true'); });
-    L.appendChild(li); M.appendChild(mi); R.appendChild(ri);
-    rl.appendChild(rli); rc.appendChild(rci); rr.appendChild(rri);
-    vp.appendChild(L); vp.appendChild(M); vp.appendChild(R);
-    vp.appendChild(rl); vp.appendChild(rc); vp.appendChild(rr);
+    var slots=[];
+    for(var i=0;i<IMGS.length;i++){
+      var s=el('div','pf-cav-slot');
+      var card=el('div','pf-cav-card');
+      var im=el('img');
+      im.src=IMGS[i]; im.decoding='async';
+      if(i===0){ im.alt='Cavilo campaign visual'; } else { im.alt=''; im.setAttribute('aria-hidden','true'); }
+      card.appendChild(im);
+      var refl=el('div','pf-cav-refl');
+      var rm=el('img'); rm.src=IMGS[i]; rm.alt=''; rm.setAttribute('aria-hidden','true'); rm.decoding='async';
+      refl.appendChild(rm);
+      s.appendChild(card); s.appendChild(refl);
+      vp.appendChild(s); slots.push(s);
+    }
     var dots=el('div','pf-cav-dots');
     IMGS.forEach(function(_,i){ var d=el('button','pf-cav-dot'); d.type='button'; d.setAttribute('aria-label','Panel '+(i+1));
       d.addEventListener('click',function(){ go(i); stopAuto(); }); dots.appendChild(d); });
@@ -414,68 +417,63 @@
     foot.appendChild(meta);
     wrap.appendChild(vp); wrap.appendChild(dots); wrap.appendChild(foot);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
-    built=wrap; els={vp:vp,L:L,M:M,R:R,li:li,mi:mi,ri:ri,rl:rl,rc:rc,rr:rr,rli:rli,rci:rci,rri:rri,dots:dots,prev:prev,next:next};
+    built=wrap; els={vp:vp,slots:slots,dots:dots,prev:prev,next:next};
+    var geo={off:0,off2:0};
+    /* every panel stays mounted; advancing glides all of them one step along the same path */
+    function place(){
+      var n=slots.length;
+      for(var i=0;i<n;i++){
+        var d=i-idx; if(d>n/2) d-=n; if(d<-n/2) d+=n;
+        var s=slots[i], X, A, S, O, Z;
+        if(d===0){ X=0; A=0; S=1; O=1; Z=30; }
+        else if(d===-1){ X=-geo.off; A=34; S=0.6; O=1; Z=10; }
+        else if(d===1){ X=geo.off; A=-34; S=0.6; O=1; Z=10; }
+        else if(d<0){ X=-geo.off2; A=42; S=0.46; O=0; Z=1; }
+        else { X=geo.off2; A=-42; S=0.46; O=0; Z=1; }
+        s.style.transform='perspective(1600px) translate3d('+X+'px,0,0) rotateY('+A+'deg) scale('+S+')';
+        s.style.opacity=O; s.style.zIndex=Z;
+      }
+    }
     function size(){
       var phone=window.matchMedia('(max-width:899px)').matches;
-      var W=vp.clientWidth, P, H, VIS;
-      if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); VIS=Math.round(P*0.31); }
-      else { P=Math.round(W*0.4417); H=Math.round(P/1.77); VIS=Math.round(W*0.228); }
+      var W=vp.clientWidth, P, H;
+      if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); }
+      else { P=Math.round(W*0.4417); H=Math.round(P/1.77); }
       wrap.classList.toggle('pf-cav-phone',phone);
-      var reflH=Math.round(H*0.20), gap=Math.round(H*0.014);
-      vp.style.height=(H+reflH+gap+10)+'px';
-      /* every panel image is cut to the centre panel size so the flankers show a true perspective slice */
-      vp.style.setProperty('--pw',P+'px'); vp.style.setProperty('--ph',H+'px');
-      var mid=Math.round((W-P)/2), ov=Math.round(W*0.0156);
-      M.style.width=P+'px'; M.style.height=H+'px'; M.style.left=mid+'px';
-      var bs=Math.round(phone?Math.min(44,W*0.115):Math.max(44,W*0.0334));
-      var bt=Math.round(H/2-bs/2);
-      prev.style.top=bt+'px'; next.style.top=bt+'px';
-      prev.style.width=bs+'px'; prev.style.height=bs+'px';
-      next.style.width=bs+'px'; next.style.height=bs+'px';
-      prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
-      rc.style.left=mid+'px'; rc.style.top=(H+gap)+'px'; rc.style.width=P+'px'; rc.style.height=reflH+'px';
-      if(phone){
-        L.style.width=VIS+'px'; L.style.height=H+'px';
-        R.style.width=VIS+'px'; R.style.height=H+'px';
-        L.style.left='0px'; R.style.left='auto'; L.style.top='0px'; R.style.top='0px';
-        rl.style.display='none'; rr.style.display='none';
-      } else {
-        /* flankers: 0.228 of the frame wide and 0.60 of the centre panel tall, centred on it */
-        var fh=Math.round(H*0.60), ftop=Math.round((H-fh)/2);
-        L.style.width=VIS+'px'; L.style.height=fh+'px'; L.style.top=ftop+'px';
-        R.style.width=VIS+'px'; R.style.height=fh+'px'; R.style.top=ftop+'px';
-        L.style.left=(mid-VIS+ov)+'px'; R.style.left=(mid+P-ov)+'px'; R.style.right='auto';
-        var fref=Math.round(fh*0.20);
-        rl.style.display='block'; rr.style.display='block';
-        rl.style.left=(mid-VIS+ov)+'px'; rl.style.top=(ftop+fh+gap)+'px'; rl.style.width=VIS+'px'; rl.style.height=fref+'px';
-        rr.style.left=(mid+P-ov)+'px'; rr.style.top=(ftop+fh+gap)+'px'; rr.style.width=VIS+'px'; rr.style.height=fref+'px';
+      var gap=Math.round(H*0.016), reflH=Math.round(H*0.20);
+      vp.style.height=(H+gap+reflH+10)+'px';
+      vp.style.setProperty('--pw',P+'px');
+      vp.style.setProperty('--ph',H+'px');
+      vp.style.setProperty('--cavr',Math.round(P*0.0596)+'px');
+      vp.style.setProperty('--cavg',gap+'px');
+      var mid=Math.round((W-P)/2);
+      for(var i=0;i<slots.length;i++){
+        slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
+      geo.off=Math.round(P*0.75); geo.off2=Math.round(P*1.34);
+      var bs=Math.max(40,Math.round(W*(phone?0.115:0.05)));
+      prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
+      prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';
+      var edge=Math.round(W*(phone?0.02:0.012));
+      prev.style.left=edge+'px'; next.style.right=edge+'px';
+      place();
     }
     function render(){
-      var n=IMGS.length;
-      if(built){
-        built.classList.remove('pf-cav-anim');
-        void built.offsetWidth;
-        built.classList.add('pf-cav-anim');
-        clearTimeout(built._pfAnimT);
-        built._pfAnimT=setTimeout(function(){ built&&built.classList.remove('pf-cav-anim'); },700);
-      }
-      els.li.src=IMGS[(idx-1+n)%n]; els.mi.src=IMGS[idx]; els.ri.src=IMGS[(idx+1)%n];
-      els.rli.src=els.li.src; els.rci.src=els.mi.src; els.rri.src=els.ri.src;
+      place();
       var ds=els.dots.querySelectorAll('.pf-cav-dot');
       for(var d=0;d<ds.length;d++) ds[d].classList.toggle('on',d===idx);
-      size();
     }
-    function go(n){ idx=(n+IMGS.length)%IMGS.length; render(); }
+    function go(n){ idx=(n+slots.length)%slots.length; render(); }
     /* autoplay runs until the person takes over: any click inside the carousel stops it for good */
     function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
     prev.addEventListener('click',function(){ go(idx-1); stopAuto(); });
     next.addEventListener('click',function(){ go(idx+1); stopAuto(); });
     wrap.addEventListener('pointerdown',stopAuto);
     wrap.addEventListener('touchstart',stopAuto,{passive:true});
-    function restart(){ stopAuto(); timer=setInterval(function(){ go(idx+1); },4500); }
+    function restart(){ stopAuto(); timer=setInterval(function(){ go(idx+1); },5000); }
     window.addEventListener('resize',size);
-    render(); restart();
+    size(); restart();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.remove('pf-cav-noanim'); }); });
   }
   function brandEager(){
     var imgs=document.querySelectorAll('.pf-brandcell img, .pf-brandrow img');
