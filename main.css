@@ -2843,3 +2843,11 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     -webkit-mask-composite:source-in!important;mask-composite:intersect!important;
   }
 }
+
+/* ===== About: align the artwork's portrait under the card (bg x corrected) ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid)::before{
+    background-position:calc(74px / var(--pfz)) calc(-21px / var(--pfz))!important;
+    -webkit-mask-image:none!important;mask-image:none!important;
+  }
+}
