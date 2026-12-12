@@ -2694,3 +2694,25 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     left:calc(-31px / var(--pfz))!important;clip-path:inset(18% 52% 15% 0)!important;
   }
 }
+
+/* ===== About: the artwork he supplied (1920x1080 composite) drives the section ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    background-image:url(./assets/about-bg.png)!important;
+    background-size:calc(1321px / var(--pfz)) calc(743px / var(--pfz))!important;
+    background-position:calc(-76px / var(--pfz)) calc(-21px / var(--pfz))!important;
+    background-repeat:no-repeat!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-card::after{background:none!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-grid::before{display:none!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-card img{object-position:center center!important}
+  /* Work Experience block, matched to his close crop */
+  body .pf>section:has(.pf-about-grid) .file-row{
+    border-bottom:0!important;
+    background-image:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) calc(40px / var(--pfz)),rgba(255,255,255,.11) calc(40px / var(--pfz)),rgba(255,255,255,.11) 100%)!important;
+    background-size:100% 1px!important;background-position:bottom!important;background-repeat:no-repeat!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-row-value{color:#fff!important;font-weight:600!important;font-size:calc(11px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-row-detail{color:rgba(255,255,255,.52)!important}
+  body .pf>section:has(.pf-about-grid) .file-rows::after{top:calc(39px / var(--pfz))!important;height:calc(154px / var(--pfz))!important}
+}
