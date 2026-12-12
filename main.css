@@ -1658,3 +1658,11 @@ body .pf .pf-cav-vp{
 }
 body .pf .pf-cav-slot{transform-style:preserve-3d!important;z-index:auto!important}
 body .pf .pf-cav-btn{z-index:60!important}
+
+/* ===== firmer scroll snap: every block pulls fully into place ===== */
+#root{scroll-snap-type:y mandatory!important}
+@media (min-width:900px){
+  body .pf>.pf-work-anchor,body .pf>.pf-hero,body .pf>section.file-group,body .pf>.pf-reveal{
+    scroll-snap-align:start!important;scroll-snap-stop:always!important;
+  }
+}
