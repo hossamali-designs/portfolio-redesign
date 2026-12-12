@@ -3458,3 +3458,5 @@ body .pf>.pf-work-anchor:nth-of-type(2) .file-caption{bottom:16px!important}
 body .pf>.pf-work-anchor:nth-of-type(2){padding-top:0!important}
 /* the footer wordmark is lazy: reserve its height so the page end does not clamp short of it */
 body .pf .pf-footer-logo{min-height:183px!important}
+/* the page end needs its own snap point, or mandatory snapping stops short and cuts the closing line */
+body .pf .file-closing{scroll-snap-align:end!important}
