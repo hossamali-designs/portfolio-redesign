@@ -2961,3 +2961,9 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:first-child .pf-step::after{opacity:1!important}
   }
 }
+
+/* ===== About: card and copy column on the mock's x, now that the section is flush ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about-person{left:calc(-53px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-copy{margin-left:calc(17px / var(--pfz))!important}
+}
