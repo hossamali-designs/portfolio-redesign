@@ -1816,3 +1816,33 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     color:rgba(255,255,255,.72)!important;
   }
 }
+
+/* ===== Creative process: vertical rhythm and head placement to the mock ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process-heading{
+    height:calc(165px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-display{
+    font-size:calc(117px / var(--pfz))!important;line-height:.86!important;
+    max-width:calc(700px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
+    left:calc(678px / var(--pfz))!important;top:calc(-90px / var(--pfz))!important;
+    width:calc(264px / var(--pfz))!important;height:calc(264px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-pa-bulb{
+    right:calc(-76px / var(--pfz))!important;top:calc(13px / var(--pfz))!important;
+    width:calc(95px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process{
+    margin-top:calc(96px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step{
+    height:calc(242px / var(--pfz))!important;
+    min-height:calc(242px / var(--pfz))!important;
+    max-height:calc(242px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-detail{
+    font-size:calc(13px / var(--pfz))!important;
+  }
+}
