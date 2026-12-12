@@ -2233,16 +2233,16 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     opacity:1;
   }
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(1) .pf-step::before{
-    -webkit-mask-image:url(./assets/ic-01.svg);mask-image:url(./assets/ic-01.svg);
+    -webkit-mask-image:url(./assets/ic-01.svg?v=2);mask-image:url(./assets/ic-01.svg?v=2);
   }
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(2) .pf-step::before{
-    -webkit-mask-image:url(./assets/ic-02.svg);mask-image:url(./assets/ic-02.svg);
+    -webkit-mask-image:url(./assets/ic-02.svg?v=2);mask-image:url(./assets/ic-02.svg?v=2);
   }
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(3) .pf-step::before{
-    -webkit-mask-image:url(./assets/ic-03.svg);mask-image:url(./assets/ic-03.svg);
+    -webkit-mask-image:url(./assets/ic-03.svg?v=2);mask-image:url(./assets/ic-03.svg?v=2);
   }
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(4) .pf-step::before{
-    -webkit-mask-image:url(./assets/ic-04.svg);mask-image:url(./assets/ic-04.svg);
+    -webkit-mask-image:url(./assets/ic-04.svg?v=2);mask-image:url(./assets/ic-04.svg?v=2);
   }
 
   /* Stat cards: 08 ribbon badge, 13 handshake, 07 three-layer stack */
@@ -2254,13 +2254,13 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     -webkit-mask-size:contain;mask-size:contain;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-stat:nth-child(1)::before{
-    -webkit-mask-image:url(./assets/ic-08.svg);mask-image:url(./assets/ic-08.svg);
+    -webkit-mask-image:url(./assets/ic-08.svg?v=2);mask-image:url(./assets/ic-08.svg?v=2);
   }
   body .pf>section.file-group:has(.pf-stats) .pf-stat:nth-child(2)::before{
-    -webkit-mask-image:url(./assets/ic-13.svg);mask-image:url(./assets/ic-13.svg);
+    -webkit-mask-image:url(./assets/ic-13.svg?v=2);mask-image:url(./assets/ic-13.svg?v=2);
   }
   body .pf>section.file-group:has(.pf-stats) .pf-stat:nth-child(3)::before{
-    -webkit-mask-image:url(./assets/ic-07.svg);mask-image:url(./assets/ic-07.svg);
+    -webkit-mask-image:url(./assets/ic-07.svg?v=2);mask-image:url(./assets/ic-07.svg?v=2);
   }
 
   /* Core services, in the order they sit in the markup:
@@ -2271,19 +2271,19 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     background-repeat:no-repeat,no-repeat!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(1) .pf-service::before{
-    background-image:url(./assets/ic-14.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+    background-image:url(./assets/ic-14.svg?v=2),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(2) .pf-service::before{
-    background-image:url(./assets/ic-17.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+    background-image:url(./assets/ic-17.svg?v=2),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(3) .pf-service::before{
-    background-image:url(./assets/ic-15.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+    background-image:url(./assets/ic-15.svg?v=2),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(4) .pf-service::before{
-    background-image:url(./assets/ic-18.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+    background-image:url(./assets/ic-18.svg?v=2),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(5) .pf-service::before{
-    background-image:url(./assets/ic-16.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+    background-image:url(./assets/ic-16.svg?v=2),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
   }
 
   /* Tool pills: 12 Ps, 11 Ai, 10 Blender, 09 sparkle */
@@ -2292,16 +2292,16 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(1)::before{
-    background-image:url(./assets/ic-12.svg)!important;
+    background-image:url(./assets/ic-12.svg?v=2)!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(2)::before{
-    background-image:url(./assets/ic-11.svg)!important;
+    background-image:url(./assets/ic-11.svg?v=2)!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(3)::before{
-    background-image:url(./assets/ic-10.svg)!important;
+    background-image:url(./assets/ic-10.svg?v=2)!important;
   }
   body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(4)::before{
-    background-image:url(./assets/ic-09.svg)!important;
+    background-image:url(./assets/ic-09.svg?v=2)!important;
   }
 }
 
@@ -2326,7 +2326,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 }
 
 /* 360 mark: the client's own exported artwork (ic-19), tinted with the site red */
-.pf-capability-num{font-size:0!important;display:inline-block;width:calc(84px / var(--pfz));height:calc(46px / var(--pfz));vertical-align:-0.10em;padding-right:calc(4px / var(--pfz));background-color:var(--pf-accent);-webkit-mask-image:url(./assets/ic-19.svg);mask-image:url(./assets/ic-19.svg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:calc(80px / var(--pfz)) auto;mask-size:calc(80px / var(--pfz)) auto}
+.pf-capability-num{font-size:0!important;display:inline-block;width:calc(84px / var(--pfz));height:calc(46px / var(--pfz));vertical-align:-0.10em;padding-right:calc(4px / var(--pfz));background-color:var(--pf-accent);-webkit-mask-image:url(./assets/ic-19.svg?v=2);mask-image:url(./assets/ic-19.svg?v=2);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:calc(80px / var(--pfz)) auto;mask-size:calc(80px / var(--pfz)) auto}
 
 /* ===== Icons: artboards are cropped to the art, so fit each glyph inside its tile instead of scaling past it ===== */
 @media (min-width:900px){
@@ -2350,5 +2350,25 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section.file-group:has(.pf-stats) .pf-chip::before{
     background-size:calc(24px / var(--pfz)) calc(24px / var(--pfz))!important;
     background-position:center!important;background-repeat:no-repeat!important;
+  }
+}
+
+/* ===== Creative process: drop the arc, lift the block, give the timeline its own band ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process-heading::before{content:none!important;background:none!important}
+  body .pf>section.file-group:has(.pf-process){padding-top:calc(28px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process{margin-top:calc(18px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process::before{
+    top:calc(-57px / var(--pfz))!important;
+    height:calc(1.4px / var(--pfz))!important;
+    background:linear-gradient(90deg,rgba(242,49,62,.85),rgba(242,49,62,.5) 55%,rgba(242,49,62,.12))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{
+    top:calc(-65px / var(--pfz))!important;
+    width:calc(17px / var(--pfz))!important;height:calc(17px / var(--pfz))!important;
+    border:1px solid rgba(242,49,62,.85)!important;
+    background:#140a0c!important;color:#fff!important;
+    font-size:calc(6.5px / var(--pfz))!important;line-height:calc(15px / var(--pfz))!important;
+    box-shadow:0 0 0 calc(3px / var(--pfz)) rgba(242,49,62,.08),0 0 calc(14px / var(--pfz)) rgba(242,49,62,.35)!important;
   }
 }
