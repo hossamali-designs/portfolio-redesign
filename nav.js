@@ -418,7 +418,7 @@
     wrap.appendChild(vp); wrap.appendChild(dots); wrap.appendChild(foot);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
     built=wrap; els={vp:vp,slots:slots,dots:dots,prev:prev,next:next};
-    var geo={off:0,off2:0};
+    var geo={off:0,off2:0}, lastW=0;
     /* every panel stays mounted; advancing glides all of them one step along the same path */
     function place(){
       var n=slots.length;
@@ -437,6 +437,7 @@
     function size(){
       var phone=window.matchMedia('(max-width:899px)').matches;
       var W=vp.clientWidth, P, H;
+      lastW=W;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); }
       else { P=Math.round(W*0.4417); H=Math.round(P/1.77); }
       wrap.classList.toggle('pf-cav-phone',phone);
@@ -450,11 +451,11 @@
       for(var i=0;i<slots.length;i++){
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
-      geo.off=Math.round(P*0.75); geo.off2=Math.round(P*1.34);
-      var bs=Math.max(40,Math.round(W*(phone?0.115:0.05)));
+      geo.off=Math.round(P*(phone?0.80:0.65)); geo.off2=Math.round(P*1.30);
+      var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';
-      var edge=Math.round(W*(phone?0.02:0.012));
+      var edge=Math.round(W*(phone?0.02:0.007));
       prev.style.left=edge+'px'; next.style.right=edge+'px';
       place();
     }
@@ -472,7 +473,13 @@
     wrap.addEventListener('touchstart',stopAuto,{passive:true});
     function restart(){ stopAuto(); timer=setInterval(function(){ go(idx+1); },5000); }
     window.addEventListener('resize',size);
+    /* the page zoom settles after load, so keep the panels in step with the real width */
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){ if(Math.abs(vp.clientWidth-lastW)>1) size(); });
+      ro.observe(vp);
+    }
     size(); restart();
+    [250,700,1500,2600].forEach(function(ms){ setTimeout(function(){ if(Math.abs(vp.clientWidth-lastW)>1) size(); },ms); });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.remove('pf-cav-noanim'); }); });
   }
   function brandEager(){
