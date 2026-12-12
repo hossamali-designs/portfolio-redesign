@@ -2780,3 +2780,25 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section:has(.pf-about-grid) .file-rows{margin-top:calc(-7px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .file-rows::before{margin-bottom:calc(15px / var(--pfz))!important}
 }
+
+/* ===== About: artwork edge to edge, portrait unframed, bleeding into the glow ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    background-color:#060203!important;
+    -webkit-mask-image:none!important;mask-image:none!important;
+    overflow:visible!important;
+  }
+  body .pf>section:has(.pf-about-grid)::before{
+    left:calc(-20vw)!important;right:calc(-20vw)!important;top:0!important;bottom:0!important;
+    background-position:calc(180px / var(--pfz)) calc(-21px / var(--pfz))!important;
+    background-size:calc(1321px / var(--pfz)) calc(743px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-card{
+    border:0!important;border-radius:0!important;background:transparent!important;
+    box-shadow:none!important;overflow:visible!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-card img{
+    -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 46%,#000 50%,rgba(0,0,0,.55) 74%,transparent 100%)!important;
+    mask-image:radial-gradient(ellipse 78% 82% at 50% 46%,#000 50%,rgba(0,0,0,.55) 74%,transparent 100%)!important;
+  }
+}
