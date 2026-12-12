@@ -3123,6 +3123,6 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf .pf-hero .pf-hero-actions{position:absolute!important;left:72px!important;top:510px!important;margin:0!important;width:auto!important;height:40px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
   body .pf .pf-hero .pf-hero-actions .pf-btn{height:40px!important;padding:0 18px!important;font-size:15px!important;white-space:nowrap!important}
   body .pf .pf-hero .pf-avatar-stage{grid-column:1/-1!important;grid-row:1!important;left:742px!important;right:auto!important;inset-inline-start:742px!important;inset-inline-end:auto!important;top:125px!important;width:411px!important;height:501px!important;margin:0!important;translate:none!important;direction:ltr!important}
-  body .pf .pf-hero .pf-fx-mark{opacity:1!important;width:67px!important;height:94px!important;translate:-178px -201px!important}
+  body .pf .pf-hero .pf-fx-mark{opacity:1!important;translate:29px -193.5px!important;scale:.545!important}
   body .pf .pf-hero .pf-hero-picker{position:absolute!important;left:77px!important;top:720px!important;margin:0!important;width:1126px!important}
 }
