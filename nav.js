@@ -612,9 +612,9 @@
   sec.appendChild(root);
 })();
 
-/* the Selected Work heading is built inside the Latest Projects section; move it into its own section */
+/* the Selected Work heading is built inside the Latest Projects section as a stray copy; hide it */
 (function(){
-  function moveSelectedWorkHeading(){
+  function hideStraySelectedWorkHeading(){
     var anchors=document.querySelectorAll('.pf-work-anchor');
     if(anchors.length<3) return;
     var target=anchors[2];
@@ -624,12 +624,13 @@
     for(var i=0;i<labels.length;i++){
       var el=labels[i];
       if(!target.contains(el) && /Selected Work/i.test(el.textContent||'')){
-        fg.insertBefore(el, fg.firstChild);
+        /* the section carries its own heading, so this one is a stray copy: hide it rather than show it twice */
+        el.style.display='none';
         return;
       }
     }
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', moveSelectedWorkHeading);
-  else moveSelectedWorkHeading();
-  setTimeout(moveSelectedWorkHeading, 1500);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', hideStraySelectedWorkHeading);
+  else hideStraySelectedWorkHeading();
+  setTimeout(hideStraySelectedWorkHeading, 1500);
 })();
