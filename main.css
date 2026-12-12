@@ -1525,5 +1525,5 @@ body .pf .pf-selected-work .pf-work-grid{text-align:left}
 /* frames: every page gets the live site frame height and a snap point */
 @media (min-width:900px){
   body .pf>.pf-work-anchor,body .pf>.pf-hero{min-height:var(--pg,100vh)!important;box-sizing:border-box!important;scroll-snap-align:start!important}
-  body .pf>.pf-work-anchor>section.file-group{min-height:0!important}
+
 }
