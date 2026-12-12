@@ -3379,3 +3379,7 @@ body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1{font-size:81px!impor
 
 /* hero: the italic lines carry their own leading, so the block came out 245 instead of his 212 */
 body .pf .pf-hero .pf-qa h1 em,body .pf .pf-hero .pf-qa h1 span span{line-height:.873!important}
+
+/* hero: his column, not his cap height. The longest line ends at 43% of the frame, the block keeps his
+   212 so the paragraph gets its 30 back, and the cap height settles a little under his. */
+body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1,body .pf .pf-hero .pf-qa h1 em,body .pf .pf-hero .pf-qa h1 span span{font-size:60px!important;line-height:1.13!important}
