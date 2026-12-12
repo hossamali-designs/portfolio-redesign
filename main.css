@@ -3256,3 +3256,5 @@ body .pf section.file-group:has(.pf-work-filters) .pf-cav-count b{color:#ff2d3f!
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{display:block!important}
 /* about: Work Experience block 21px up and the row rules to his right edge */
 body .pf>section:has(.pf-about-grid) .file-rows{margin-top:-7px!important;width:647px!important}
+/* about: the copy measure is his 452, not the page's 511 */
+body .pf>section:has(.pf-about-grid) .file-text .file-p{max-width:452px!important}
