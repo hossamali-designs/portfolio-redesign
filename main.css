@@ -3418,3 +3418,6 @@ body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{display:flex!impor
 .pf-cav-count{display:none!important}
 .pf-brands-intro{display:none!important}
 body .pf .pf-cav-count,body .pf .pf-cav-count *{display:none!important}
+
+/* Regression pass: the fan counter, beaten only by its own :has rule above. */
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{display:none!important}
