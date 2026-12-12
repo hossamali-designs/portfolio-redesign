@@ -2940,8 +2940,8 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     border-radius:calc(10px / var(--pfz))!important;
     background:linear-gradient(165deg,rgba(242,49,62,.17),rgba(242,49,62,.03) 60%,rgba(242,49,62,.05))!important;
     box-shadow:0 0 calc(34px / var(--pfz)) rgba(242,49,62,.22),inset 0 0 calc(24px / var(--pfz)) rgba(242,49,62,.10)!important;
-    opacity:0!important;
-    animation:pfStepLit 16s linear infinite!important;
+    opacity:0;
+    animation:pfStepLit 16s linear infinite;
   }
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(1) .pf-step::after{animation-delay:0s!important}
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(2) .pf-step::after{animation-delay:4s!important}
