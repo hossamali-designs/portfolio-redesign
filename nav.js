@@ -320,7 +320,8 @@
       grid.parentNode.removeChild(grid);
       sel.appendChild(grid);
       wrap.appendChild(sel);
-      if(old&&old.parentNode) old.parentNode.insertBefore(wrap, old.nextSibling);
+      var host=(old&&old.closest('.pf-work-anchor'))||old;
+      if(host&&host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
       else document.querySelector('.pf').appendChild(wrap);
     }
 
@@ -422,6 +423,13 @@
     }
     function render(){
       var n=IMGS.length;
+      if(built){
+        built.classList.remove('pf-cav-anim');
+        void built.offsetWidth;
+        built.classList.add('pf-cav-anim');
+        clearTimeout(built._pfAnimT);
+        built._pfAnimT=setTimeout(function(){ built&&built.classList.remove('pf-cav-anim'); },700);
+      }
       els.li.src=IMGS[(idx-1+n)%n]; els.mi.src=IMGS[idx]; els.ri.src=IMGS[(idx+1)%n];
       els.rf.src=IMGS[idx];
       els.cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+n;

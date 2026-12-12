@@ -1527,3 +1527,13 @@ body .pf .pf-selected-work .pf-work-grid{text-align:left}
   body .pf>.pf-work-anchor,body .pf>.pf-hero{min-height:var(--pg,100vh)!important;box-sizing:border-box!important;scroll-snap-align:start!important}
 
 }
+
+/* ===== Cavilo: the panels turn in 3D as the carousel advances ===== */
+@media (min-width:900px){
+  @keyframes pfCavMainIn{from{opacity:.25;transform:rotateY(-26deg) scale(.9)}to{opacity:1;transform:rotateY(0deg) scale(1)}}
+  @keyframes pfCavLeftIn{from{transform:perspective(1100px) rotateY(58deg)}to{transform:perspective(1100px) rotateY(34deg)}}
+  @keyframes pfCavRightIn{from{transform:perspective(1100px) rotateY(-58deg)}to{transform:perspective(1100px) rotateY(-34deg)}}
+  body .pf .pf-cav-anim .pf-cav-main{animation:pfCavMainIn .62s cubic-bezier(.22,.61,.36,1) both}
+  body .pf .pf-cav-anim .pf-cav-side-l{animation:pfCavLeftIn .62s cubic-bezier(.22,.61,.36,1) both}
+  body .pf .pf-cav-anim .pf-cav-side-r{animation:pfCavRightIn .62s cubic-bezier(.22,.61,.36,1) both}
+}
