@@ -1617,3 +1617,32 @@ body .pf .pf-cav-btn:hover{background:#e8352f!important;border-color:#e8352f!imp
 body .pf .pf-cav-btn svg{width:42%!important;height:42%!important;stroke-width:2!important}
 /* the bottom-right pager and its counter are gone */
 body .pf .pf-cav-count,body .pf .pf-cav-bar{display:none!important}
+
+/* ===== Selected Work header, matched to his mock: eyebrow and heading hard left,
+   intro in a right-hand column on a divider, all on one row. ===== */
+@media (min-width:900px){
+  body .pf .pf-selected-work .file-group-head{
+    display:grid!important;
+    grid-template-columns:1fr 24%!important;
+    align-items:end!important;
+    column-gap:calc(48px / var(--pfz))!important;
+    text-align:left!important;
+  }
+  body .pf .pf-selected-work .file-group-head .file-group-label{
+    grid-column:1!important;grid-row:1!important;text-align:left!important;
+    font-size:calc(16.5px / var(--pfz))!important;letter-spacing:.34em!important;
+    margin:0 0 calc(10px / var(--pfz))!important;
+  }
+  body .pf .pf-selected-work .file-group-head .file-group-heading{
+    grid-column:1!important;grid-row:2!important;text-align:left!important;
+    font-size:calc(48px / var(--pfz))!important;line-height:1.02!important;margin:0!important;
+  }
+  body .pf .pf-selected-work .file-group-head .pf-work-intro{
+    grid-column:2!important;grid-row:1 / span 2!important;align-self:center!important;
+    width:100%!important;max-width:none!important;margin:0!important;text-align:left!important;
+    border-left:1px solid rgba(255,255,255,.24)!important;
+    padding-left:calc(16px / var(--pfz))!important;
+    font-size:calc(11px / var(--pfz))!important;line-height:1.55!important;
+    color:rgba(255,255,255,.66)!important;
+  }
+}

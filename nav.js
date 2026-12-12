@@ -430,7 +430,7 @@
         else if(d===1){ X=geo.off; A=-34; S=0.6; O=1; Z=10; }
         else if(d<0){ X=-geo.off2; A=42; S=0.46; O=0; Z=1; }
         else { X=geo.off2; A=-42; S=0.46; O=0; Z=1; }
-        s.style.transform='perspective(1600px) translate3d('+X+'px,0,0) rotateY('+A+'deg) scale('+S+')';
+        s.style.transform='perspective(700px) translate3d('+X+'px,0,0) rotateY('+A+'deg) scale('+S+')';
         s.style.opacity=O; s.style.zIndex=Z;
       }
     }
