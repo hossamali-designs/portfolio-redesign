@@ -358,7 +358,14 @@
     }
     paint();
   }
-  function apply(){ selectedWork(); workHead(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
+  function dropGalleryBtn(){
+    var btns=[].slice.call(document.querySelectorAll('button,a'));
+    for(var i=0;i<btns.length;i++){
+      var t=(btns[i].textContent||'').trim();
+      if(/^View Cavilo gallery$/i.test(t)){ btns[i].style.display='none'; btns[i].setAttribute('data-pfdropped','1'); }
+    }
+  }
+  function apply(){ selectedWork(); workHead(); dropGalleryBtn(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
   var tries=0;
   var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });
@@ -367,7 +374,8 @@
 
 /* ===== Cavilo featured block: three panels in the DOM (left, centre, right), one image each ===== */
 (function(){
-  var IMGS=['./cavilo-care-cover.jpg','./assets/7J43T2OG.webp','./assets/T4V3IM5T.webp','./assets/ZXOGWZ7B.webp','./assets/FI26RT3M.webp','./assets/CARE11XX.webp'];
+  var IMGS=['./cavilo-care-cover.jpg','./assets/7J43T2OG.webp','./assets/T4V3IM5T.webp','./assets/ZXOGWZ7B.webp','./assets/FI26RT3M.webp','./assets/CARE11XX.webp',
+            './assets/cavba01.webp','./assets/cavba02.webp','./assets/cavba03.webp','./assets/cavba04.webp','./assets/cavba06.webp','./assets/cavcare01.webp'];
   var idx=0, timer=null, built=null, els=null;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function build(){
@@ -408,15 +416,22 @@
       var phone=window.matchMedia('(max-width:899px)').matches;
       var W=vp.clientWidth, P, H, VIS;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); VIS=Math.round(P*0.31); }
-      else { P=Math.round(W*0.44); H=Math.round(P/1.76); VIS=Math.round(W*0.25); }
+      else { P=Math.round(W*0.4417); H=Math.round(P/1.77); VIS=Math.round(W*0.228); }
       wrap.classList.toggle('pf-cav-phone',phone);
       vp.style.height=(H+Math.round(H*0.22)+10)+'px';
-      var mid=Math.round((W-P)/2), ov=Math.round(W*0.016);
+      var mid=Math.round((W-P)/2), ov=Math.round(W*0.0156);
       M.style.width=P+'px'; M.style.height=H+'px'; M.style.left=mid+'px';
-      L.style.width=VIS+'px'; L.style.height=H+'px';
-      R.style.width=VIS+'px'; R.style.height=H+'px';
-      if(phone){ L.style.left='0px'; R.style.left='auto'; }
-      else { L.style.left=(mid-VIS+ov)+'px'; R.style.left=(mid+P-ov)+'px'; R.style.right='auto'; }
+      if(phone){
+        L.style.width=VIS+'px'; L.style.height=H+'px';
+        R.style.width=VIS+'px'; R.style.height=H+'px';
+        L.style.left='0px'; R.style.left='auto'; L.style.top='0px'; R.style.top='0px';
+      } else {
+        /* flankers: 0.228 of the frame wide and 0.60 of the centre panel tall, centred on it */
+        var fh=Math.round(H*0.60), ftop=Math.round((H-fh)/2);
+        L.style.width=VIS+'px'; L.style.height=fh+'px'; L.style.top=ftop+'px';
+        R.style.width=VIS+'px'; R.style.height=fh+'px'; R.style.top=ftop+'px';
+        L.style.left=(mid-VIS+ov)+'px'; R.style.left=(mid+P-ov)+'px'; R.style.right='auto';
+      }
       [li,mi,ri].forEach(function(im){ im.style.width=P+'px'; im.style.height=H+'px'; });
       refl.style.left=Math.round((W-P)/2)+'px'; refl.style.top=H+'px'; refl.style.width=P+'px'; refl.style.height=Math.round(H*0.22)+'px';
       rf.style.width=P+'px'; rf.style.height=H+'px';

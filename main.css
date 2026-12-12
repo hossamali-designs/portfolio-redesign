@@ -1538,3 +1538,25 @@ body .pf .pf-selected-work .pf-work-grid{text-align:left}
   body .pf .pf-cav-anim .pf-cav-side-r{animation:pfCavRightIn .62s cubic-bezier(.22,.61,.36,1) both}
 }
 body .pf .pf-work-card.pf-card-hidden{display:none!important}
+
+/* ===== Cavilo: rebuilt to his mock, measured at 1.1483x on the 1920 frame ===== */
+@media (min-width:900px){
+  body .pf .pf-cav-vp{perspective:calc(1400px / var(--pfz))!important;perspective-origin:50% 45%!important;overflow:hidden!important}
+  body .pf .pf-cav-main{
+    border-radius:calc(18px / 1920 * 100vw / var(--pfz))!important;z-index:3!important;
+    box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 26px 2px rgba(255,255,255,.16),0 30px 80px rgba(0,0,0,.55)!important;
+  }
+  body .pf .pf-cav-side{overflow:visible!important;z-index:1!important}
+  body .pf .pf-cav-side img{
+    position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;
+    object-fit:cover!important;transform:none!important;
+    border-radius:calc(16px / 1920 * 100vw / var(--pfz))!important;
+    box-shadow:0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(0,0,0,.6)!important;
+  }
+  body .pf .pf-cav-side-l{transform-origin:100% 50%!important;transform:perspective(1400px) rotateY(34deg)!important}
+  body .pf .pf-cav-side-r{transform-origin:0% 50%!important;transform:perspective(1400px) rotateY(-34deg)!important}
+  body .pf .pf-cav-side-l::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);border-radius:inherit}
+  body .pf .pf-cav-side-r::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);border-radius:inherit}
+  body .pf .pf-cav-refl2{opacity:.85!important}
+  body .pf .pf-cav-refl2 img{filter:blur(2px) saturate(.85)!important;opacity:.75!important}
+}
