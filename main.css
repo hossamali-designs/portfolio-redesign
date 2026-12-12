@@ -1656,7 +1656,7 @@ body .pf .pf-cav-vp{
   transform-style:preserve-3d!important;overflow:visible!important;
   position:relative!important;z-index:0!important;
 }
-body .pf .pf-cav-slot{transform-style:preserve-3d!important;z-index:auto!important}
+body .pf .pf-cav-slot{z-index:auto!important}
 body .pf .pf-cav-btn{z-index:60!important}
 
 /* ===== firmer scroll snap: every block pulls fully into place ===== */
@@ -1684,3 +1684,5 @@ body .pf .pf-cav-btn{z-index:60!important}
 
 /* the carousel glow was removed on his instruction: the section keeps a plain background */
 body .pf .pf-work-stage.pf-cav-on{background:none!important}
+/* keep the 3D track on its own compositing layer so the panel images always paint */
+body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
