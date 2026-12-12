@@ -3442,3 +3442,15 @@ body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav{width:1280px!important;height:47
 body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-clip,body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-vp{width:1280px!important;max-width:none!important}
 body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-foot{position:absolute!important;left:90px!important;right:auto!important;bottom:56px!important}
 body .pf>.pf-work-anchor:nth-of-type(2) .file-caption{position:absolute!important;left:0!important;bottom:10px!important}
+
+/* Latest Projects, final: laid out at 1280 with no zoom. Chips under the head at 119, the fan full width
+   from 171, the Cavilo block under it at 513, the caption on the bottom line. Section exactly 644. */
+body .pf>.pf-work-anchor:nth-of-type(2) .file-group{zoom:1!important;height:var(--pg)!important;min-height:var(--pg)!important;position:relative!important;overflow:hidden!important;padding:18px 0 0!important;display:block!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{margin-top:12px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav{margin-top:0!important}
+body .pf>.pf-work-anchor:nth-of-type(2) .pf-work-stage{position:absolute!important;left:0!important;top:0!important;width:1280px!important;max-width:none!important;margin:0!important;height:auto!important;display:block!important}
+body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav{width:1280px!important;position:relative!important;height:auto!important}
+body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-clip,body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-vp{width:1280px!important;max-width:none!important;height:372px!important}
+body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-foot{position:absolute!important;left:90px!important;right:auto!important;bottom:-96px!important}
+body .pf>.pf-work-anchor:nth-of-type(2) .pf-cav-btn{top:calc(50% - 20px)!important}
+body .pf>.pf-work-anchor:nth-of-type(2) .file-caption{position:absolute!important;left:0!important;bottom:6px!important}
