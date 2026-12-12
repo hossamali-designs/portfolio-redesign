@@ -3328,3 +3328,6 @@ body .pf .pf-hero .pf-qa{top:110px!important;padding-bottom:0!important}
 body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1{font-size:60px!important;line-height:.95!important}
 body .pf .pf-hero .pf-intro{top:329px!important}
 body .pf .pf-hero .pf-hero-actions{top:387px!important}
+
+/* frame: the first section starts below the header too, so the hero is not clipped by it */
+body .pf>.pf-hero:first-of-type{margin-top:76px!important}
