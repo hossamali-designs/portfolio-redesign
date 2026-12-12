@@ -3312,8 +3312,10 @@ body .pf .pf-c2-email img{width:14px!important;height:14px!important;filter:brig
 body .pf .pf-c2-email a{color:#ff2d3f!important;text-decoration:none!important}
 
 /* Contact swap: the new panel is the section now */
-body .pf .pf-cta{position:relative!important;height:720px!important;min-height:720px!important}
+body .pf .pf-cta{position:relative!important;height:var(--pg,644px)!important;min-height:0!important}
 body .pf .pf-cta .pf-cta-left,body .pf .pf-cta .pf-cta-right{display:none!important}
 
 /* one frame per screen: a section is the free space under the header, in design px */
 body .pf>.pf-hero,body .pf>.pf-reveal,body .pf>section.file-group{height:var(--pg,644px)!important;min-height:0!important}
+
+body .pf section.file-group:has(.pf-work-filters){height:var(--pg,644px)!important;min-height:0!important}
