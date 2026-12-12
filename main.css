@@ -3182,3 +3182,12 @@ body .pf .pf-brands-top::after{content:""!important;position:absolute!important;
 
 /* brands stat: the 50+ block belongs at the left edge of its cell, not the right */
 body .pf .pf-brands-top .pf-brands-statcell .pf-brands-intro{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:312px!important;margin:0!important}
+
+/* ===== Latest Projects: mock rhythm without taking anything out of flow ===== */
+body .pf section.file-group:has(.pf-work-filters){padding-top:90px!important}
+body .pf section.file-group:has(.pf-work-filters) .file-group-head{padding-left:90px!important}
+body .pf section.file-group:has(.pf-work-filters) .file-group-head .file-group-heading{font-size:60px!important;line-height:1.05!important;margin:4px 0 0 0!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{padding-left:90px!important;gap:11.5px!important;margin-top:22px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{height:34px!important;padding:0 14px!important;font-size:15px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav{margin-left:56px!important;width:1185px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-clip{height:338px!important;overflow:hidden!important}
