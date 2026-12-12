@@ -1571,3 +1571,4 @@ body .pf .pf-care-gallery{display:none!important}
 
 /* pager removed from brands on his instruction; drift stays */
 body .pf .pf-brandspager{display:none!important}
+body .pf .pf-brands-foot .pf-brandspager,body .pf #brands .pf-brandspager{display:none!important}
