@@ -1686,3 +1686,10 @@ body .pf .pf-cav-btn{z-index:60!important}
 body .pf .pf-work-stage.pf-cav-on{background:none!important}
 /* keep the 3D track on its own compositing layer so the panel images always paint */
 body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
+
+/* ===== snap: kill the dead band above each block's heading. The section used to
+   start 73px down with another 44px of its own padding, so a snapped block opened
+   with an empty strip under the nav. ===== */
+@media (min-width:900px){
+  body .pf>.pf-work-anchor,body .pf>section.file-group{padding-top:calc(10px / var(--pfz))!important}
+}
