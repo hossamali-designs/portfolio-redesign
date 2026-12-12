@@ -2716,3 +2716,18 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section:has(.pf-about-grid) .file-row-detail{color:rgba(255,255,255,.52)!important}
   body .pf>section:has(.pf-about-grid) .file-rows::after{top:calc(39px / var(--pfz))!important;height:calc(154px / var(--pfz))!important}
 }
+
+/* ===== About: artwork as a screened light layer, card crop reframed ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){background-image:none!important}
+  body .pf>section:has(.pf-about-grid)::before{
+    content:""!important;position:absolute;inset:0!important;z-index:0!important;
+    background-image:url(./assets/about-bg.png)!important;
+    background-size:calc(1321px / var(--pfz)) calc(743px / var(--pfz))!important;
+    background-position:calc(-76px / var(--pfz)) calc(-21px / var(--pfz))!important;
+    background-repeat:no-repeat!important;
+    mix-blend-mode:screen!important;pointer-events:none!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-grid{z-index:1!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-card img{object-position:center center!important}
+}
