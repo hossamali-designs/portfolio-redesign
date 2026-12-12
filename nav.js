@@ -456,7 +456,7 @@
       for(var i=0;i<slots.length;i++){
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
-      geo.off=Math.round(P*(phone?0.58:0.727)); geo.off2=Math.round(P*1.64);
+      geo.off=Math.round(P*(phone?0.58:0.784)); geo.off2=Math.round(P*1.64);
       var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';
