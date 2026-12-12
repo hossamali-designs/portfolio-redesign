@@ -112,12 +112,27 @@
       box.style.setProperty('top','auto','important');
     } else {
       /* desktop: sit under the last line, right-aligned to its right end */
-      var rng=document.createRange(); rng.selectNodeContents(em);
-      var rcs=[].slice.call(rng.getClientRects()).filter(function(x){return x.width>2;});
-      var last=rcs.length?rcs[rcs.length-1]:emR;
+      /* measure the word "ignore." itself, not the whole line */
+      var last=null;
+      var tw=document.createTreeWalker(em, NodeFilter.SHOW_TEXT, null, false), n=null, tn=null;
+      while((n=tw.nextNode())){ if(n.nodeValue&&n.nodeValue.replace(/\s+/g,'')) tn=n; }
+      if(tn){
+        var txt=tn.nodeValue, ix=txt.toLowerCase().lastIndexOf('ignore');
+        if(ix>-1){
+          var wr=document.createRange();
+          wr.setStart(tn,ix); wr.setEnd(tn,Math.min(txt.length,ix+7));
+          var wrr=[].slice.call(wr.getClientRects()).filter(function(x){return x.width>2;});
+          if(wrr.length) last=wrr[wrr.length-1];
+        }
+      }
+      if(!last){
+        var rng=document.createRange(); rng.selectNodeContents(em);
+        var rcs=[].slice.call(rng.getClientRects()).filter(function(x){return x.width>2;});
+        last=rcs.length?rcs[rcs.length-1]:emR;
+      }
       var pfEl=document.querySelector('.pf');
       var zm=parseFloat(getComputedStyle(pfEl).zoom)||1;
-      var bw=Math.round(last.width*0.94/zm);
+      var bw=Math.round(last.width*1.12/zm);
       box.style.setProperty('width',bw+'px','important');
       box.style.setProperty('margin-left',Math.round((last.right-qaR.left)/zm-bw)+'px','important');
       box.style.setProperty('margin-right','0','important');
