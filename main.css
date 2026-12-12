@@ -3242,3 +3242,10 @@ body .pf>section:has(.pf-about-grid){
   background-color:#000!important;
   overflow:visible!important;
 }
+
+/* about: the reveal wrapper was painting black over his artwork, and the copy column belongs at 461 */
+body .pf .pf-reveal:has(.pf-about-grid){background-color:transparent!important;background-image:none!important}
+body .pf>section:has(.pf-about-grid) .pf-about-grid{background:transparent!important}
+body .pf>section:has(.pf-about-grid) .file-group-heading{left:462px!important}
+body .pf>section:has(.pf-about-grid) .pf-about{left:461px!important}
+body .pf>section:has(.pf-about-grid) .pf-about-motto{left:116px!important;top:578px!important;position:absolute!important}
