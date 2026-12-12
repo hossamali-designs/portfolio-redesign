@@ -3110,6 +3110,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 @media (min-width:900px){
   html{overflow-x:hidden}
   body{margin:0;padding:0}
+  main.file-card{padding-left:0;padding-right:0;width:1280px;max-width:1280px}
   .pf{width:1280px;max-width:1280px;margin:0;padding:0;overflow-x:clip}
   .pf-brandmarquee{overflow:hidden}
 }
