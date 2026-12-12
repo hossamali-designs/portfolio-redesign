@@ -2678,3 +2678,19 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   }
   body .pf>section:has(.pf-about-grid) .pf-about-grid::before{clip-path:inset(23% 55% 18% 0)!important}
 }
+
+/* ===== About: restore the headline flow, settle the vertical chain ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .file-group-heading::before,
+  body .pf>section:has(.pf-about-grid) .file-group-heading::after{
+    display:inline!important;line-height:calc(41.3px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about{top:calc(116px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-person{top:calc(117px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-motto::before{
+    text-indent:0!important;font-size:calc(34px / var(--pfz))!important;top:calc(0px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-grid::before{
+    left:calc(-31px / var(--pfz))!important;clip-path:inset(18% 52% 15% 0)!important;
+  }
+}
