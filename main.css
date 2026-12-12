@@ -3317,7 +3317,3 @@ body .pf .pf-cta .pf-cta-left,body .pf .pf-cta .pf-cta-right{display:none!import
 
 /* one frame per screen: a section is the free space under the header, in design px */
 body .pf>.pf-hero,body .pf>.pf-reveal,body .pf>section.file-group{height:var(--pg,644px)!important;min-height:0!important}
-
-/* hero avatar: his mock's position, the smaller of his mock and production for size
-   (mock 417 wide, production 407 in 1280 space), ours was 506 */
-body .pf .pf-hero .pf-avatar-stage{position:absolute!important;left:695px!important;top:38px!important;width:474px!important;max-width:none!important;margin:0!important;transform:none!important;inset:auto!important}
