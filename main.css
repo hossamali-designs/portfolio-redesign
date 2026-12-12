@@ -3170,3 +3170,12 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 /* brands: the cells live inside .pf-brandtrack, so the grid goes there */
 body .pf .pf-brandtrack{display:grid!important;grid-template-columns:repeat(6,175.6px)!important;gap:12.5px!important;animation:none!important;transform:none!important;width:1116px!important;padding:0!important;margin:0!important}
 body .pf .pf-brandtrack .pf-brandcell{width:100%!important;max-width:none!important;min-width:0!important;flex:none!important}
+
+/* brands band: pin the real children (lockup, stat, para) and the mock's divider */
+body .pf .pf-brands-top .pf-brands-lockup{position:absolute!important;left:16px!important;top:0!important;width:433px!important;height:196px!important;margin:0!important}
+body .pf .pf-brands-top .pf-brands-lockup .file-group-label{position:absolute!important;left:0!important;top:15px!important;margin:0!important}
+body .pf .pf-brands-top .pf-brands-lockup .file-group-heading{position:absolute!important;left:0!important;top:40px!important;margin:0!important}
+body .pf .pf-brands-top .pf-brands-statcell{position:absolute!important;left:544px!important;top:44px!important;width:312px!important;height:auto!important;margin:0!important}
+body .pf .pf-brands-top .pf-brands-statcell .pf-reveal{position:static!important;display:block!important;width:auto!important;height:auto!important;opacity:1!important;transform:none!important;margin:0!important}
+body .pf .pf-brands-top .pf-brands-para{position:absolute!important;left:857px!important;top:58px!important;width:259px!important;margin:0!important}
+body .pf .pf-brands-top::after{content:""!important;position:absolute!important;left:503px!important;top:40px!important;width:1px!important;height:116px!important;background:rgba(255,255,255,.18)!important}
