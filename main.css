@@ -3114,13 +3114,13 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   .pf{width:1280px;max-width:1280px;margin:0;padding:0;overflow-x:clip}
   .pf-brandmarquee{overflow:hidden}
   /* hero: his export as the background at 1280x720, content placed from the mock */
-  body .pf .pf-hero{position:relative;height:815px;min-height:815px;max-height:none}
+  body .pf .pf-hero{position:relative;padding:0!important;height:815px!important;min-height:815px!important;max-height:none!important;margin:0!important}
   body .pf .pf-hero::before{background-image:url(./assets/hero-bg.png)!important;background-size:1280px 720px!important;background-position:0 0!important;background-repeat:no-repeat!important;width:1280px!important;height:720px!important;top:0!important;left:0!important}
   body .pf .pf-avatar-stage::before{background-image:none!important}
-  body .pf .pf-hero .pf-kicker{position:absolute!important;left:85px!important;top:152px!important;width:626px!important}
-  body .pf .pf-hero .pf-qa{position:absolute!important;left:85px!important;top:192px!important;width:626px!important;height:auto!important}
-  body .pf .pf-hero .pf-intro{position:absolute!important;left:85px!important;top:438px!important;width:492px!important;max-width:492px!important;min-width:0!important}
-  body .pf .pf-hero .pf-hero-actions{position:absolute!important;left:72px!important;top:510px!important;width:auto!important;height:40px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
+  body .pf .pf-hero .pf-kicker{position:absolute!important;left:85px!important;top:152px!important;margin:0!important;width:626px!important}
+  body .pf .pf-hero .pf-qa{position:absolute!important;left:85px!important;top:192px!important;margin:0!important;width:626px!important;height:auto!important}
+  body .pf .pf-hero .pf-intro{position:absolute!important;left:85px!important;top:438px!important;margin:0!important;width:492px!important;max-width:492px!important;min-width:0!important}
+  body .pf .pf-hero .pf-hero-actions{position:absolute!important;left:72px!important;top:510px!important;margin:0!important;width:auto!important;height:40px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
   body .pf .pf-hero .pf-hero-actions .pf-btn{height:40px!important;padding:0 18px!important;font-size:15px!important;white-space:nowrap!important}
   body .pf .pf-hero .pf-avatar-stage{left:742px!important;top:125px!important;width:411px!important;height:411px!important}
   body .pf .pf-hero .pf-fx-mark{opacity:1!important;left:63px!important;top:-27px!important;width:67px!important;height:94px!important}
