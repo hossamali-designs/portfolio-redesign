@@ -1560,3 +1560,11 @@ body .pf .pf-work-card.pf-card-hidden{display:none!important}
   body .pf .pf-cav-refl2{opacity:.85!important}
   body .pf .pf-cav-refl2 img{filter:blur(2px) saturate(.85)!important;opacity:.75!important}
 }
+
+/* not in his mock */
+body .pf .pf-care-gallery{display:none!important}
+/* red dash before THE WORK, as in the mock */
+@media (min-width:900px){
+  body .pf .pf-work-anchor .file-group-label{display:flex!important;align-items:center!important;gap:14px!important;color:#fff!important;text-transform:uppercase!important;letter-spacing:.16em!important}
+  body .pf .pf-work-anchor .file-group-label::before{content:"";width:26px;height:2px;background:var(--pf-accent,#ff2d3f);border-radius:2px;flex:0 0 auto}
+}
