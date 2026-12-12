@@ -1580,7 +1580,7 @@ body .pf .pf-cav-vp{perspective:none!important;overflow:hidden!important}
 body .pf .pf-cav-slot{
   position:absolute!important;top:0!important;transform-origin:50% 50%!important;
   will-change:transform,opacity;
-  transition:transform 1s cubic-bezier(.65,.05,.36,1),opacity 1s cubic-bezier(.65,.05,.36,1)!important;
+  transition:transform 1.15s cubic-bezier(.65,.05,.36,1),opacity 1.15s cubic-bezier(.65,.05,.36,1)!important;
 }
 body .pf .pf-cav-noanim .pf-cav-slot{transition:none!important}
 body .pf .pf-cav-card{
