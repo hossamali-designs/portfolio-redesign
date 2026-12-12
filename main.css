@@ -2304,3 +2304,23 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     background-image:url(./assets/ic-09.svg)!important;
   }
 }
+
+/* ===== Icons: the artboards carry wide margins, so scale the art up inside its tile ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-step::before{
+    -webkit-mask-size:250% 250%!important;mask-size:250% 250%!important;
+    -webkit-mask-position:center 42%!important;mask-position:center 42%!important;
+    width:calc(30px / var(--pfz))!important;height:calc(30px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-stat::before{
+    -webkit-mask-size:250% 250%!important;mask-size:250% 250%!important;
+    -webkit-mask-position:center 44%!important;mask-position:center 44%!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal .pf-service::before{
+    background-size:230% 230%,cover!important;
+    background-position:center 46%,center!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip::before{
+    background-size:150% 150%!important;
+  }
+}
