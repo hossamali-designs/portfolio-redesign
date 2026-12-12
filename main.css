@@ -3335,3 +3335,9 @@ body .pf>.pf-hero:first-of-type{margin-top:76px!important}
 /* hero: his art anchored to the frame so the shape sits behind the head as he drew it, and unmasked
    (the old radial mask was feathering the shape's bottom away and leaving a dead band under the buttons) */
 body .pf .pf-hero::before{top:-76px!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+/* hero: the four positions on his mock's frame coordinates (mock y minus the 76 header) */
+body .pf .pf-hero .pf-kicker{top:75px!important}
+body .pf .pf-hero .pf-qa{top:120px!important}
+body .pf .pf-hero .pf-intro{top:362px!important}
+body .pf .pf-hero .pf-hero-actions{top:431px!important}
