@@ -2394,3 +2394,21 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     width:calc(351px / var(--pfz))!important;height:calc(351px / var(--pfz))!important;
   }
 }
+
+/* ===== Creative process: larger, legible timeline ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process::before{
+    top:calc(-54px / var(--pfz))!important;
+    height:calc(2px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{
+    top:calc(-65px / var(--pfz))!important;
+    width:calc(22px / var(--pfz))!important;height:calc(22px / var(--pfz))!important;
+    border:calc(1.4px / var(--pfz)) solid rgba(242,49,62,.9)!important;
+    font-size:calc(8.5px / var(--pfz))!important;
+    line-height:calc(20.5px / var(--pfz))!important;
+    letter-spacing:0!important;
+    font-weight:500!important;
+    box-shadow:0 0 0 calc(4px / var(--pfz)) rgba(242,49,62,.10),0 0 calc(18px / var(--pfz)) rgba(242,49,62,.40)!important;
+  }
+}
