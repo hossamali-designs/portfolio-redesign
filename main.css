@@ -2906,3 +2906,14 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     margin-left:0!important;margin-right:0!important;
   }
 }
+
+/* ===== About: pull the section flush to both page edges; page black matches the artwork's own black ===== */
+@media (min-width:900px){
+  html,body{background:#000!important}
+  body .pf,body .pf-reveal:has(.pf-about-grid){background-color:#000!important}
+  body .pf>section:has(.pf-about-grid){
+    margin-left:calc(-76.8px / var(--pfz))!important;
+    margin-right:calc(-76.8px / var(--pfz))!important;
+    box-sizing:border-box!important;
+  }
+}
