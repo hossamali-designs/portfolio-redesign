@@ -3051,3 +3051,18 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     max-height:1226px!important;
   }
 }
+
+/* ===== Full-bleed fix: the page gutter is 6vw, so cancel exactly that (fixed px drifted at other widths) ===== */
+@media (min-width:900px){
+  body .pf .pf-cav,body .pf .pf-cav-vp{
+    width:calc(100% + 12vw / var(--pfz))!important;
+    max-width:calc(100% + 12vw / var(--pfz))!important;
+    margin-left:calc(-6vw / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid){
+    width:calc(100% + 12vw / var(--pfz))!important;
+    max-width:calc(100% + 12vw / var(--pfz))!important;
+    margin-left:calc(-6vw / var(--pfz))!important;
+    margin-right:calc(-6vw / var(--pfz))!important;
+  }
+}
