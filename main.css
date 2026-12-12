@@ -1681,3 +1681,14 @@ body .pf .pf-cav-btn{z-index:60!important}
   /* the mock breaks the red line after "make it": three lines, as drawn */
   body .pf .pf-hero .pf-display em span:last-child{display:block!important}
 }
+
+/* ===== carousel background glow, sampled off his mock: red pooling top right
+   (rgb 55,6,10) and bottom left (rgb 78,10,16) on a near-black field ===== */
+@media (min-width:900px){
+  body .pf .pf-work-stage.pf-cav-on{
+    background:
+      radial-gradient(52% 46% at 96% 3%, rgba(232,53,47,.30) 0%, rgba(232,53,47,.10) 38%, rgba(232,53,47,0) 72%),
+      radial-gradient(46% 40% at 2% 98%, rgba(232,53,47,.26) 0%, rgba(232,53,47,.08) 42%, rgba(232,53,47,0) 74%),
+      #0b0a0a!important;
+  }
+}
