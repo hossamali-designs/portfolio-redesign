@@ -3399,20 +3399,3 @@ body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{height:32px!import
 /* Selected work: interim height that keeps the load-more row visible while the card size is decided.
    Fitting the 644 frame needs the cards at 208, which is under his 210 floor. */
 body .pf>.pf-work-anchor:has(.pf-selected-work){height:688px!important;min-height:688px!important}
-
-/* Selected work: slim load-more row, and the grid takes whatever the window leaves so the section
-   is one screen at any height (644 at 1280x720 gives the cards 214) */
-body .pf>.pf-work-anchor:has(.pf-selected-work){height:var(--pg,644px)!important;min-height:var(--pg,644px)!important}
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--pg,644px) - 201px)!important;row-gap:15px!important}
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{height:24px!important;min-height:24px!important;margin-top:8px!important;padding-top:0!important;padding-bottom:0!important}
-
-/* Selected work: the cards follow the grid rows, and the 3 the head sits lower than the calc assumed */
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:auto!important}
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{height:calc(var(--pg,644px) - 204px)!important}
-
-/* Selected work: two equal rows fill the grid box, so the cards take the row height exactly */
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{grid-template-rows:1fr 1fr!important;align-content:stretch!important}
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-card{height:100%!important;align-self:stretch!important}
-
-/* Selected work: stop the card's own content from setting the row height */
-body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{min-height:0!important;overflow:hidden!important}
