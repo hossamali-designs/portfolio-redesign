@@ -3376,3 +3376,6 @@ body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:592px!important}
    by the leading, and the measure widened so it keeps his three lines */
 body .pf .pf-hero .pf-qa{width:720px!important}
 body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1{font-size:81px!important;line-height:.873!important}
+
+/* hero: the italic lines carry their own leading, so the block came out 245 instead of his 212 */
+body .pf .pf-hero .pf-qa h1 em,body .pf .pf-hero .pf-qa h1 span span{line-height:.873!important}
