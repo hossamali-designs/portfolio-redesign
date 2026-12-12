@@ -3249,3 +3249,7 @@ body .pf>section:has(.pf-about-grid) .pf-about-grid{background:transparent!impor
 body .pf>section:has(.pf-about-grid) .file-group-heading{left:462px!important}
 body .pf>section:has(.pf-about-grid) .pf-about{left:461px!important}
 body .pf>section:has(.pf-about-grid) .pf-about-motto{left:116px!important;top:578px!important;position:absolute!important}
+
+/* about: kill the leftover -79 margin on the copy column, motto on the mock's own line */
+body .pf>section:has(.pf-about-grid) .pf-about{margin-left:0!important}
+body .pf>section:has(.pf-about-grid) .pf-about-motto{left:169px!important;top:461px!important}
