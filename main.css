@@ -1666,3 +1666,14 @@ body .pf .pf-cav-btn{z-index:60!important}
     scroll-snap-align:start!important;scroll-snap-stop:always!important;
   }
 }
+
+/* ===== hero measured off image-4195c54d.png (1675x939, scale 1920/1675 = 1.1463):
+   headline 86 mock px = 99 design, intro 641 design wide, buttons 62 design tall,
+   avatar 660x790 design. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-display{font-size:calc(62px / var(--pfz))!important;line-height:1.03!important}
+  body .pf .pf-hero .pf-display em{font-size:inherit!important}
+  body .pf .pf-hero .pf-intro{max-width:calc(255px / var(--pfz))!important}
+  body .pf .pf-hero .pf-avatar-stage{height:calc(315px / var(--pfz))!important}
+  body .pf .pf-hero .pf-avatar-stage img{height:100%!important;width:auto!important;object-fit:contain!important}
+}
