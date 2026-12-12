@@ -3017,3 +3017,13 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf-cta .pf-cta-actions a[href*="linkedin"]::before{-webkit-mask-image:url(./assets/icons/linkedin.svg);mask-image:url(./assets/icons/linkedin.svg)}
   body .pf-cta .pf-cta-actions a[href^="mailto:"]::before{-webkit-mask-image:url(./assets/icons/email.svg);mask-image:url(./assets/icons/email.svg)}
 }
+
+/* ===== Stability: no 100vw widths - full-bleed sections use the parent's box, so a classic scrollbar cannot cause horizontal overflow ===== */
+@media (min-width:900px){
+  body #brands::before{left:calc(-76.8px / var(--pfz))!important;right:calc(-76.8px / var(--pfz))!important;width:auto!important}
+  body .pf .pf-cav,body .pf .pf-cav-vp{width:calc(100% + 153.6px / var(--pfz))!important;max-width:calc(100% + 153.6px / var(--pfz))!important;margin-left:calc(-76.8px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid){
+    width:calc(100% + 153.6px / var(--pfz))!important;
+    max-width:calc(100% + 153.6px / var(--pfz))!important;
+  }
+}
