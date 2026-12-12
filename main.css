@@ -3042,3 +3042,12 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf-cta .pf-cta-actions a[href*="linkedin"]::before,
   body .pf-cta .pf-cta-actions a[href^="mailto:"]::before{content:""!important}
 }
+
+/* ===== About: height in fixed design units, identical to the tallest existing section, so the page zoom does not change ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    height:1226px!important;
+    min-height:1226px!important;
+    max-height:1226px!important;
+  }
+}
