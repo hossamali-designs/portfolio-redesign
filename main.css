@@ -2219,3 +2219,88 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     color:var(--pf-accent,#f2313e);font-style:italic;
   }
 }
+
+/* ===== Icons: the user's own exported SVGs, numbered by artboard ===== */
+@media (min-width:900px){
+  /* Creative process cards: 01 magnifier, 02 pencil, 03 layers, 04 paper plane.
+     These files are solid black, so they are used as masks and tinted. */
+  body .pf>section.file-group:has(.pf-process) .pf-step::before{
+    background-image:none!important;
+    background-color:var(--pf-accent,#f2313e)!important;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:center;mask-position:center;
+    -webkit-mask-size:contain;mask-size:contain;
+    opacity:1;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(1) .pf-step::before{
+    -webkit-mask-image:url(./assets/ic-01.svg);mask-image:url(./assets/ic-01.svg);
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(2) .pf-step::before{
+    -webkit-mask-image:url(./assets/ic-02.svg);mask-image:url(./assets/ic-02.svg);
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(3) .pf-step::before{
+    -webkit-mask-image:url(./assets/ic-03.svg);mask-image:url(./assets/ic-03.svg);
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(4) .pf-step::before{
+    -webkit-mask-image:url(./assets/ic-04.svg);mask-image:url(./assets/ic-04.svg);
+  }
+
+  /* Stat cards: 08 ribbon badge, 13 handshake, 07 three-layer stack */
+  body .pf>section.file-group:has(.pf-stats) .pf-stat::before{
+    background-image:none!important;
+    background-color:var(--pf-accent,#f2313e)!important;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:center;mask-position:center;
+    -webkit-mask-size:contain;mask-size:contain;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-stat:nth-child(1)::before{
+    -webkit-mask-image:url(./assets/ic-08.svg);mask-image:url(./assets/ic-08.svg);
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-stat:nth-child(2)::before{
+    -webkit-mask-image:url(./assets/ic-13.svg);mask-image:url(./assets/ic-13.svg);
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-stat:nth-child(3)::before{
+    -webkit-mask-image:url(./assets/ic-07.svg);mask-image:url(./assets/ic-07.svg);
+  }
+
+  /* Core services, in the order they sit in the markup:
+     Advertising 14, Photo Manipulation 17, Packaging 15, Brand Identity 18, 3D Modeling 16 */
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal .pf-service::before{
+    background-size:calc(28px / var(--pfz)) calc(28px / var(--pfz)),cover!important;
+    background-position:center,center!important;
+    background-repeat:no-repeat,no-repeat!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(1) .pf-service::before{
+    background-image:url(./assets/ic-14.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(2) .pf-service::before{
+    background-image:url(./assets/ic-17.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(3) .pf-service::before{
+    background-image:url(./assets/ic-15.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(4) .pf-service::before{
+    background-image:url(./assets/ic-18.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:nth-child(5) .pf-service::before{
+    background-image:url(./assets/ic-16.svg),linear-gradient(150deg,rgba(242,49,62,.30),rgba(242,49,62,.08))!important;
+  }
+
+  /* Tool pills: 12 Ps, 11 Ai, 10 Blender, 09 sparkle */
+  body .pf>section.file-group:has(.pf-stats) .pf-chip::before{
+    background-color:transparent!important;
+    background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(1)::before{
+    background-image:url(./assets/ic-12.svg)!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(2)::before{
+    background-image:url(./assets/ic-11.svg)!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(3)::before{
+    background-image:url(./assets/ic-10.svg)!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip:nth-child(4)::before{
+    background-image:url(./assets/ic-09.svg)!important;
+  }
+}
