@@ -2569,3 +2569,24 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     font-size:calc(40px / var(--pfz))!important;color:#f2313e!important;font-style:italic!important;
   }
 }
+
+/* ===== About: type scale and eyebrow placement to the mockup ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about::before{
+    top:calc(-19px / var(--pfz))!important;left:calc(35px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about::after{
+    top:calc(-14px / var(--pfz))!important;left:0!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-group-heading{width:calc(386px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-group-heading::before,
+  body .pf>section:has(.pf-about-grid) .file-group-heading::after{
+    font-size:calc(47px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-text .file-p{max-width:calc(511px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-card::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(75% 60% at 30% 40%,rgba(242,49,62,.55),rgba(242,49,62,.12) 55%,rgba(10,4,6,.55) 100%);
+    mix-blend-mode:screen;pointer-events:none;
+  }
+}
