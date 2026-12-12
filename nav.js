@@ -383,12 +383,16 @@
     var wrap=el('div','pf-cav');
     var vp=el('div','pf-cav-vp');
     var L=el('div','pf-cav-side pf-cav-side-l'), M=el('div','pf-cav-main'), R=el('div','pf-cav-side pf-cav-side-r');
-    var li=el('img'), mi=el('img'), ri=el('img'), refl=el('div','pf-cav-refl2'), rf=el('img');
+    var li=el('img'), mi=el('img'), ri=el('img');
+    var rl=el('div','pf-cav-refl pf-cav-refl-l'), rc=el('div','pf-cav-refl pf-cav-refl-c'), rr=el('div','pf-cav-refl pf-cav-refl-r');
+    var rli=el('img'), rci=el('img'), rri=el('img');
     li.alt=''; li.setAttribute('aria-hidden','true'); ri.alt=''; ri.setAttribute('aria-hidden','true');
-    mi.alt='Cavilo campaign visual'; rf.alt=''; rf.setAttribute('aria-hidden','true');
+    mi.alt='Cavilo campaign visual';
+    [rli,rci,rri].forEach(function(r){ r.alt=''; r.setAttribute('aria-hidden','true'); });
     L.appendChild(li); M.appendChild(mi); R.appendChild(ri);
-    refl.appendChild(rf);
-    vp.appendChild(L); vp.appendChild(M); vp.appendChild(R); vp.appendChild(refl);
+    rl.appendChild(rli); rc.appendChild(rci); rr.appendChild(rri);
+    vp.appendChild(L); vp.appendChild(M); vp.appendChild(R);
+    vp.appendChild(rl); vp.appendChild(rc); vp.appendChild(rr);
     var dots=el('div','pf-cav-dots');
     IMGS.forEach(function(_,i){ var d=el('button','pf-cav-dot'); d.type='button'; d.setAttribute('aria-label','Panel '+(i+1));
       d.addEventListener('click',function(){ go(i); restart(); }); dots.appendChild(d); });
@@ -402,39 +406,50 @@
     var view=el('a','pf-cav-view','VIEW CASE STUDY \u2197'); view.href='https://www.behance.net/gallery/255011037/Hossam_Ali_Portfolio_2026'; view.target='_blank'; view.rel='noopener noreferrer';
     det.appendChild(cat); det.appendChild(tag); det.appendChild(view);
     meta.appendChild(nm); meta.appendChild(lg); meta.appendChild(det);
-    var bar=el('div','pf-cav-bar');
-    var prev=el('button','pf-cav-btn'), cnt=el('span','pf-cav-count'), next=el('button','pf-cav-btn');
+    var prev=el('button','pf-cav-btn pf-cav-prev'), next=el('button','pf-cav-btn pf-cav-next');
     prev.type='button'; next.type='button'; prev.setAttribute('aria-label','Previous panel'); next.setAttribute('aria-label','Next panel');
     prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
     next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
-    bar.appendChild(prev); bar.appendChild(cnt); bar.appendChild(next);
-    foot.appendChild(meta); foot.appendChild(bar);
+    vp.appendChild(prev); vp.appendChild(next);
+    foot.appendChild(meta);
     wrap.appendChild(vp); wrap.appendChild(dots); wrap.appendChild(foot);
     st.appendChild(wrap); st.classList.add('pf-cav-on');
-    built=wrap; els={vp:vp,L:L,M:M,R:R,li:li,mi:mi,ri:ri,refl:refl,rf:rf,dots:dots,cnt:cnt};
+    built=wrap; els={vp:vp,L:L,M:M,R:R,li:li,mi:mi,ri:ri,rl:rl,rc:rc,rr:rr,rli:rli,rci:rci,rri:rri,dots:dots,prev:prev,next:next};
     function size(){
       var phone=window.matchMedia('(max-width:899px)').matches;
       var W=vp.clientWidth, P, H, VIS;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); VIS=Math.round(P*0.31); }
       else { P=Math.round(W*0.4417); H=Math.round(P/1.77); VIS=Math.round(W*0.228); }
       wrap.classList.toggle('pf-cav-phone',phone);
-      vp.style.height=(H+Math.round(H*0.22)+10)+'px';
+      var reflH=Math.round(H*0.20), gap=Math.round(H*0.014);
+      vp.style.height=(H+reflH+gap+10)+'px';
+      /* every panel image is cut to the centre panel size so the flankers show a true perspective slice */
+      vp.style.setProperty('--pw',P+'px'); vp.style.setProperty('--ph',H+'px');
       var mid=Math.round((W-P)/2), ov=Math.round(W*0.0156);
       M.style.width=P+'px'; M.style.height=H+'px'; M.style.left=mid+'px';
+      var bs=Math.round(phone?Math.min(44,W*0.115):Math.max(44,W*0.0334));
+      var bt=Math.round(H/2-bs/2);
+      prev.style.top=bt+'px'; next.style.top=bt+'px';
+      prev.style.width=bs+'px'; prev.style.height=bs+'px';
+      next.style.width=bs+'px'; next.style.height=bs+'px';
+      prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
+      rc.style.left=mid+'px'; rc.style.top=(H+gap)+'px'; rc.style.width=P+'px'; rc.style.height=reflH+'px';
       if(phone){
         L.style.width=VIS+'px'; L.style.height=H+'px';
         R.style.width=VIS+'px'; R.style.height=H+'px';
         L.style.left='0px'; R.style.left='auto'; L.style.top='0px'; R.style.top='0px';
+        rl.style.display='none'; rr.style.display='none';
       } else {
         /* flankers: 0.228 of the frame wide and 0.60 of the centre panel tall, centred on it */
         var fh=Math.round(H*0.60), ftop=Math.round((H-fh)/2);
         L.style.width=VIS+'px'; L.style.height=fh+'px'; L.style.top=ftop+'px';
         R.style.width=VIS+'px'; R.style.height=fh+'px'; R.style.top=ftop+'px';
         L.style.left=(mid-VIS+ov)+'px'; R.style.left=(mid+P-ov)+'px'; R.style.right='auto';
+        var fref=Math.round(fh*0.20);
+        rl.style.display='block'; rr.style.display='block';
+        rl.style.left=(mid-VIS+ov)+'px'; rl.style.top=(ftop+fh+gap)+'px'; rl.style.width=VIS+'px'; rl.style.height=fref+'px';
+        rr.style.left=(mid+P-ov)+'px'; rr.style.top=(ftop+fh+gap)+'px'; rr.style.width=VIS+'px'; rr.style.height=fref+'px';
       }
-      [li,mi,ri].forEach(function(im){ im.style.width=P+'px'; im.style.height=H+'px'; });
-      refl.style.left=Math.round((W-P)/2)+'px'; refl.style.top=H+'px'; refl.style.width=P+'px'; refl.style.height=Math.round(H*0.22)+'px';
-      rf.style.width=P+'px'; rf.style.height=H+'px';
     }
     function render(){
       var n=IMGS.length;
@@ -446,8 +461,7 @@
         built._pfAnimT=setTimeout(function(){ built&&built.classList.remove('pf-cav-anim'); },700);
       }
       els.li.src=IMGS[(idx-1+n)%n]; els.mi.src=IMGS[idx]; els.ri.src=IMGS[(idx+1)%n];
-      els.rf.src=IMGS[idx];
-      els.cnt.innerHTML='<b>'+('0'+(idx+1)).slice(-2)+'</b> / 0'+n;
+      els.rli.src=els.li.src; els.rci.src=els.mi.src; els.rri.src=els.ri.src;
       var ds=els.dots.querySelectorAll('.pf-cav-dot');
       for(var d=0;d<ds.length;d++) ds[d].classList.toggle('on',d===idx);
       size();
