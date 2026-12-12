@@ -301,7 +301,36 @@
     var t=(h.textContent||'').replace(/\s+/g,' ').trim();
     if(/^Latest Projects$/i.test(t)){ h.innerHTML='Latest <em>Projects</em>'; h.setAttribute('data-pfwh','1'); }
   }
-  function apply(){ workHead(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
+  /* Selected Work: editorial cards from his mock */
+  function selectedWork(){
+    var grid=document.querySelector('.pf-work-grid');
+    if(!grid) return;
+    var cards=[].slice.call(grid.querySelectorAll('.pf-work-card'));
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      var wrap=c.querySelector('.pf-work-imgwrap');
+      var name=c.querySelector('.pf-work-name');
+      if(wrap&&name&&name.parentNode!==wrap){
+        if(!wrap.querySelector('.pf-shade')){
+          var sh=document.createElement('span'); sh.className='pf-shade'; wrap.appendChild(sh);
+        }
+        wrap.appendChild(name);
+      }
+      c.setAttribute('data-pfcard','1');
+    }
+    var head=grid.closest('section').querySelector('.file-group-head');
+    if(head&&head.getAttribute('data-pfsel')!=='1'){
+      head.setAttribute('data-pfsel','1');
+      var lab=head.querySelector('.file-group-label');
+      var h2=head.querySelector('.file-group-heading');
+      if(lab) lab.textContent='Portfolio';
+      if(h2) h2.innerHTML='Selected <em>Work</em>';
+      var p=document.createElement('p'); p.className='pf-work-intro';
+      p.textContent='A curated selection of standout projects that showcase strategy, design, and visual storytelling.';
+      head.appendChild(p);
+    }
+  }
+  function apply(){ selectedWork(); workHead(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
   var tries=0;
   var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });

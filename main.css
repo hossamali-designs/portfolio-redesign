@@ -1464,3 +1464,48 @@ body .pf .pf-hero .pf-swash-box img.pf-swash{position:absolute!important;inset:0
   body .pf .pf-brands-foot .pf-brands-note{order:1!important}
   body .pf .pf-brands-foot .pf-brandspager{order:2!important}
 }
+
+/* ===== Selected Work: editorial cards (his Dec 12 mock) ===== */
+@media (min-width:900px){
+  body .pf .pf-work-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;margin-top:28px!important}
+  body .pf .pf-work-card{
+    position:relative!important;display:flex!important;flex-direction:column!important;
+    background:#0d0a0b!important;border:1px solid rgba(255,150,120,.16)!important;
+    border-radius:16px!important;overflow:hidden!important;padding:0!important;text-align:left!important;
+    transition:border-color .35s ease,box-shadow .35s ease,transform .35s ease!important;
+  }
+  body .pf .pf-work-card:hover{
+    border-color:rgba(242,56,69,.55)!important;
+    box-shadow:0 0 0 1px rgba(242,56,69,.35),0 22px 60px -18px rgba(242,56,69,.45)!important;
+  }
+  body .pf .pf-work-imgwrap{position:relative!important;display:block!important;width:100%!important;aspect-ratio:16/9!important;overflow:hidden!important;border-radius:0!important;margin:0!important}
+  body .pf .pf-work-imgwrap img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .45s ease!important}
+  body .pf .pf-work-card:hover .pf-work-imgwrap img{transform:scale(1.04)!important}
+  body .pf .pf-work-imgwrap .pf-shade{position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.78) 100%)!important;pointer-events:none!important}
+  body .pf .pf-work-imgwrap .pf-work-name{
+    position:absolute!important;left:22px!important;right:22px!important;bottom:14px!important;z-index:2!important;
+    font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;
+    font-size:clamp(22px,2.1vw,32px)!important;line-height:1.1!important;color:#fff!important;
+  }
+  body .pf .pf-work-meta{display:grid!important;grid-template-columns:1fr auto!important;gap:5px 16px!important;padding:14px 20px 18px!important}
+  body .pf .pf-work-meta .pf-work-tag{grid-column:1!important;font-size:10.5px!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:rgba(255,255,255,.55)!important}
+  body .pf .pf-work-meta .pf-work-desc{grid-column:1!important;font-size:13.5px!important;color:rgba(255,255,255,.86)!important}
+  body .pf .pf-work-meta .pf-work-view{
+    grid-column:2!important;grid-row:1/3!important;align-self:center!important;
+    width:38px!important;height:38px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.32)!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    font-size:0!important;color:#fff!important;text-indent:-9999px!important;overflow:hidden!important;position:relative!important;
+  }
+  body .pf .pf-work-meta .pf-work-view::after{content:"\\2197";position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important;text-indent:0!important;color:#fff!important}
+  body .pf .file-group-head .pf-work-intro{
+    grid-column:2!important;grid-row:1/3!important;align-self:center!important;margin:0!important;
+    border-left:1px solid rgba(255,255,255,.16)!important;padding-left:28px!important;
+    font-size:14px!important;line-height:1.6!important;color:rgba(255,255,255,.66)!important;max-width:34ch!important;
+  }
+}
+/* phone: keep the existing stacked cards, just carry the new name placement */
+@media (max-width:899px){
+  .pf .pf-work-imgwrap{position:relative}
+  .pf .pf-work-imgwrap .pf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+  .pf .pf-work-imgwrap .pf-work-name{position:absolute;left:16px;right:16px;bottom:12px;font-family:Georgia,serif;color:#fff;font-size:22px;line-height:1.1}
+}
