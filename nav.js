@@ -353,7 +353,7 @@
       });
     }
     function paint(){
-      for(var k=0;k<cards.length;k++){ cards[k].style.display=(k<shown)?'':'none'; }
+      for(var k=0;k<cards.length;k++){ cards[k].classList.toggle('pf-card-hidden',k>=shown); }
       btn.style.display=(shown>=cards.length)?'none':'inline-flex';
     }
     paint();

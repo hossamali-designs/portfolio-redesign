@@ -1537,3 +1537,4 @@ body .pf .pf-selected-work .pf-work-grid{text-align:left}
   body .pf .pf-cav-anim .pf-cav-side-l{animation:pfCavLeftIn .62s cubic-bezier(.22,.61,.36,1) both}
   body .pf .pf-cav-anim .pf-cav-side-r{animation:pfCavRightIn .62s cubic-bezier(.22,.61,.36,1) both}
 }
+body .pf .pf-work-card.pf-card-hidden{display:none!important}
