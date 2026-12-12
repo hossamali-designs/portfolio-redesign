@@ -2851,3 +2851,11 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     -webkit-mask-image:none!important;mask-image:none!important;
   }
 }
+
+/* ===== About: no panel edge - page background matches the section black ===== */
+@media (min-width:900px){
+  html,body{background:#080203!important}
+  body .pf,body .pf-reveal:has(.pf-about-grid),body .pf>section:has(.pf-about-grid){background-color:#080203!important}
+  body .pf-reveal:has(.pf-about-grid){overflow:visible!important}
+  body .pf>section:has(.pf-about-grid)::before{background-color:#080203!important}
+}
