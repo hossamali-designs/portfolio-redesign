@@ -2326,4 +2326,4 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
 }
 
 /* 360 mark: the client's own exported artwork (ic-19), tinted with the site red */
-.pf-capability-num{font-size:0!important;display:inline-block;width:calc(96px / var(--pfz));height:calc(50px / var(--pfz));vertical-align:-0.10em;padding-right:calc(6px / var(--pfz));background-color:var(--pf-accent);-webkit-mask-image:url(./assets/ic-19.svg);mask-image:url(./assets/ic-19.svg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:215% auto;mask-size:215% auto}
+.pf-capability-num{font-size:0!important;display:inline-block;width:calc(104px / var(--pfz));height:calc(52px / var(--pfz));vertical-align:-0.12em;padding-right:calc(2px / var(--pfz));background-color:var(--pf-accent);-webkit-mask-image:url(./assets/ic-19.svg);mask-image:url(./assets/ic-19.svg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:auto 100%;mask-size:auto 100%}
