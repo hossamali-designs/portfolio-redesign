@@ -2731,3 +2731,16 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section:has(.pf-about-grid) .pf-about-grid{z-index:1!important}
   body .pf>section:has(.pf-about-grid) .pf-about-card img{object-position:center center!important}
 }
+
+/* ===== Creative process: bigger nodes and numerals ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{
+    top:calc(-73px / var(--pfz))!important;
+    width:calc(40px / var(--pfz))!important;height:calc(40px / var(--pfz))!important;
+    border:calc(1.4px / var(--pfz)) solid rgba(242,49,62,.9)!important;
+    font-size:calc(16px / var(--pfz))!important;
+    line-height:calc(37px / var(--pfz))!important;
+    font-weight:600!important;
+    box-shadow:0 0 0 calc(5px / var(--pfz)) rgba(242,49,62,.10),0 0 calc(22px / var(--pfz)) rgba(242,49,62,.45)!important;
+  }
+}
