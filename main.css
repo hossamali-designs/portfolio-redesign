@@ -3421,13 +3421,3 @@ body .pf .pf-cav-count,body .pf .pf-cav-count *{display:none!important}
 
 /* Regression pass: the fan counter, beaten only by its own :has rule above. */
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{display:none!important}
-
-/* Brands: his decision was three moving rows. The static grid kept his cell size but stopped the motion;
-   this restores the marquee at the same cell size, with the duplicated cells in the same order so the loop is seamless. */
-body .pf .pf-brandrow{display:block!important;grid-template-columns:none!important;width:1116px!important;overflow:hidden!important;margin:0 0 12.5px 0!important}
-body .pf .pf-brandrow .pf-brandcell{order:0!important}
-body .pf .pf-brandrow .pf-brandcell:nth-child(n+7){display:flex!important}
-body .pf .pf-brandtrack{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;gap:12.5px!important;transform:none!important;animation:pf-brandscroll 46s linear infinite!important}
-body .pf .pf-brandtrack .pf-brandcell{width:175.6px!important;min-width:175.6px!important;flex:0 0 175.6px!important;height:107px!important}
-body .pf .pf-brandrow-rev .pf-brandtrack{animation-direction:reverse!important}
-body .pf .pf-brandrow:hover .pf-brandtrack{animation-play-state:paused!important}
