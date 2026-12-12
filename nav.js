@@ -514,7 +514,7 @@
   panel.appendChild(el('div','pf-c2-glow'));
   panel.appendChild(el('div','pf-c2-divider'));
   var left=el('div','pf-c2-left');
-  var head=el('img','pf-c2-head'); head.src='./assets/X2GIRPXV.webp'; head.alt='';
+  var head=el('img','pf-c2-head'); head.src='./assets/avatar-idea.png'; head.alt='';
   var bulb=el('img','pf-c2-bulb'); bulb.src='./assets/idea-lightbulb.png'; bulb.alt='';
   var kick=el('p','pf-c2-kicker','HAVE A PROJECT IN MIND?');
   var rule=el('span','pf-c2-rule');
