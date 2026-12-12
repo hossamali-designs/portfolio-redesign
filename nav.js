@@ -419,6 +419,7 @@
     foot.appendChild(meta);
     wrap.appendChild(clip); wrap.appendChild(dots); wrap.appendChild(foot);
     foot.appendChild(cnt);
+    cnt.innerHTML='<b>01</b> / '+String(slots.length).padStart(2,'0');
     st.appendChild(wrap); st.classList.add('pf-cav-on');
     built=wrap; els={vp:vp,slots:slots,dots:dots,prev:prev,next:next};
     var geo={off:0,off2:0}, lastW=0;
