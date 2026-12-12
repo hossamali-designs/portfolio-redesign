@@ -2646,3 +2646,11 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     pointer-events:none;
   }
 }
+
+/* ===== About: the section is inset 77px inside the frame, so pull the mock's x back by it ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about-person{left:calc(24px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about{left:calc(385px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-group-heading{left:calc(385px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-rows::before{font-size:calc(16px / var(--pfz))!important}
+}
