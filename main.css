@@ -2324,3 +2324,6 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     background-size:150% 150%!important;
   }
 }
+
+/* 360 mark: the client's own exported artwork (ic-19), tinted with the site red */
+.pf-capability-num{font-size:0!important;display:inline-block;width:calc(94px / var(--pfz));height:calc(48px / var(--pfz));vertical-align:-0.04em;padding-right:calc(8px / var(--pfz));background-color:var(--pf-accent);-webkit-mask-image:url(./assets/ic-19.svg);mask-image:url(./assets/ic-19.svg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
