@@ -1568,3 +1568,6 @@ body .pf .pf-care-gallery{display:none!important}
   body .pf .pf-work-anchor .file-group-label{display:flex!important;align-items:center!important;gap:14px!important;color:#fff!important;text-transform:uppercase!important;letter-spacing:.16em!important}
   body .pf .pf-work-anchor .file-group-label::before{content:"";width:26px;height:2px;background:var(--pf-accent,#ff2d3f);border-radius:2px;flex:0 0 auto}
 }
+
+/* pager removed from brands on his instruction; drift stays */
+body .pf .pf-brandspager{display:none!important}
