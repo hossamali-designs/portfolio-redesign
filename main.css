@@ -2976,3 +2976,11 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     width:calc(665px / var(--pfz))!important;
   }
 }
+
+/* ===== About: copy block pinned to the mock's x (460) and width (640) ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about{
+    margin-left:calc(-79px / var(--pfz))!important;
+    width:calc(640px / var(--pfz))!important;
+  }
+}
