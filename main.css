@@ -3321,3 +3321,10 @@ body .pf>.pf-hero,body .pf>.pf-reveal,body .pf>section.file-group{height:var(--p
 /* avatars: cap every one at production's 407 (the smaller of his mock and production) */
 body .pf .pf-avatar-stage{max-height:407px!important;max-width:407px!important;height:407px!important;width:407px!important}
 body .pf .pf-avatar-stage img{max-width:407px!important;max-height:407px!important;height:auto!important;width:auto!important;object-fit:contain!important}
+
+/* hero: his mock's four positions, and the headline set tight to his block */
+body .pf .pf-hero .pf-kicker{top:71px!important}
+body .pf .pf-hero .pf-qa{top:110px!important;padding-bottom:0!important}
+body .pf .pf-hero .pf-qa h1,body .pf .pf-hero .pf-qa .pf-h1{font-size:60px!important;line-height:.95!important}
+body .pf .pf-hero .pf-intro{top:329px!important}
+body .pf .pf-hero .pf-hero-actions{top:387px!important}
