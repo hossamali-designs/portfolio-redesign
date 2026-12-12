@@ -2590,3 +2590,59 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     mix-blend-mode:screen;pointer-events:none;
   }
 }
+
+/* ===== About: final geometry to the mockup (card 409x587 at 131,153; col 604; rows 622/684/746/809) ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about-person{
+    left:calc(101px / var(--pfz))!important;top:calc(117px / var(--pfz))!important;
+    width:calc(313px / var(--pfz))!important;height:calc(449px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about{
+    left:calc(462px / var(--pfz))!important;top:calc(116px / var(--pfz))!important;
+    width:calc(640px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about::before{left:calc(29px / var(--pfz))!important;top:calc(-19px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about::after{left:0!important;top:calc(-14px / var(--pfz))!important;width:calc(30px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-group-heading{
+    left:calc(462px / var(--pfz))!important;top:calc(116px / var(--pfz))!important;
+    line-height:calc(41.3px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-text .file-p{
+    margin:0 0 calc(10px / var(--pfz)) 0!important;max-width:calc(511px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-rows{margin-top:calc(20px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-rows::before{
+    display:inline-block!important;padding:0 calc(43px / var(--pfz)) 0 0!important;
+    margin-bottom:calc(15px / var(--pfz))!important;
+    font-size:calc(17px / var(--pfz))!important;
+    background-image:linear-gradient(#f2313e,#f2313e)!important;background-repeat:no-repeat!important;
+    background-size:calc(31px / var(--pfz)) calc(1.6px / var(--pfz))!important;background-position:right center!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-row{
+    height:calc(38px / var(--pfz))!important;
+    padding:0!important;margin:0 0 calc(9.5px / var(--pfz)) 0!important;
+  }
+  body .pf>section:has(.pf-about-grid) .file-row::before{top:calc(5px / var(--pfz))!important;left:calc(5px / var(--pfz))!important;width:calc(12px / var(--pfz))!important;height:calc(12px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-rows::after{top:calc(40px / var(--pfz))!important;bottom:auto!important;height:calc(171px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-motto{
+    left:calc(14px / var(--pfz))!important;top:calc(450px / var(--pfz))!important;
+    width:calc(269px / var(--pfz))!important;
+    font-size:calc(27px / var(--pfz))!important;line-height:calc(36.7px / var(--pfz))!important;
+    padding-left:calc(38px / var(--pfz))!important;text-indent:calc(-38px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-motto::before{
+    font-size:calc(30px / var(--pfz))!important;top:calc(4px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-card::after{
+    background:radial-gradient(70% 55% at 28% 38%,rgba(242,49,62,.40),rgba(242,49,62,.08) 58%,rgba(8,3,5,.55) 100%)!important;
+  }
+  /* decorative left arc from the mockup */
+  body .pf>section:has(.pf-about-grid) .pf-about-grid::before{
+    content:"";position:absolute;
+    left:calc(72px / var(--pfz));top:calc(-66px / var(--pfz));
+    width:calc(774px / var(--pfz));height:calc(774px / var(--pfz));
+    border:1px solid rgba(242,49,62,.45);border-radius:50%;
+    clip-path:inset(10% 47% 22% 0);
+    pointer-events:none;
+  }
+}
