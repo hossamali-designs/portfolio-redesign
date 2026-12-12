@@ -1677,3 +1677,7 @@ body .pf .pf-cav-btn{z-index:60!important}
   body .pf .pf-hero .pf-avatar-stage{height:calc(315px / var(--pfz))!important}
   body .pf .pf-hero .pf-avatar-stage img{height:100%!important;width:auto!important;object-fit:contain!important}
 }
+@media (min-width:900px){
+  /* the mock breaks the red line after "make it": three lines, as drawn */
+  body .pf .pf-hero .pf-display em span:last-child{display:block!important}
+}
