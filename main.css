@@ -3254,3 +3254,5 @@ body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-ch
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{position:absolute!important;left:1024px!important;top:384px!important;width:87px!important;height:30px!important;line-height:30px!important;text-align:center!important;font-size:13px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.62)!important;z-index:7!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count b{color:#ff2d3f!important;font-weight:700!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-count{display:block!important}
+/* about: Work Experience block 21px up and the row rules to his right edge */
+body .pf>section:has(.pf-about-grid) .file-rows{margin-top:-39px!important;width:647px!important}
