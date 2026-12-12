@@ -3210,3 +3210,10 @@ body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-ch
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters .pf-filter-chip{font-size:13px!important;padding:0!important;white-space:nowrap!important;line-height:1!important;height:34px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{margin-top:-20px!important}
 body .pf section.file-group:has(.pf-work-filters) .pf-cav-foot{margin-top:36px!important}
+
+/* latest projects: arrows into the foot row, logo up to the mock, chips above the stage */
+body .pf section.file-group:has(.pf-work-filters) .pf-cav{position:relative!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-work-filters{position:relative!important;z-index:6!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-logo{margin-top:-19px!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-prev{position:absolute!important;left:992px!important;top:383px!important;width:30px!important;height:30px!important;z-index:7!important}
+body .pf section.file-group:has(.pf-work-filters) .pf-cav-next{position:absolute!important;left:1113px!important;top:383px!important;width:30px!important;height:30px!important;z-index:7!important}
