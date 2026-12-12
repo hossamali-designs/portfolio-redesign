@@ -1906,3 +1906,31 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
     height:calc(300px / var(--pfz))!important;
   }
 }
+
+/* ===== Creative process: fit one screen, head clear of the nodes, arc redrawn ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-step{
+    height:calc(155px / var(--pfz))!important;
+    min-height:calc(155px / var(--pfz))!important;
+    max-height:calc(155px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process{
+    margin-top:calc(77px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
+    top:calc(-129px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-heading::before{
+    left:calc(350px / var(--pfz))!important;
+    top:calc(-58px / var(--pfz))!important;
+    width:calc(603px / var(--pfz))!important;
+    height:calc(300px / var(--pfz))!important;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 603 300' preserveAspectRatio='none'%3E%3Cpath d='M100 250 C 300 243 470 196 600 62' fill='none' stroke='%23f2313e' stroke-width='1.6' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-detail{
+    font-size:calc(12px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-n{
+    margin:calc(34px / var(--pfz)) 0 0 0!important;
+  }
+}
