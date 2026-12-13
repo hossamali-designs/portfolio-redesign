@@ -446,12 +446,14 @@
         /* depth carries the stacking order: the centre sits nearest, so the browser
            always draws it in front of both flankers and nothing can pop over it */
         if(d===0){ X=0; A=0; S=1; O=1; D=0; }
-        else if(d===-1){ X=-geo.off; A=55; S=0.85; O=1; D=-260; }
-        else if(d===1){ X=geo.off; A=-55; S=0.85; O=1; D=-260; }
-        else if(d<0){ X=-geo.off2; A=50; S=0.8; O=0; D=-430; }
-        else { X=geo.off2; A=-50; S=0.8; O=0; D=-430; }
+        else if(d===-1){ X=-geo.off; A=46; S=0.86; O=1; D=-240; }
+        else if(d===1){ X=geo.off; A=-46; S=0.86; O=1; D=-240; }
+        else if(d<0){ X=-geo.off2; A=52; S=0.8; O=0.16; D=-460; }
+        else { X=geo.off2; A=-52; S=0.8; O=0.16; D=-460; }
         s.style.transform='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
         s.style.opacity=O;
+        /* the centre must paint in front of the flankers whatever the plane does */
+        s.style.zIndex=(d===0?3:(Math.abs(d)===1?2:1));
       }
     }
     function size(){
@@ -471,7 +473,7 @@
       for(var i=0;i<slots.length;i++){
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
-      geo.off=Math.round(P*(phone?0.58:0.784)); geo.off2=Math.round(P*1.64);
+      geo.off=Math.round(P*(phone?0.42:0.55)); geo.off2=Math.round(P*(phone?0.98:1.04));
       var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';

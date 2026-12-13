@@ -3707,3 +3707,46 @@ body .pf .pf-hero::before{
     margin-top:-18px!important;
   }
 }
+
+/* ===== v58: Latest Projects rebuilt to his spec.
+   1. the fan sat left of centre and its box started above the filter row, so the
+      centre card painted over the chips. Pin the stage below the filters and centre
+      the panels in the block.
+   2. arrows were forced to a fixed spot bottom right by an old rule and drawn as
+      circles; put them on the two sides, transparent, no ring.
+   3. the timeline (dots) existed but was display:none; turn it on as a visible bar
+      row on the info line, clear of the cards.
+   4. no counter (already hidden), cards stay rounded, side cards keep their
+      reflection. Side cards now sit behind the centre card - see nav.js place().
+   #work carries the block id so these outrank the older class-based rules. */
+@media (min-width:900px){
+  body .pf>#work .pf-reveal:has(>.pf-work-stage){transform:none!important;margin-top:44px!important}
+  body .pf>#work .pf-work-stage{
+    top:0!important;left:0!important;right:0!important;width:auto!important;height:auto!important;
+  }
+  body .pf>#work .pf-cav{width:100%!important;margin:0!important}
+  body .pf>#work .pf-cav-clip{width:100%!important}
+  body .pf>#work .pf-cav-vp{
+    width:1280px!important;max-width:1280px!important;margin:0 auto!important;left:0!important;
+  }
+  body .pf>#work .pf-cav-btn{
+    background:none!important;border:0!important;border-radius:0!important;
+    color:#fff!important;width:46px!important;height:46px!important;padding:0!important;
+    opacity:.85!important;box-shadow:none!important;
+  }
+  body .pf>#work .pf-cav-btn:hover{opacity:1!important}
+  body .pf>#work .pf-cav-btn svg{width:26px!important;height:26px!important}
+  body .pf>#work .pf-cav-prev{left:8px!important;top:calc(50% - 23px)!important;right:auto!important}
+  body .pf>#work .pf-cav-next{right:8px!important;left:auto!important;top:calc(50% - 23px)!important}
+  body .pf>#work .pf-cav-dots{
+    display:flex!important;gap:7px;align-items:center;justify-content:center;
+    position:absolute!important;left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;top:406px!important;z-index:8!important;
+  }
+  body .pf>#work .pf-cav-dot{
+    width:26px!important;height:3px!important;border-radius:2px!important;
+    background:rgba(255,255,255,.16)!important;border:0!important;padding:0!important;
+    min-height:0!important;cursor:pointer;
+  }
+  body .pf>#work .pf-cav-dot.on{background:var(--pf-accent,#ff2d3f)!important}
+}
