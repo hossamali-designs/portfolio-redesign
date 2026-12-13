@@ -3492,3 +3492,6 @@ body .pf > section > *,body .pf > .pf-reveal > *,body .pf > .pf-work-anchor > *,
 body .pf{width:100%!important;max-width:100%!important}
 body .pf>.file-group,body .pf>.pf-work-anchor,body .pf>.pf-reveal,body .pf>section{width:100%!important;max-width:100%!important}
 body .pf .file-group{width:100%!important;max-width:100%!important}
+
+/* the 1280 column: the card wrapper is what caps it */
+body main.file-card{width:100%!important;max-width:100%!important}
