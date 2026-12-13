@@ -3652,3 +3652,16 @@ body .pf .pf-hero::before{
 @media (min-width:900px){
   body .pf>section.file-group:has(.pf-process){padding-top:117px!important;box-sizing:border-box!important;justify-content:flex-start!important}
 }
+
+/* ===== v54: Selected Work and Skills carried more content than the 730 block at 1440
+   and were clipping it - the load-more row sat 62 past the edge, the tools row 41.
+   Compress each block's own spacing at 1440 instead of letting it grow. ===== */
+@media (min-width:1440px){
+  body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{
+    height:calc(var(--pg) - 274px)!important;
+  }
+  body .pf>section.file-group:has(.pf-tools){
+    justify-content:flex-start!important;padding-top:20px!important;box-sizing:border-box!important;
+  }
+
+}
