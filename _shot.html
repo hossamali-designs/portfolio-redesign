@@ -6,7 +6,9 @@ var f=document.getElementById("f");
 f.addEventListener("load",function(){
   var d=f.contentDocument, w=f.contentWindow;
   var st=d.createElement("style");
-  st.textContent=".pf-reveal{opacity:1!important;transform:none!important;filter:none!important}";
+  st.textContent=".pf-reveal{opacity:1!important;transform:none!important;filter:none!important}"+
+                 ".pf-process-avatar,.pf-pa-head,.pf-hero-in,.pf-motion *{animation:none!important}"+
+                 ".pf-process-avatar,.pf-pa-head{opacity:1!important;transform:none!important}";
   d.head.appendChild(st);
   var r=d.getElementById("root"); if(r){ r.style.scrollBehavior="auto"; r.style.scrollSnapType="none"; }
   var n=0;

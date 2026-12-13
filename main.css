@@ -3636,3 +3636,19 @@ body .pf .pf-hero::before{
     padding-left:82px!important;padding-right:82px!important;box-sizing:border-box!important;
   }
 }
+
+/* ===== v52: below 1440 the Selected Work block grew to 782 but was pinned at 720 with
+   overflow hidden, so its load-more row was cut. Let the block take its content height
+   under 1440; 1440 stays exactly one screen. ===== */
+@media (max-width:1439px){
+  body .pf>.pf-work-anchor:has(.pf-selected-work){
+    height:auto!important;
+    min-height:var(--pg)!important;
+  }
+}
+
+/* ===== v53: balance the Process block. Its content ran 18..586 in a 730 block - 18 of
+   air on top and 144 under. Push the whole block down 63 so it reads 81 and 81. ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process){padding-top:117px!important;box-sizing:border-box!important;justify-content:flex-start!important}
+}
