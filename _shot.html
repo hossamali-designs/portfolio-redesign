@@ -1,21 +1,39 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#000;overflow:hidden}iframe{border:0;display:block;width:1440px;height:730px}</style></head>
 <body><iframe id="f" src="./index.html"></iframe>
 <script>
-var p=new URLSearchParams(location.search); var y=parseInt(p.get("y")||"0",10); var nonav=p.get("nonav")==="1";
+var p=new URLSearchParams(location.search); var y=parseInt(p.get("y")||"0",10); var nonav=p.get("nonav")==="1"; var plain=p.get("plain")==="1";
 var f=document.getElementById("f");
 f.addEventListener("load",function(){
   var d=f.contentDocument, w=f.contentWindow;
   var st=d.createElement("style");
   st.textContent=".pf-reveal{opacity:1!important;transform:none!important;filter:none!important}"+
                  ".pf-process-avatar,.pf-pa-head,.pf-hero-in,.pf-motion *{animation:none!important}"+
-                 ".pf-process-avatar,.pf-pa-head{opacity:1!important;transform:none!important}"+(nonav?".pf-topbar,.pf-pill,nav{display:none!important}":"");
-  d.head.appendChild(st);
+                 ".pf-process-avatar,.pf-pa-head{opacity:1!important;transform:none!important}"+
+                 (p.get("cavfix")==="1"?".pf-cav-clip{contain:none!important;transform:none!important}.pf-cav-vp{transform-style:flat!important}":"" )+(nonav?"html body .pf .pf-topbar{display:none!important}html body .pf .pf-pill{display:none!important}":"");
+  if(!plain) d.head.appendChild(st);
   var r=d.getElementById("root"); if(r){ r.style.scrollBehavior="auto"; r.style.scrollSnapType="none"; }
   var n=0;
+  var FINAL=["6+","50+","100+"];
+  function pin(){
+    d.querySelectorAll(".pf-stat").forEach(function(st){
+      var lb=st.querySelector(".pf-statlabel"), n=st.querySelector(".pf-statnum");
+      if(!lb||!n) return;
+      var t=(lb.textContent||"").toLowerCase();
+      var v=t.indexOf("year")>=0?"6+":t.indexOf("brand")>=0?"50+":t.indexOf("project")>=0?"100+":null;
+      if(!v) return;
+      var tn=n.firstChild;
+      if(tn&&tn.nodeType===3){ if(tn.nodeValue!==v) tn.nodeValue=v; }
+      else if(n.textContent!==v){ n.textContent=v; }
+    });
+  }
+  try{ new MutationObserver(pin).observe(d.body,{subtree:true,childList:true,characterData:true}); }catch(e){}
+  function eager(){ d.querySelectorAll("img").forEach(function(im){ im.loading="eager"; if(!im.complete){ var s=im.src; im.src=s; } }); }
   var iv=setInterval(function(){
     if(r) r.scrollTop=y;
     d.querySelectorAll(".pf-reveal").forEach(function(e){e.classList.add("pf-in");});
+    pin(); eager();
     if(++n>24) clearInterval(iv);
+    document.title="s="+(r?r.scrollTop:"-");
   },250);
 });
 </script></body></html>
