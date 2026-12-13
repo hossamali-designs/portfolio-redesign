@@ -3504,3 +3504,6 @@ body .pf>section.file-group{padding-top:78px!important;box-sizing:border-box!imp
 body .pf>section.file-group:has(.pf-services){padding-top:107px!important}
 
 body .pf>section.file-group:has(.pf-services){padding-top:135px!important}
+
+/* about: full frame width like the rest */
+body .pf>section:has(.pf-about-grid){width:100%!important;max-width:100%!important}
