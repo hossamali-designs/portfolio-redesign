@@ -3468,3 +3468,8 @@ body .pf .file-closing{scroll-snap-align:end!important}
 /* exports keep their aspect ratio: crop, never squash */
 body .pf>section:has(.pf-about-grid){background-size:cover!important}
 body #brands::before{background-size:100% 100%,cover!important}
+
+/* contact: the three chips live inside the left column, divider clear */
+body .pf .pf-c2-chips{left:66px!important;right:20px!important;width:auto!important;display:flex!important;gap:8px!important}
+body .pf .pf-c2-chip{flex:1 1 0!important;min-width:0!important;padding-left:9px!important;padding-right:9px!important;box-sizing:border-box!important}
+body .pf .pf-c2-chip-label{font-size:11px!important;white-space:nowrap!important}

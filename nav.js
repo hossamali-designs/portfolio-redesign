@@ -520,8 +520,8 @@
 
 /* Contact slice 1: the new panel and its left column, built beside the old section.
    Hidden until the whole panel is finished and swapped in. */
-(function(){
-  var sec=document.querySelector('.pf-cta'); if(!sec||document.querySelector('.pf-contact2')) return;
+function buildContact2(){
+  var sec=document.querySelector('.pf-cta'); if(!sec||document.querySelector('.pf-contact2')) return false;
   function el(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; }
   var root=el('div','pf-contact2');
   var panel=el('div','pf-c2-panel');
@@ -530,7 +530,7 @@
   var left=el('div','pf-c2-left');
   var head=el('img','pf-c2-head'); head.src='./assets/avatar-idea.png'; head.alt='';
   var bulb=el('img','pf-c2-bulb'); bulb.src='./assets/idea-lightbulb.png'; bulb.alt='';
-  var kick=el('p','pf-c2-kicker','HAVE A BRAND TO BUILD?');
+  var kick=el('p','pf-c2-kicker','HAVE A PROJECT IN MIND?');
   var rule=el('span','pf-c2-rule');
   var title=el('h2','pf-c2-title'); title.innerHTML='Let\u2019s talk about your <em>next big idea.</em>';
   var chips=el('div','pf-c2-chips');
@@ -567,7 +567,7 @@
   right.appendChild(tiles);
   var nextrow=el('div','pf-c2-nextrow');
   var nextbtn=el('button','pf-c2-next'); nextbtn.type='button';
-  nextbtn.appendChild(el('span',null,'Next'));
+  nextbtn.appendChild(el('span',null,'Next Step'));
   var arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
   arrow.setAttribute('viewBox','0 0 16 16'); arrow.setAttribute('class','pf-c2-arrow');
   var path=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -576,7 +576,7 @@
   path.setAttribute('stroke-linecap','round'); path.setAttribute('stroke-linejoin','round');
   arrow.appendChild(path); nextbtn.appendChild(arrow);
   nextrow.appendChild(nextbtn);
-  var notsure=el('a','pf-c2-notsure',"Not sure? Let's talk.");
+  var notsure=el('a','pf-c2-notsure',"Not sure? Let's talk directly.");
   notsure.href='https://wa.me/201289656044?text=Hi+Hossam%2C+I+saw+your+portfolio+and+I%27d+love+to+discuss+a+project.';
   notsure.target='_blank'; notsure.rel='noopener';
   nextrow.appendChild(notsure);
@@ -610,7 +610,9 @@
   panel.appendChild(right);
   root.appendChild(panel);
   sec.appendChild(root);
-})();
+  return true;
+}
+if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContact2()||++_cn>80) clearInterval(_civ); },200); }
 
 /* the Selected Work heading is built inside the Latest Projects section as a stray copy; hide it */
 (function(){
