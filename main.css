@@ -3487,3 +3487,8 @@ body .pf .pf-topbar{
 body .pf .pf-topbar .pf-wordmark-logo,body .pf .pf-topbar img{max-height:30px!important;height:30px!important;width:auto!important}
 body .pf > section,body .pf > .pf-reveal,body .pf > .pf-work-anchor,body .pf > .file-group{height:100vh!important;min-height:100vh!important}
 body .pf > section > *,body .pf > .pf-reveal > *,body .pf > .pf-work-anchor > *,body .pf > .file-group > *{transform:translateY(78px)}
+
+/* ===== sections span the full frame width, not a 1280 column ===== */
+body .pf{width:100%!important;max-width:100%!important}
+body .pf>.file-group,body .pf>.pf-work-anchor,body .pf>.pf-reveal,body .pf>section{width:100%!important;max-width:100%!important}
+body .pf .file-group{width:100%!important;max-width:100%!important}
