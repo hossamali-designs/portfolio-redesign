@@ -3507,3 +3507,6 @@ body .pf>section.file-group:has(.pf-services){padding-top:135px!important}
 
 /* about: full frame width like the rest */
 body .pf>section:has(.pf-about-grid){width:100%!important;max-width:100%!important}
+
+/* about: same window height as the other sections, so there is no 10px seam */
+body .pf>section:has(.pf-about-grid){height:100vh!important;min-height:100vh!important;max-height:none!important}
