@@ -3464,3 +3464,7 @@ body .pf .file-closing{scroll-snap-align:end!important}
 /* scale: no local zooms; one scale for the whole page */
 .pf .pf-process{zoom:1!important}
 .pf .pf-cta-right{zoom:1!important}
+
+/* exports keep their aspect ratio: crop, never squash */
+body .pf>section:has(.pf-about-grid){background-size:cover!important}
+body #brands::before{background-size:100% 100%,cover!important}
