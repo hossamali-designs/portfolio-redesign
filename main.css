@@ -3750,3 +3750,45 @@ body .pf .pf-hero::before{
   }
   body .pf>#work .pf-cav-dot.on{background:var(--pf-accent,#ff2d3f)!important}
 }
+
+/* ===== v59: desktop base is the 1920x1080 artboard =====
+   Everything inside .pf is written in artboard px and the whole wrapper is scaled by
+   one factor (set by main.js), so every desktop width is the same design at a
+   different size rather than a fluid layout that has to be re-tuned per breakpoint.
+   Each block is the free height under the nav, so a snap lands one whole block and
+   nothing of the neighbour shows at either edge. */
+@media (min-width:900px){
+  body .pf{
+    width:1920px!important;max-width:1920px!important;min-width:1920px!important;
+    margin-left:auto!important;margin-right:auto!important;
+  }
+  #root{scroll-padding-top:0!important;scroll-padding-bottom:0!important}
+  body .pf > section,
+  body .pf > .pf-reveal,
+  body .pf > .pf-work-anchor,
+  body .pf > .file-group,
+  body .pf>section:has(.pf-about-grid),
+  body .pf>section.file-group:has(.pf-about-grid),
+  body .pf>.pf-reveal:has(>.pf-cta){
+    height:var(--pg,1080px)!important;
+    min-height:var(--pg,1080px)!important;
+    max-height:var(--pg,1080px)!important;
+    box-sizing:border-box!important;
+    border-top:var(--pgpad,76px) solid transparent!important;
+    scroll-snap-align:start!important;
+  }
+  /* the inner shells of Selected Work and Contact were pinned to the old 1080 block;
+     they now take the block's content box, which is the artboard height minus the nav */
+  body .pf>.pf-work-anchor:nth-of-type(1)>.file-group,
+  body .pf>.pf-work-anchor:nth-of-type(2)>.file-group,
+  body .pf>.pf-work-anchor:nth-of-type(3)>.file-group,
+  body .pf>.pf-work-anchor:nth-of-type(4)>.file-group,
+  body .pf>.pf-work-anchor:nth-of-type(2) .file-group,
+  body .pf>.pf-reveal:has(>.pf-cta)>.pf-cta,
+  body .pf>.pf-reveal .pf-cta{
+    height:100%!important;min-height:0!important;max-height:100%!important;
+  }
+  body .pf .file-group.pf-selected-work{
+    height:100%!important;min-height:0!important;max-height:100%!important;
+  }
+}
