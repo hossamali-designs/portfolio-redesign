@@ -2751,9 +2751,9 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf>section:has(.pf-about-grid) .pf-about::before{top:calc(-105px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .pf-about::after{top:calc(-100px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .file-group-heading{top:calc(123px / var(--pfz))!important}
-  body .pf>section:has(.pf-about-grid) .pf-about{padding-top:calc(125px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about{padding-top:calc(86px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .file-rows{margin-top:calc(-4px / var(--pfz))!important}
-  body .pf>section:has(.pf-about-grid) .pf-about-motto{top:calc(469px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-motto{top:calc(449px / var(--pfz))!important}
   body .pf>section:has(.pf-about-grid) .pf-about-motto::before{
     content:"\201C"!important;font-size:calc(44px / var(--pfz))!important;top:calc(2px / var(--pfz))!important;text-indent:0!important;
   }
@@ -3561,3 +3561,12 @@ body .pf .pf-hero::before{
   body .pf .pf-hero .pf-hero-picker{display:none!important}
 }
 
+
+/* ===== v45: About fits its block. The copy, the four work rows and the quote were
+   running past the 730 frame: rows ended at 741 and the quote at 729. Pull the
+   column up 39 and the quote up 36 so everything closes inside the frame. ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about{padding-top:calc(68px / var(--pfz))!important}
+  body .pf>section:has(.pf-about-grid) .file-rows{margin-top:-19px!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-motto{top:425px!important}
+}
