@@ -3510,3 +3510,6 @@ body .pf>section:has(.pf-about-grid){width:100%!important;max-width:100%!importa
 
 /* about: same window height as the other sections, so there is no 10px seam */
 body .pf>section:has(.pf-about-grid){height:100vh!important;min-height:100vh!important;max-height:none!important}
+
+/* about: the 720 cap lives on a section.file-group rule; match its weight and come later */
+body .pf>section.file-group:has(.pf-about-grid){height:100vh!important;min-height:100vh!important;max-height:100vh!important}
