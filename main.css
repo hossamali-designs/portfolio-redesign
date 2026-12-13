@@ -3495,3 +3495,6 @@ body .pf .file-group{width:100%!important;max-width:100%!important}
 
 /* the 1280 column: the card wrapper is what caps it */
 body main.file-card{width:100%!important;max-width:100%!important}
+
+/* skills: its head sits 50 above the block, so it needs the pill clearance on top of that */
+body .pf>.file-group:has(.pf-services){padding-top:132px!important}
