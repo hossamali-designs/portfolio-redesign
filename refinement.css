@@ -1,0 +1,19 @@
+/* Independent refinement layer for hossamali-independent.
+   Keep changes scoped and additive so the source build remains intact. */
+
+/* Hero: remove only the detached red halo behind the avatar.
+   Keep the red orbital artwork baked into hero-bg.png. */
+@media (min-width: 900px) {
+  body .pf .pf-hero .pf-avatar-stage::before {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    animation: none !important;
+  }
+}
+
+/* Brands: the logo marquee stays animated; only the legacy numeric pager is hidden. */
+body .pf #brands .pf-brands-foot .pf-bpager-count,
+body .pf #brands .pf-bpager-count {
+  display: none !important;
+}
