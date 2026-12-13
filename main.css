@@ -3823,7 +3823,14 @@ body .pf .pf-hero::before{
   body .pf .pf-c2-bulb{animation:pf-float 6s ease-in-out infinite!important}
   /* selected work: the grid takes the block's remaining height */
   body .pf .pf-selected-work{height:100%!important;min-height:0!important;max-height:100%!important}
-  body .pf .pf-selected-work .pf-work-grid{
-    height:auto!important;flex:1 1 0!important;min-height:0!important;max-height:none!important;
+  /* the grid stops short of the block's bottom so the load-more pill, which paints
+     taller than its own box, keeps its clearance at every desktop size */
+  /* the load-more pill paints well below its own box, so the section stops short of
+     the block's bottom and the grid takes the difference */
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-selected-work{
+    height:calc(100% - 90px)!important;max-height:none!important;
+  }
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{
+    height:calc(var(--pg,1080px) - 400px)!important;
   }
 }
