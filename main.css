@@ -3460,3 +3460,7 @@ body .pf>.pf-work-anchor:nth-of-type(2){padding-top:0!important}
 body .pf .pf-footer-logo{min-height:183px!important}
 /* the page end needs its own snap point, or mandatory snapping stops short and cuts the closing line */
 body .pf .file-closing{scroll-snap-align:end!important}
+
+/* scale: no local zooms; one scale for the whole page */
+.pf .pf-process{zoom:1!important}
+.pf .pf-cta-right{zoom:1!important}
