@@ -3551,3 +3551,12 @@ body .pf .pf-hero::before{
   background-position:0 0!important;
   background-repeat:no-repeat!important;
 }
+
+/* ===== v43: the old hero filter row ("What are you looking to create?") is leftover
+   markup from before Latest Projects took its chips. It is absolutely positioned at
+   y=796 inside a hero that ends at 806, so its label and chips were clipped by the
+   block edge - the cut line at the bottom of the frame. His mock has no such row.
+   Hide it rather than delete it, so nothing that references it breaks. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-hero-picker{display:none!important}
+}
