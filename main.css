@@ -3498,3 +3498,7 @@ body main.file-card{width:100%!important;max-width:100%!important}
 
 /* skills: its head sits 50 above the block, so it needs the pill clearance on top of that */
 body .pf>.file-group:has(.pf-services){padding-top:132px!important}
+
+/* the section padding rule was beaten by a section.file-group rule; same weight, later wins */
+body .pf>section.file-group{padding-top:78px!important;box-sizing:border-box!important}
+body .pf>section.file-group:has(.pf-services){padding-top:107px!important}
