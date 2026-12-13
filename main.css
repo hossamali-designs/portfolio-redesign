@@ -3570,3 +3570,30 @@ body .pf .pf-hero::before{
   body .pf>section:has(.pf-about-grid) .file-rows{margin-top:-19px!important}
   body .pf>section:has(.pf-about-grid) .pf-about-motto{top:425px!important}
 }
+
+/* ===== v46: the contact card sat at 1280 wide against the section's left edge, so it
+   read as an inset panel with a 160px gutter on the right. His mock has it spanning
+   with equal margins: 76px on each side of 1671, which is 65 at 1440. ===== */
+@media (min-width:900px){
+  body .pf .pf-contact2{
+    left:65px!important;
+    right:65px!important;
+    top:6px!important;
+    bottom:6px!important;
+    width:auto!important;
+    height:auto!important;
+  }
+}
+
+/* ===== v47: the inner contact panel kept its old 1163px width inside the wider card,
+   leaving an 87px gap on its right. Span the card the same way: 58 in from each side. ===== */
+@media (min-width:900px){
+  body .pf .pf-c2-panel{
+    left:58px!important;
+    right:58px!important;
+    width:auto!important;
+    height:auto!important;
+    top:51px!important;
+    bottom:51px!important;
+  }
+}
