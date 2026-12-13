@@ -3691,3 +3691,19 @@ body .pf .pf-hero::before{
   body .pf>section.file-group:has(.pf-tools) .pf-reveal.pf-stats{margin-top:-26px!important}
   body .pf>section.file-group:has(.pf-tools) .pf-services{margin-top:-7px!important}
 }
+
+/* ===== v56: Latest Projects started its eyebrow 18 into the block, so with the pill
+   ending at 78 the first 60px of the heading sat behind it - the only section on the
+   page whose first line was sliced. Put its eyebrow on the same 19 of air Skills and
+   Process have (97 into the block) and take the 79 out of the 141 of dead space
+   between the fan and the caption, so the block stays exactly one screen. ===== */
+@media (min-width:900px){
+  body .pf>.pf-work-anchor:has(.pf-work-filters)>.file-group{
+    padding-top:97px!important;
+  }
+  /* the fan sat 44 under the filter row and the case-study line then crowded the
+     caption; take 18 of that 44 so the caption keeps 22 of air */
+  body .pf>.pf-work-anchor:has(.pf-work-filters) .pf-reveal.pf-reveal-img:has(.pf-cav){
+    margin-top:-18px!important;
+  }
+}
