@@ -3610,3 +3610,11 @@ body .pf .pf-hero::before{
 @media (min-width:900px){
   body .pf .pf-c2-panel{top:24px!important;bottom:24px!important}
 }
+
+/* v50: balance the contact card in its block - 23 of air under it, matching the 23
+   under the pill, taken out of the card's height and given back by the panel insets
+   so the content keeps its room */
+@media (min-width:900px){
+  body .pf .pf-contact2{bottom:23px!important}
+  body .pf .pf-c2-panel{top:16px!important;bottom:16px!important}
+}
