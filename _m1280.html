@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0"><iframe id="f" src="./index.html" style="border:0;display:block;width:1280px;height:720px"></iframe>
+<script>
+var f=document.getElementById("f");
+f.addEventListener("load",function(){
+  setTimeout(function(){
+    var d=f.contentDocument,w=f.contentWindow,out=[];
+    out.push("vw="+w.innerWidth+" sw="+d.documentElement.scrollWidth);
+    var blocks=d.querySelectorAll("body .pf > .pf-hero, body .pf > .pf-reveal, body .pf > section.file-group, body .pf > .pf-work-anchor");
+    for(var i=0;i<blocks.length;i++){
+      var e=blocks[i], r=e.getBoundingClientRect();
+      out.push(Math.round(r.top+w.scrollY)+" h="+Math.round(r.height)+" sh="+e.scrollHeight+(e.scrollHeight>Math.round(r.height)+2?" CLIP":""));
+    }
+    var pre=d.createElement("pre");pre.textContent=out.join("\n");document.body.appendChild(pre);
+  },2500);
+});
+</script></body></html>
