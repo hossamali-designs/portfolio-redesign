@@ -3473,3 +3473,17 @@ body #brands::before{background-size:100% 100%,cover!important}
 body .pf .pf-c2-chips{left:66px!important;right:20px!important;width:auto!important;display:flex!important;gap:8px!important}
 body .pf .pf-c2-chip{flex:1 1 0!important;min-width:0!important;padding-left:9px!important;padding-right:9px!important;box-sizing:border-box!important}
 body .pf .pf-c2-chip-label{font-size:11px!important;white-space:nowrap!important}
+
+/* ===== floating pill header; every section is one window tall ===== */
+body .pf .pf-topbar{
+  position:fixed!important;top:14px!important;left:24px!important;right:24px!important;
+  height:64px!important;min-height:64px!important;max-height:64px!important;
+  padding:0 26px!important;box-sizing:border-box!important;
+  border-radius:18px!important;border:1px solid rgba(255,255,255,.10)!important;
+  background:rgba(12,9,10,.86)!important;
+  -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+  z-index:300!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+}
+body .pf .pf-topbar .pf-wordmark-logo,body .pf .pf-topbar img{max-height:30px!important;height:30px!important;width:auto!important}
+body .pf > section,body .pf > .pf-reveal,body .pf > .pf-work-anchor,body .pf > .file-group{height:100vh!important;min-height:100vh!important}
+body .pf > section > *,body .pf > .pf-reveal > *,body .pf > .pf-work-anchor > *,body .pf > .file-group > *{transform:translateY(78px)}
