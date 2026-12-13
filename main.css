@@ -3513,3 +3513,14 @@ body .pf>section:has(.pf-about-grid){height:100vh!important;min-height:100vh!imp
 
 /* about: the 720 cap lives on a section.file-group rule; match its weight and come later */
 body .pf>section.file-group:has(.pf-about-grid){height:100vh!important;min-height:100vh!important;max-height:100vh!important}
+
+/* ===== v40: hero-bg fills the frame (one rule feeds the hero arc and the brands glow),
+   and below 1440 a section grows instead of clipping ===== */
+@media (max-width:1439px){
+  body .pf>.pf-hero,
+  body .pf>.pf-reveal,
+  body .pf>section.file-group{
+    height:auto!important;
+    min-height:var(--pg,644px)!important;
+  }
+}
