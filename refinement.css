@@ -17,3 +17,24 @@ body .pf #brands .pf-brands-foot .pf-bpager-count,
 body .pf #brands .pf-bpager-count {
   display: none !important;
 }
+
+/* Latest Projects / Cavilo: remove the old numeric pager without affecting
+   the carousel controls, keyboard interaction, or autoplay. */
+body .pf .pf-cav-count,
+body .pf .pf-cav-bar {
+  display: none !important;
+}
+
+/* Keep the Brands counter hidden at every viewport width. */
+body .pf #brands .pf-bpager-count {
+  display: none !important;
+}
+
+/* Preserve the intended hero artwork while keeping the avatar glow removed
+   on tablet and mobile as well. */
+body .pf .pf-hero .pf-avatar-stage::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+}
