@@ -3597,3 +3597,16 @@ body .pf .pf-hero::before{
     bottom:51px!important;
   }
 }
+
+/* ===== v48: the contact card's top border sat at 76, level with the pill's bottom at
+   78, so the pill rested on it and STEP 1 OF 4 started straight under the pill.
+   Drop the card's top inset to clear the pill with air and keep the bottom where it
+   is, so the block does not grow. ===== */
+@media (min-width:900px){
+  body .pf .pf-contact2{top:100px!important;bottom:6px!important}
+}
+
+/* v49: reclaim the card's new top inset from the panel's own insets, not the content */
+@media (min-width:900px){
+  body .pf .pf-c2-panel{top:24px!important;bottom:24px!important}
+}
