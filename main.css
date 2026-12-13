@@ -3524,3 +3524,18 @@ body .pf>section.file-group:has(.pf-about-grid){height:100vh!important;min-heigh
     min-height:var(--pg,644px)!important;
   }
 }
+
+/* ===== v41: the brands glow was cut off at the page midpoint.
+   #brands::before was width:calc(1280px/var(--pfz)) at left:50% with translateX(-50%),
+   which lands its right edge at exactly x=720 and leaves the right half of the
+   section as flat black. Span the section instead. ===== */
+@media (min-width:900px){
+  body .pf #brands::before{
+    left:0!important;
+    right:0!important;
+    width:auto!important;
+    transform:none!important;
+    background-size:100% 100%,cover!important;
+    background-position:center center,center center!important;
+  }
+}

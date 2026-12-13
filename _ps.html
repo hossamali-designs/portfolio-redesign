@@ -1,0 +1,17 @@
+<!doctype html><html><body style="margin:0"><iframe id="f" src="./index.html" style="border:0;display:block;width:1440px;height:730px"></iframe>
+<script>
+document.getElementById("f").addEventListener("load",function(){setTimeout(function(){
+ var d=document.getElementById("f").contentDocument,w=d.defaultView,out=[];
+ d.querySelectorAll(".pf-work-anchor, .pf-work-anchor *").forEach(function(e){
+   ["::before","::after"].forEach(function(ps){
+     var cs=w.getComputedStyle(e,ps);
+     if(cs.content==="none"||cs.content==="normal") return;
+     out.push({on:((e.className||"").toString().slice(0,26)||e.tagName)+ps,
+       w:cs.width,h:cs.height,top:cs.top,left:cs.left,inset:cs.inset,
+       bg:cs.backgroundImage.slice(0,60),size:cs.backgroundSize,pos:cs.backgroundPosition,
+       mask:(cs.maskImage||"none").slice(0,40),op:cs.opacity,z:cs.zIndex});
+   });
+ });
+ var pre=d.createElement("pre");pre.textContent=JSON.stringify(out,null,1);document.body.appendChild(pre);
+},1500);});
+</script></body></html>

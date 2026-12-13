@@ -1,0 +1,20 @@
+<!doctype html><html><body style="margin:0"><iframe id="f" src="./index.html" style="border:0;display:block;width:1440px;height:730px"></iframe>
+<script>
+var f = document.getElementById("f");
+f.addEventListener("load", function(){
+  setTimeout(function(){
+    var d = f.contentDocument, w = f.contentWindow, out = [];
+    [".pf-work-anchor", ".pf-hero", ".pf", ".file-card"].forEach(function(sel){
+      var e = d.querySelector(sel); if (!e) { out.push(sel + " missing"); return; }
+      ["", "::before", "::after"].forEach(function(ps){
+        var cs = w.getComputedStyle(e, ps);
+        if (ps && (cs.content === "none" || cs.content === "normal")) return;
+        out.push(sel + ps + " | w=" + cs.width + " h=" + cs.height + " left=" + cs.left + " top=" + cs.top +
+          " | transform=" + cs.transform + " | origin=" + cs.transformOrigin + " | zoom=" + cs.zoom +
+          " | display=" + cs.display + " | bg=" + cs.backgroundImage.slice(0, 40) + " | size=" + cs.backgroundSize);
+      });
+    });
+    var pre = d.createElement("pre"); pre.textContent = out.join("\n"); document.body.appendChild(pre);
+  }, 1500);
+});
+</script></body></html>

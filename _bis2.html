@@ -1,0 +1,17 @@
+<!doctype html><html><body style="margin:0;background:#000"><iframe id="f" src="./index.html" style="border:0;display:block;width:1440px;height:730px"></iframe>
+<script>
+var q = new URLSearchParams(location.search);
+var sel = q.get("s") || "";
+var f = document.getElementById("f");
+f.addEventListener("load", function(){
+  var d = f.contentDocument;
+  if (sel) {
+    var els = d.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) els[i].style.visibility = "hidden";
+    document.title = "hid " + els.length;
+  }
+  var r = d.getElementById("root");
+  if (r) { r.style.scrollSnapType = "none"; }
+  setInterval(function(){ if (r) r.scrollTop = 806; }, 200);
+});
+</script></body></html>
