@@ -3618,3 +3618,21 @@ body .pf .pf-hero::before{
   body .pf .pf-contact2{bottom:23px!important}
   body .pf .pf-c2-panel{top:16px!important;bottom:16px!important}
 }
+
+/* ===== v51: Process was laid out edge to edge. Its eyebrow, heading, four step cards
+   and avatar all sat at x=0 or ran to x=1440, so the heading's first letter and the
+   fourth card's border were against the window edge, and the avatar sat at block y=7,
+   level with the pill. Bring the block onto the same 82px inset the other sections use
+   and drop the avatar clear of the pill. ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .file-group-label{
+    padding-left:82px!important;padding-right:82px!important;box-sizing:border-box!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-heading{
+    margin-left:82px!important;margin-right:82px!important;width:auto!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{top:-96px!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process{
+    padding-left:82px!important;padding-right:82px!important;box-sizing:border-box!important;
+  }
+}
