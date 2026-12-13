@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0"><iframe id="f" src="./index.html" style="border:0;display:block;width:1440px;height:730px"></iframe>
+<script>
+var f = document.getElementById("f");
+f.addEventListener("load", function(){
+  setTimeout(function(){
+    var d = f.contentDocument, w = f.contentWindow, out = [];
+    var c = d.querySelectorAll(".pf-cav-card")[0];
+    function walk(e, depth){
+      var r = e.getBoundingClientRect(), cs = w.getComputedStyle(e);
+      out.push(new Array(depth + 1).join("  ") + (e.tagName + "." + (((e.className || "") + "").slice(0, 30))).slice(0, 40) +
+        " box=" + Math.round(r.x) + "," + Math.round(r.y + w.scrollY) + " " + Math.round(r.width) + "x" + Math.round(r.height) +
+        " op=" + cs.opacity + " vis=" + cs.visibility + " tf=" + cs.transform.slice(0, 24) + " ov=" + cs.overflow + " z=" + cs.zIndex + " disp=" + cs.display);
+      if (depth < 3) for (var i = 0; i < e.children.length; i++) walk(e.children[i], depth + 1);
+    }
+    walk(c, 0);
+    var pre = d.createElement("pre"); pre.textContent = out.join("\n"); document.body.appendChild(pre);
+  }, 2500);
+});
+</script></body></html>
